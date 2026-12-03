@@ -1939,7 +1939,7 @@ internal static class SettingsPages
 
 	internal static string ShortVersion()
 	{
-		return "1.2";
+		return "1.3";
 	}
 
 	private static UIElement AboutPage(PageContext ctx)
