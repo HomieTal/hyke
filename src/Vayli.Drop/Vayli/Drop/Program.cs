@@ -42,12 +42,12 @@ public static class Program
 				}
 			}
 		}
-		catch
+		catch (Exception ex)
 		{
 			Emit(new
 			{
 				kind = "error",
-				message = "Could not start Hyke Notch Drop. Check your private network and try again."
+				message = (ex is InvalidOperationException) ? ex.Message : "Could not start Hyke Notch Drop. Check your private network and try again."
 			});
 		}
 	}

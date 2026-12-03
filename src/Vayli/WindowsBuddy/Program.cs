@@ -841,9 +841,24 @@ public class Program
 		string location = Assembly.GetExecutingAssembly().Location;
 		string text4 = Path.Combine(text2, "HykeNotch.exe");
 		File.Copy(location, text4, overwrite: true);
-		string fullPath = Path.GetFullPath("themes/minimal");
-		string destDir = Path.Combine(text3, "minimal");
-		CopyDirectory(fullPath, destDir);
+		string text5 = Path.GetFullPath("themes/minimal");
+		if (Directory.Exists(text5))
+		{
+			CopyDirectory(text5, Path.Combine(text3, "minimal"));
+		}
+		else
+		{
+			TransactionLogger.Info("Theme folder 'themes/minimal' not found next to the executable; skipping theme copy.");
+		}
+		string text6 = Path.Combine(Path.GetDirectoryName(location), "DropHost");
+		if (Directory.Exists(text6))
+		{
+			CopyDirectory(text6, Path.Combine(text2, "DropHost"));
+		}
+		else
+		{
+			TransactionLogger.Info("Drop helper folder 'DropHost' not found next to the executable; Drop will be unavailable after install.");
+		}
 		TransactionLogger.Success($"Hyke Notch successfully installed to: {text}");
 		TransactionLogger.Info($"Executable: {text4}");
 	}

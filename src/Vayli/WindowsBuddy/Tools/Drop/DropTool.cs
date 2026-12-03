@@ -363,7 +363,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 
 	public double DesiredHeight => 352.0;
 
-	internal static string HelperPath => System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DropHost", "Vayli.Drop.exe");
+	internal static string HelperPath => System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DropHost", "HykeNotchDrop.exe");
 
 	public static bool Available => ToolRegistry.Instance.GetTool("drop")?.IsEnabled ?? false;
 
@@ -801,7 +801,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 			}
 			else
 			{
-				text = (flag ? "Your Wi-Fi is set to Public" : "Connect to Wi-Fi or Ethernet");
+				text = (flag ? "Your network is set to Public" : "Connect to Wi-Fi or Ethernet");
 			}
 			children.Add(BuddyTheme.Text(text, 15.0, BuddyTheme.Text100, HykeType.Medium));
 			string text2;
@@ -811,7 +811,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 			}
 			else
 			{
-				text2 = (flag ? "Hyke Notch Drop only works on private networks for your safety." : "Your PC and phone need the same network. VPN-only connections can't be used.");
+				text2 = (flag ? "Hyke Notch Drop only works on private networks for your safety. In Settings > Network & internet, set this connection to Private." : "Your PC and phone need the same network. VPN-only connections can't be used.");
 			}
 			TextBlock textBlock = BuddyTheme.Text(text2, 13.0, BuddyTheme.Text50, FontWeights.Normal);
 			textBlock.TextWrapping = TextWrapping.Wrap;
@@ -829,7 +829,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 			}
 			else
 			{
-				text3 = (flag ? "Open Wi-Fi settings" : "Open network settings");
+				text3 = (flag ? "Open network settings" : "Open network settings");
 			}
 			BuddyPrimaryPill buddyPrimaryPill = new BuddyPrimaryPill("settings", text3, 34.0, 15.0, new Thickness(14.0, 0.0, 16.0, 0.0), 8.0);
 			if (flag2)
