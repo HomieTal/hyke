@@ -403,6 +403,10 @@ public static class FluentIcons
 
 	public static FrameworkElement Create(string name, double size, Brush fill, bool filled)
 	{
+		if (name == "home")
+		{
+			return VectorIcons.CreateLogoMark(size, fill);
+		}
 		Canvas canvas = new Canvas();
 		canvas.Width = size;
 		canvas.Height = size;

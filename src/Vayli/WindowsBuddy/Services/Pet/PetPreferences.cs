@@ -299,9 +299,13 @@ public sealed class PetPreferences
 	private PetPreferences()
 	{
 		LegacyOptions = Read<PetOptions>(path) ?? new PetOptions();
+		// The pet has been removed from Hyke Notch: force it off regardless of any
+		// previously saved preference so the pet never appears again. The stored
+		// options file is left untouched (all other pet data is preserved).
+		LegacyOptions.Enabled = false;
 		value = new PetOptions
 		{
-			Enabled = LegacyOptions.Enabled
+			Enabled = false
 		};
 		writer = new OrderedSaveWorker(path, () => Volatile.Read(ref snapshot));
 		PersistenceHelper.RegisterExitFlush("pet-preferences", () =>

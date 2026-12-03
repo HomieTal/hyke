@@ -2,15 +2,11 @@ namespace WindowsBuddy.Services;
 
 public static class EyeSkins
 {
-	public const string Hyke = "hyke";
-
 	public const string Bubble = "bubble";
 
-	public const string Honey = "honey";
-
-	public const string Jade = "jade";
-
-	public static readonly string[] All = new string[4] { "hyke", "bubble", "honey", "jade" };
+	// Bubble is the only eye style offered; every other (or unknown) id normalizes to it,
+	// so existing preferences saved as hyke/honey/jade migrate to Bubble on load.
+	public static readonly string[] All = new string[1] { "bubble" };
 
 	public static string Normalize(string id)
 	{
@@ -23,28 +19,16 @@ public static class EyeSkins
 				return text;
 			}
 		}
-		return "hyke";
+		return "bubble";
 	}
 
 	public static string Title(string id)
 	{
-		return Normalize(id) switch
-		{
-			"bubble" => "Bubble", 
-			"honey" => "Honey", 
-			"jade" => "Jade", 
-			_ => "Hyke Notch", 
-		};
+		return "Bubble";
 	}
 
 	public static string Tagline(string id)
 	{
-		return Normalize(id) switch
-		{
-			"bubble" => "Big glossy toy eyes", 
-			"honey" => "Warm amber iris, pupils widen as you come close", 
-			"jade" => "Cat eyes, slit opens round when you're near", 
-			_ => "The logo's pill eyes, alive", 
-		};
+		return "Big glossy toy eyes";
 	}
 }

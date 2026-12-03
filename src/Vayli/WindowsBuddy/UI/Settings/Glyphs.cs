@@ -110,6 +110,10 @@ internal static class Glyphs
 
 	public static FrameworkElement Create(string name, double size, Brush brush)
 	{
+		if (name == "home")
+		{
+			return VectorIcons.CreateLogoMark(size, brush);
+		}
 		if (!Has(name))
 		{
 			bool flag = name?.EndsWith("_f") ?? false;

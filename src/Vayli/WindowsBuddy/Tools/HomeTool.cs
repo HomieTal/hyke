@@ -782,7 +782,7 @@ public class HomeTool : IBuddyTool
 
 	public UIElement CreateIcon(double size, Brush stroke)
 	{
-		return FluentIcons.Create("home", size, stroke ?? BuddyTheme.Text100, filled: false);
+		return VectorIcons.CreateLogoMark(size, stroke ?? BuddyTheme.Text100);
 	}
 
 	public UIElement GetHeaderActions()

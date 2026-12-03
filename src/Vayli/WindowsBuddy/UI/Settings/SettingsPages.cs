@@ -25,7 +25,6 @@ using WindowsBuddy.BuddyCapsule.Theme;
 using WindowsBuddy.BuddyCapsule.UI;
 using WindowsBuddy.Core;
 using WindowsBuddy.Services;
-using WindowsBuddy.Services.Pet;
 using WindowsBuddy.Tools;
 using WindowsBuddy.Tools.AICoding;
 using WindowsBuddy.Tools.Analytics;
@@ -638,32 +637,16 @@ internal static class SettingsPages
 		{
 			reg.AnimationsEnabled = v;
 		}, null, "setting-tab-animations-017", () => reg.AnimationsEnabled)));
-		page.Children.Add(SUI.SectionLabel("Hyke Notch Pet (Beta)"));
-		PetPreferences pet = PetPreferences.Instance;
-		page.Children.Add(SUI.Group(SUI.ToggleRow("Hyke Notch Pet (Beta)", "A small companion in your notch", pet.Enabled, (bool v) =>
-		{
-			pet.Enabled = v;
-		}, null, "setting-hyke-pet", () => pet.Enabled)));
 		page.Children.Add(SUI.SectionLabel("Eyes"));
 		EyesPreferences eyes = EyesPreferences.Instance;
 		page.Children.Add(SUI.Group(SUI.ToggleRow("Eyes", "Two animated eyes that follow your cursor. While Eyes is on, the closed notch shows only the eyes. Volume, timers, music and other events still appear, then the eyes return.", eyes.Enabled, (bool v) =>
 		{
 			eyes.Enabled = v;
 		}, null, "setting-hyke-eyes", () => eyes.Enabled)));
-		TextBlock eyesPetNote = SUI.Note("The Hyke Notch Pet is on, so Eyes stay hidden. Turn the Pet off to see them.");
-		eyesPetNote.Visibility = ((!pet.Enabled) ? Visibility.Collapsed : Visibility.Visible);
-		SSettingBinding.Attach(eyesPetNote, () =>
+		ChoiceCards eyeCards = new ChoiceCards(new ChoiceCards.Option[1]
 		{
-			eyesPetNote.Visibility = ((!pet.Enabled) ? Visibility.Collapsed : Visibility.Visible);
-		});
-		page.Children.Add(eyesPetNote);
-		ChoiceCards eyeCards = new ChoiceCards(new ChoiceCards.Option[4]
-		{
-			new ChoiceCards.Option("hyke", "Hyke Notch", EyeSkins.Tagline("hyke"), EyesSettingsPreview("hyke")),
-			new ChoiceCards.Option("bubble", "Bubble", EyeSkins.Tagline("bubble"), EyesSettingsPreview("bubble")),
-			new ChoiceCards.Option("honey", "Honey", EyeSkins.Tagline("honey"), EyesSettingsPreview("honey")),
-			new ChoiceCards.Option("jade", "Jade", EyeSkins.Tagline("jade"), EyesSettingsPreview("jade"))
-		}, eyes.Skin, "Eye skin", 2);
+			new ChoiceCards.Option("bubble", "Bubble", EyeSkins.Tagline("bubble"), EyesSettingsPreview("bubble"))
+		}, eyes.Skin, "Eye skin", 1);
 		eyeCards.Tag = "setting-card-eye-skin";
 		AutomationProperties.SetName(eyeCards, "Eye skin");
 		eyeCards.Changed += (string k) =>
@@ -1512,7 +1495,6 @@ internal static class SettingsPages
 	private static UIElement PrivacyPage(PageContext ctx)
 	{
 		StackPanel stackPanel = Page("privacy");
-		stackPanel.Children.Add(SUI.Note("Hyke Notch Pet uses only a local app category (never window titles or content), activity, battery, media, timer, and water-goal information already available on this PC to show local greetings and suggestions; this information is not sent anywhere."));
 		stackPanel.Children.Add(SUI.Note("Hyke Notch stores your data in your user folder on this PC. Network requests include weather, calendar feeds and analytics sites you connect."));
 		AddBackupControls(stackPanel, ctx);
 		stackPanel.Children.Add(SUI.SectionLabel("Links"));

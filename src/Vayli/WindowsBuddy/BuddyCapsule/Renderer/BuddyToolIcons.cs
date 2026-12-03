@@ -132,7 +132,7 @@ public static class BuddyToolIcons
 		switch ((toolIdOrIconKey ?? string.Empty).Trim().ToLowerInvariant())
 		{
 		case "home":
-			element = VectorIcons.CreateHomeOutlined(size, stroke2);
+			element = VectorIcons.CreateLogoMark(size, stroke2);
 			break;
 		case "clock":
 		case "time":
