@@ -2677,6 +2677,10 @@ public class ClipboardService : IShutdownParticipant
 		{
 			string text = Path.GetFullPath(Path.Combine(AppPaths.LocalAppData, AppPaths.FolderName, "clipboard")).TrimEnd(Path.DirectorySeparatorChar);
 			string fullPath = Path.GetFullPath(path);
+			// A history saved before the data folder was renamed still points at
+			// the legacy folder; map it onto the current one so the images keep
+			// loading (the caller writes the canonical path back to the item).
+			fullPath = AppPaths.RemapLegacyDataPath(fullPath);
 			if (!Path.IsPathRooted(path) || !fullPath.StartsWith(text + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
 			{
 				throw new IOException("Path is outside clipboard storage");

@@ -232,6 +232,34 @@ public static class AppPaths
 		}
 	}
 
+	// Rewrites a path that still points into an older brand's data folder
+	// (Vayli, WindowsBuddy) onto the current one, so stores written before the
+	// rename keep loading after the folder has been moved across. Paths that
+	// are already current come back untouched.
+	public static string RemapLegacyDataPath(string fullPath)
+	{
+		try
+		{
+			string current = Path.Combine(LocalAppData, FolderName).TrimEnd(Path.DirectorySeparatorChar);
+			foreach (string name in new string[2] { "Vayli", LegacyFolderName })
+			{
+				string legacy = Path.Combine(LocalAppData, name).TrimEnd(Path.DirectorySeparatorChar);
+				if (string.Equals(legacy, current, StringComparison.OrdinalIgnoreCase))
+				{
+					continue;
+				}
+				if (fullPath.StartsWith(legacy + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+				{
+					return current + Path.DirectorySeparatorChar + fullPath.Substring(legacy.Length + 1);
+				}
+			}
+		}
+		catch
+		{
+		}
+		return fullPath;
+	}
+
 	public static string UseTempFolder(string name)
 	{
 		string text = Path.GetFullPath(Path.Combine(Path.GetTempPath(), "WindowsBuddyQA")) + Path.DirectorySeparatorChar;
