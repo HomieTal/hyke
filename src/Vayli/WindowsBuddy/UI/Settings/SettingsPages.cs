@@ -1991,7 +1991,7 @@ internal static class SettingsPages
 		TextBlock textBlock4 = SettingsTheme.Text("Echo-Devs", 15.0, SettingsTheme.TextSecondary, FontWeights.Normal);
 		textBlock4.HorizontalAlignment = System.Windows.HorizontalAlignment.Right;
 		textBlock4.VerticalAlignment = VerticalAlignment.Center;
-		stackPanel2.Children.Add(SUI.Group(SUI.Row("Made by", null, textBlock4, null, isRightAlignedAction: true, "setting-made-by-064"), SUI.Row("Privacy policy", "https://vayli.in/privacy/", func("Open", "https://vayli.in/privacy/"), null, isRightAlignedAction: true, "setting-privacy-policy-067"), SUI.Row("Support", null, func("Contact support", CrashNotice.SupportUri), null, isRightAlignedAction: true, "setting-support-066")));
+		stackPanel2.Children.Add(SUI.Group(SUI.Row("Made by", null, textBlock4, null, isRightAlignedAction: true, "setting-made-by-064"), SUI.Row("Support", null, func("Contact support", CrashNotice.SupportUri), null, isRightAlignedAction: true, "setting-support-066")));
 		BuildUpdatesSection(ctx, stackPanel2);
 		return stackPanel2;
 	}

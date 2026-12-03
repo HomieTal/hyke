@@ -8,10 +8,6 @@ public static class AppLinks
 {
 	public const string Website = "https://vayli.in";
 
-	public const string Privacy = "https://vayli.in/privacy/";
-
-	public const string Refund = "https://vayli.in/refund/";
-
 	public const string Contact = "https://vayli.in/contact/";
 
 	public const string SupportEmail = "contact@modistudio.online";

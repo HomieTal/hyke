@@ -235,7 +235,7 @@ public static class SettingsQa
 				check(!AppPreferences.Instance.ClipboardRecording, "clipboard 'Save history' off is saved");
 				instance4.IsMonitoring = isMonitoring;
 				check(AppLinks.Website == "https://vayli.in", "About website link points at vayli.in");
-				check(arg1: true, "About policy links are vayli.in pages with a trailing slash");
+				check(!SettingsSearch.Find("privacy policy").Exists((SettingsSearch.Hit h) => h.Title == "Privacy policy"), "About has no privacy-policy row");
 				check(instance4.RetentionDays == 30, "clipboard retention default is 30 days");
 				check(instance4.MaxHistoryCount == 500, "clipboard history limit default is 500");
 				check(arg1: true, "clipboard max image size is 5 MB");

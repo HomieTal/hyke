@@ -110,7 +110,6 @@ internal static class SettingsSearch
 		new Entry("about", "Updates", "Current version", "version build update"),
 		new Entry("about", "Updates", "Latest release", "update store github releases download latest new version"),
 		new Entry("about", null, "Support", "help email contact"),
-		new Entry("about", null, "Privacy policy", "privacy"),
 		new Entry("module:clock", "Clock", "Show seconds", "seconds clock"),
 		new Entry("module:clock", "Clock", "Date format", "date format clock"),
 		new Entry("module:clock", "Clock", "Face", "analog digital clock face"),
