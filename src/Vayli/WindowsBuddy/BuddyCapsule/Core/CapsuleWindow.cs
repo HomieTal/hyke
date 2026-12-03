@@ -1035,7 +1035,7 @@ public class CapsuleWindow : Window, INotchSurface
 
 	private bool _petRowHitTest;
 
-	private HykeRobotMark _petHeader;
+	private FrameworkElement _petHeader;
 
 	private bool _petInitialized;
 
@@ -12549,11 +12549,9 @@ public class CapsuleWindow : Window, INotchSurface
 		}
 		else if (_petHeader == null)
 		{
-			_petHeader = new HykeRobotMark(28.0)
-			{
-				Margin = new Thickness(0.0, 0.0, 8.0, 0.0),
-				VerticalAlignment = VerticalAlignment.Center
-			};
+			_petHeader = BrandAssets.CreateLogo(28.0);
+			_petHeader.Margin = new Thickness(0.0, 0.0, 8.0, 0.0);
+			_petHeader.VerticalAlignment = VerticalAlignment.Center;
 			_capsuleHeader.SetPet(_petHeader);
 		}
 	}
