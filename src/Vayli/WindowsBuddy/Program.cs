@@ -268,6 +268,12 @@ public class Program
 					}
 					if (command == "" || command == "settings" || command == "firstrun" || command == "setup")
 					{
+						int updated = TrySelfUpdate(anotherInstanceRunning: true, command);
+						if (updated >= 0)
+						{
+							LogWriter.Flush(300);
+							return updated;
+						}
 						bool backgroundLaunch = command == "" && StartupService.IsSignInLaunch(command, Process.GetCurrentProcess().StartTime);
 						TransactionLogger.Info(SettingsLauncher.SignalRunningInstance(backgroundLaunch) ? "Hyke Notch already running: asked it to open Settings." : "Another Hyke Notch instance is already running. Exiting.");
 						LogWriter.Flush(300);
@@ -285,6 +291,7 @@ public class Program
 				{
 					return 0;
 				}
+				TrySelfUpdate(anotherInstanceRunning: false, command);
 				if (!AppPaths.IsSandboxed)
 				{
 					CloseLegacyInstance();
@@ -828,6 +835,129 @@ public class Program
 		Console.WriteLine($"Master Audio      : {liveTelemetry.VolumePercent}% ({liveTelemetry.AudioEndpointName})");
 		Console.WriteLine($"System Clock      : {liveTelemetry.CurrentTime} | {liveTelemetry.CurrentDate}");
 		Console.WriteLine("==================================================");
+	}
+
+	// A downloaded copy that is newer than the installed one updates the install in
+	// place: ask the running instance to quit, swap the file, then start the
+	// installed copy. Returns >= 0 when this process should exit instead of
+	// continuing, -1 when the normal second-launch flow should run.
+	private static int TrySelfUpdate(bool anotherInstanceRunning, string command = null)
+	{
+		if (AppPaths.IsSandboxed || AppPaths.IsPackaged)
+		{
+			return -1;
+		}
+		try
+		{
+			string text = Assembly.GetExecutingAssembly().Location;
+			string text2 = Path.Combine(AppPaths.LocalAppData, AppPaths.FolderName, "bin", "HykeNotch.exe");
+			if (SamePath(text, text2) || !File.Exists(text2))
+			{
+				return -1;
+			}
+			if (IsRepositoryCheckout(Path.GetDirectoryName(text)))
+			{
+				TransactionLogger.Info("Running a development build from a checkout; the installed copy is left alone.");
+				return -1;
+			}
+			string productVersion = FileVersionInfo.GetVersionInfo(text).ProductVersion;
+			string productVersion2 = FileVersionInfo.GetVersionInfo(text2).ProductVersion;
+			if (!SettingsPages.IsNewerVersion(productVersion, productVersion2))
+			{
+				return -1;
+			}
+			TransactionLogger.Info($"Downloaded build v{productVersion} is newer than installed v{productVersion2}: updating {text2}");
+			if (anotherInstanceRunning)
+			{
+				if (!SettingsLauncher.SignalQuit())
+				{
+					TransactionLogger.Warn("Could not ask the running Hyke Notch to quit. Close it, then open this file again to update.");
+					return -1;
+				}
+			}
+			if (!TryCopyWithRetry(text, text2, anotherInstanceRunning ? TimeSpan.FromSeconds(30.0) : TimeSpan.FromSeconds(5.0)))
+			{
+				TransactionLogger.Warn("The installed copy is still in use. Close Hyke Notch, then open this file again to update.");
+				return -1;
+			}
+			if (!SamePath(text, text2) && FileVersionInfo.GetVersionInfo(text2).ProductVersion != productVersion)
+			{
+				TransactionLogger.Warn("Update did not stick; the installed copy still reports v" + FileVersionInfo.GetVersionInfo(text2).ProductVersion + ".");
+				return -1;
+			}
+			string text3 = Path.GetDirectoryName(text2);
+			string text4 = Path.Combine(Path.GetDirectoryName(text), "DropHost");
+			if (Directory.Exists(text4))
+			{
+				CopyDirectory(text4, Path.Combine(text3, "DropHost"));
+			}
+			TransactionLogger.Success($"Hyke Notch updated to v{productVersion}.");
+			if (anotherInstanceRunning)
+			{
+				ProcessStartInfo processStartInfo = new ProcessStartInfo(text2);
+				processStartInfo.UseShellExecute = true;
+				processStartInfo.WorkingDirectory = text3;
+				if (!string.IsNullOrEmpty(command))
+				{
+					processStartInfo.Arguments = command;
+				}
+				Process.Start(processStartInfo);
+				return 0;
+			}
+			return -1;
+		}
+		catch (Exception ex)
+		{
+			TransactionLogger.Warn("Self-update failed: " + ex.Message);
+			return -1;
+		}
+	}
+
+	private static bool SamePath(string a, string b)
+	{
+		try
+		{
+			return string.Equals(Path.GetFullPath(a).TrimEnd(Path.DirectorySeparatorChar), Path.GetFullPath(b).TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase);
+		}
+		catch
+		{
+			return false;
+		}
+	}
+
+	private static bool IsRepositoryCheckout(string dir)
+	{
+		for (DirectoryInfo directoryInfo = (string.IsNullOrEmpty(dir) ? null : new DirectoryInfo(dir)); directoryInfo != null; directoryInfo = directoryInfo.Parent)
+		{
+			if (Directory.Exists(Path.Combine(directoryInfo.FullName, ".git")))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static bool TryCopyWithRetry(string source, string destination, TimeSpan timeout)
+	{
+		Directory.CreateDirectory(Path.GetDirectoryName(destination));
+		Stopwatch stopwatch = Stopwatch.StartNew();
+		while (stopwatch.Elapsed < timeout)
+		{
+			try
+			{
+				File.Copy(source, destination, overwrite: true);
+				return true;
+			}
+			catch (IOException)
+			{
+				Thread.Sleep(300);
+			}
+			catch (UnauthorizedAccessException)
+			{
+				Thread.Sleep(300);
+			}
+		}
+		return false;
 	}
 
 	private static void InstallToLocalSystem()

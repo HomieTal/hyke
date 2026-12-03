@@ -2105,7 +2105,7 @@ internal static class SettingsPages
 		}
 	}
 
-	private static bool IsNewerVersion(string candidate, string current)
+	internal static bool IsNewerVersion(string candidate, string current)
 	{
 		string[] left = (candidate ?? "").Trim().TrimStart('v', 'V').Split('.');
 		string[] right = (current ?? "").Trim().TrimStart('v', 'V').Split('.');
