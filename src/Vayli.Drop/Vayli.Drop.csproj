@@ -1,0 +1,113 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>HykeNotchDrop</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Vayli.Drop.phone.html" />
+    <None Remove="Vayli.Drop.Geist.woff2" />
+    <EmbeddedResource Include="Vayli.Drop.phone.html" LogicalName="Vayli.Drop.phone.html" />
+    <EmbeddedResource Include="Vayli.Drop.Geist.woff2" LogicalName="Vayli.Drop.Geist.woff2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Net.NetworkInformation">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.Net.NetworkInformation.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Primitives">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.Net.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.Runtime.InteropServices.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Concurrent">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.Collections.Concurrent.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.Threading.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\Microsoft.AspNetCore.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Abstractions">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\Microsoft.AspNetCore.Http.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Server.Kestrel.Core">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\Microsoft.AspNetCore.Server.Kestrel.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Primitives">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\Microsoft.Extensions.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Compression">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.IO.Compression.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.Security.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="QRCoder">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\QRCoder.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Linq">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Console">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.Console.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Features">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\Microsoft.Extensions.Features.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Http.Features">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\Microsoft.AspNetCore.Http.Features.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.RegularExpressions">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.Text.RegularExpressions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encoding.Extensions">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.Text.Encoding.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.FileSystem.DriveInfo">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.IO.FileSystem.DriveInfo.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\Microsoft.Extensions.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Server.Kestrel">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\Microsoft.AspNetCore.Server.Kestrel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Abstractions">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\Microsoft.AspNetCore.Hosting.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\System.ComponentModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNetCore.Hosting.Server.Abstractions">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\Microsoft.AspNetCore.Hosting.Server.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\drop_bundle_all\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

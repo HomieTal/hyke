@@ -1,0 +1,27 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# IDE / editor state
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.idea/
+.vscode/
+
+# NuGet
+packages/
+*.nupkg
+project.lock.json
+
+# Build/test artifacts
+TestResults/
+*.log
+*.cache
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,197 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>HykeNotch</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="WindowsBuddy.Fonts.Geist-Regular.ttf" />
+    <None Remove="WindowsBuddy.Fonts.Geist-Medium.ttf" />
+    <None Remove="WindowsBuddy.Fonts.Geist-SemiBold.ttf" />
+    <None Remove="Vayli.Brand.mark-128.png" />
+    <None Remove="Vayli.Pet.eye-areas.json" />
+    <None Remove="Vayli.Pet.body.idle.png" />
+    <None Remove="Vayli.Pet.body.wave-01.png" />
+    <None Remove="Vayli.Pet.body.wave-02.png" />
+    <None Remove="Vayli.Pet.body.wave-03.png" />
+    <None Remove="Vayli.Pet.body.happy.png" />
+    <None Remove="Vayli.Pet.body.sleepy.png" />
+    <None Remove="Vayli.Pet.body.sleeping.png" />
+    <None Remove="Vayli.Pet.body.charging.png" />
+    <None Remove="Vayli.Pet.body.low-battery.png" />
+    <None Remove="Vayli.Pet.body.music-01.png" />
+    <None Remove="Vayli.Pet.body.music-02.png" />
+    <None Remove="Vayli.Pet.body.coffee-break.png" />
+    <None Remove="Vayli.Pet.body.peek.png" />
+    <None Remove="Vayli.Pet.props.idle.png" />
+    <None Remove="Vayli.Pet.props.wave-01.png" />
+    <None Remove="Vayli.Pet.props.wave-02.png" />
+    <None Remove="Vayli.Pet.props.wave-03.png" />
+    <None Remove="Vayli.Pet.props.happy.png" />
+    <None Remove="Vayli.Pet.props.sleepy.png" />
+    <None Remove="Vayli.Pet.props.sleeping.png" />
+    <None Remove="Vayli.Pet.props.charging.png" />
+    <None Remove="Vayli.Pet.props.low-battery.png" />
+    <None Remove="Vayli.Pet.props.music-01.png" />
+    <None Remove="Vayli.Pet.props.music-02.png" />
+    <None Remove="Vayli.Pet.props.coffee-break.png" />
+    <None Remove="Vayli.Pet.props.peek.png" />
+    <None Remove="Vayli.Brand.tray-dark.ico" />
+    <None Remove="Vayli.Brand.tray-light.ico" />
+    <None Remove="Vayli.Licenses.Inter-OFL.txt" />
+    <None Remove="Vayli.Licenses.Geist-OFL.txt" />
+    <None Remove="Vayli.Licenses.FluentSystemIcons-MIT.txt" />
+    <None Remove="Vayli.Licenses.FluentEmoji-MIT.txt" />
+    <None Remove="Vayli.Emoji.water_glass_color.png" />
+    <None Remove="Vayli.Emoji.alarm_clock_color.png" />
+    <None Remove="Vayli.Emoji.antenna_bars_color.png" />
+    <None Remove="Vayli.Emoji.antenna_bars_floating_color.png" />
+    <None Remove="Vayli.Emoji.bell_color.png" />
+    <None Remove="Vayli.Emoji.bullseye_color.png" />
+    <None Remove="Vayli.Emoji.calendar_color.png" />
+    <None Remove="Vayli.Emoji.card_file_box_color.png" />
+    <None Remove="Vayli.Emoji.clipboard_color.png" />
+    <None Remove="Vayli.Emoji.computer_mouse_color.png" />
+    <None Remove="Vayli.Emoji.cup_with_straw_color.png" />
+    <None Remove="Vayli.Emoji.down_arrow_color.png" />
+    <None Remove="Vayli.Emoji.glass_of_milk_color.png" />
+    <None Remove="Vayli.Emoji.green_circle_color.png" />
+    <None Remove="Vayli.Emoji.headphone_color.png" />
+    <None Remove="Vayli.Emoji.hot_beverage_color.png" />
+    <None Remove="Vayli.Emoji.hourglass_done_color.png" />
+    <None Remove="Vayli.Emoji.hourglass_not_done_color.png" />
+    <None Remove="Vayli.Emoji.keyboard_color.png" />
+    <None Remove="Vayli.Emoji.low_battery_color.png" />
+    <None Remove="Vayli.Emoji.mobile_phone_color.png" />
+    <None Remove="Vayli.Emoji.mobile_phone_off_color.png" />
+    <None Remove="Vayli.Emoji.muted_speaker_color.png" />
+    <None Remove="Vayli.Emoji.no_signal_color.png" />
+    <None Remove="Vayli.Emoji.package_color.png" />
+    <None Remove="Vayli.Emoji.pouring_liquid_color.png" />
+    <None Remove="Vayli.Emoji.sparkles_color.png" />
+    <None Remove="Vayli.Emoji.speaker_high_volume_color.png" />
+    <None Remove="Vayli.Emoji.speaker_low_volume_color.png" />
+    <None Remove="Vayli.Emoji.video_game_color.png" />
+    <None Remove="Vayli.Emoji.watch_color.png" />
+    <EmbeddedResource Include="WindowsBuddy.Fonts.Geist-Regular.ttf" LogicalName="WindowsBuddy.Fonts.Geist-Regular.ttf" />
+    <EmbeddedResource Include="WindowsBuddy.Fonts.Geist-Medium.ttf" LogicalName="WindowsBuddy.Fonts.Geist-Medium.ttf" />
+    <EmbeddedResource Include="WindowsBuddy.Fonts.Geist-SemiBold.ttf" LogicalName="WindowsBuddy.Fonts.Geist-SemiBold.ttf" />
+    <EmbeddedResource Include="Vayli.Brand.mark-128.png" LogicalName="Vayli.Brand.mark-128.png" />
+    <EmbeddedResource Include="Vayli.Pet.eye-areas.json" LogicalName="Vayli.Pet.eye-areas.json" />
+    <EmbeddedResource Include="Vayli.Pet.body.idle.png" LogicalName="Vayli.Pet.body.idle.png" />
+    <EmbeddedResource Include="Vayli.Pet.body.wave-01.png" LogicalName="Vayli.Pet.body.wave-01.png" />
+    <EmbeddedResource Include="Vayli.Pet.body.wave-02.png" LogicalName="Vayli.Pet.body.wave-02.png" />
+    <EmbeddedResource Include="Vayli.Pet.body.wave-03.png" LogicalName="Vayli.Pet.body.wave-03.png" />
+    <EmbeddedResource Include="Vayli.Pet.body.happy.png" LogicalName="Vayli.Pet.body.happy.png" />
+    <EmbeddedResource Include="Vayli.Pet.body.sleepy.png" LogicalName="Vayli.Pet.body.sleepy.png" />
+    <EmbeddedResource Include="Vayli.Pet.body.sleeping.png" LogicalName="Vayli.Pet.body.sleeping.png" />
+    <EmbeddedResource Include="Vayli.Pet.body.charging.png" LogicalName="Vayli.Pet.body.charging.png" />
+    <EmbeddedResource Include="Vayli.Pet.body.low-battery.png" LogicalName="Vayli.Pet.body.low-battery.png" />
+    <EmbeddedResource Include="Vayli.Pet.body.music-01.png" LogicalName="Vayli.Pet.body.music-01.png" />
+    <EmbeddedResource Include="Vayli.Pet.body.music-02.png" LogicalName="Vayli.Pet.body.music-02.png" />
+    <EmbeddedResource Include="Vayli.Pet.body.coffee-break.png" LogicalName="Vayli.Pet.body.coffee-break.png" />
+    <EmbeddedResource Include="Vayli.Pet.body.peek.png" LogicalName="Vayli.Pet.body.peek.png" />
+    <EmbeddedResource Include="Vayli.Pet.props.idle.png" LogicalName="Vayli.Pet.props.idle.png" />
+    <EmbeddedResource Include="Vayli.Pet.props.wave-01.png" LogicalName="Vayli.Pet.props.wave-01.png" />
+    <EmbeddedResource Include="Vayli.Pet.props.wave-02.png" LogicalName="Vayli.Pet.props.wave-02.png" />
+    <EmbeddedResource Include="Vayli.Pet.props.wave-03.png" LogicalName="Vayli.Pet.props.wave-03.png" />
+    <EmbeddedResource Include="Vayli.Pet.props.happy.png" LogicalName="Vayli.Pet.props.happy.png" />
+    <EmbeddedResource Include="Vayli.Pet.props.sleepy.png" LogicalName="Vayli.Pet.props.sleepy.png" />
+    <EmbeddedResource Include="Vayli.Pet.props.sleeping.png" LogicalName="Vayli.Pet.props.sleeping.png" />
+    <EmbeddedResource Include="Vayli.Pet.props.charging.png" LogicalName="Vayli.Pet.props.charging.png" />
+    <EmbeddedResource Include="Vayli.Pet.props.low-battery.png" LogicalName="Vayli.Pet.props.low-battery.png" />
+    <EmbeddedResource Include="Vayli.Pet.props.music-01.png" LogicalName="Vayli.Pet.props.music-01.png" />
+    <EmbeddedResource Include="Vayli.Pet.props.music-02.png" LogicalName="Vayli.Pet.props.music-02.png" />
+    <EmbeddedResource Include="Vayli.Pet.props.coffee-break.png" LogicalName="Vayli.Pet.props.coffee-break.png" />
+    <EmbeddedResource Include="Vayli.Pet.props.peek.png" LogicalName="Vayli.Pet.props.peek.png" />
+    <EmbeddedResource Include="Vayli.Brand.tray-dark.ico" LogicalName="Vayli.Brand.tray-dark.ico" />
+    <EmbeddedResource Include="Vayli.Brand.tray-light.ico" LogicalName="Vayli.Brand.tray-light.ico" />
+    <EmbeddedResource Include="Vayli.Licenses.Inter-OFL.txt" LogicalName="Vayli.Licenses.Inter-OFL.txt" />
+    <EmbeddedResource Include="Vayli.Licenses.Geist-OFL.txt" LogicalName="Vayli.Licenses.Geist-OFL.txt" />
+    <EmbeddedResource Include="Vayli.Licenses.FluentSystemIcons-MIT.txt" LogicalName="Vayli.Licenses.FluentSystemIcons-MIT.txt" />
+    <EmbeddedResource Include="Vayli.Licenses.FluentEmoji-MIT.txt" LogicalName="Vayli.Licenses.FluentEmoji-MIT.txt" />
+    <EmbeddedResource Include="Vayli.Emoji.water_glass_color.png" LogicalName="Vayli.Emoji.water_glass_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.alarm_clock_color.png" LogicalName="Vayli.Emoji.alarm_clock_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.antenna_bars_color.png" LogicalName="Vayli.Emoji.antenna_bars_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.antenna_bars_floating_color.png" LogicalName="Vayli.Emoji.antenna_bars_floating_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.bell_color.png" LogicalName="Vayli.Emoji.bell_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.bullseye_color.png" LogicalName="Vayli.Emoji.bullseye_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.calendar_color.png" LogicalName="Vayli.Emoji.calendar_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.card_file_box_color.png" LogicalName="Vayli.Emoji.card_file_box_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.clipboard_color.png" LogicalName="Vayli.Emoji.clipboard_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.computer_mouse_color.png" LogicalName="Vayli.Emoji.computer_mouse_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.cup_with_straw_color.png" LogicalName="Vayli.Emoji.cup_with_straw_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.down_arrow_color.png" LogicalName="Vayli.Emoji.down_arrow_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.glass_of_milk_color.png" LogicalName="Vayli.Emoji.glass_of_milk_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.green_circle_color.png" LogicalName="Vayli.Emoji.green_circle_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.headphone_color.png" LogicalName="Vayli.Emoji.headphone_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.hot_beverage_color.png" LogicalName="Vayli.Emoji.hot_beverage_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.hourglass_done_color.png" LogicalName="Vayli.Emoji.hourglass_done_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.hourglass_not_done_color.png" LogicalName="Vayli.Emoji.hourglass_not_done_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.keyboard_color.png" LogicalName="Vayli.Emoji.keyboard_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.low_battery_color.png" LogicalName="Vayli.Emoji.low_battery_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.mobile_phone_color.png" LogicalName="Vayli.Emoji.mobile_phone_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.mobile_phone_off_color.png" LogicalName="Vayli.Emoji.mobile_phone_off_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.muted_speaker_color.png" LogicalName="Vayli.Emoji.muted_speaker_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.no_signal_color.png" LogicalName="Vayli.Emoji.no_signal_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.package_color.png" LogicalName="Vayli.Emoji.package_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.pouring_liquid_color.png" LogicalName="Vayli.Emoji.pouring_liquid_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.sparkles_color.png" LogicalName="Vayli.Emoji.sparkles_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.speaker_high_volume_color.png" LogicalName="Vayli.Emoji.speaker_high_volume_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.speaker_low_volume_color.png" LogicalName="Vayli.Emoji.speaker_low_volume_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.video_game_color.png" LogicalName="Vayli.Emoji.video_game_color.png" />
+    <EmbeddedResource Include="Vayli.Emoji.watch_color.png" LogicalName="Vayli.Emoji.watch_color.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Windows.Graphics">
+      <HintPath>C:\WINDOWS\system32\WinMetadata\Windows.Graphics.winmd</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="Windows.Foundation">
+      <HintPath>C:\WINDOWS\system32\WinMetadata\Windows.Foundation.winmd</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="Windows.Services">
+      <HintPath>C:\WINDOWS\system32\WinMetadata\Windows.Services.winmd</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors">
+      <HintPath>C:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="Windows.UI">
+      <HintPath>C:\WINDOWS\system32\WinMetadata\Windows.UI.winmd</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.WindowsRuntime">
+      <HintPath>C:\Windows\Microsoft.NET\Framework64\v4.0.30319\System.Runtime.WindowsRuntime.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Windows.Devices">
+      <HintPath>C:\WINDOWS\system32\WinMetadata\Windows.Devices.winmd</HintPath>
+    </Reference>
+    <Reference Include="Windows.ApplicationModel">
+      <HintPath>C:\WINDOWS\system32\WinMetadata\Windows.ApplicationModel.winmd</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+</Project>

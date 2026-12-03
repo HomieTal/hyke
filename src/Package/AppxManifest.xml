@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hyke Notch — Microsoft Store (MSIX) manifest TEMPLATE.
+  scripts\build_msix.ps1 fills 1.1.62.0 from the Release executable's assembly version (revision must be 0).
+  Identity values are the Partner Center reservation (Product management > Product identity) — do not edit them.
+  The package is submitted unsigned: Microsoft signs it during certification.
+-->
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3" xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5" xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap uap3 uap5 desktop rescap" xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest">
+  <Identity Name="ModiStudio.HykeNotch" Publisher="CN=2CB8CA5F-A557-4152-B7C1-E75C48848FAD" Version="1.1.62.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>Hyke Notch</DisplayName>
+    <PublisherDisplayName>Hyke Notch</PublisherDisplayName>
+    <Description>Hyke Notch — the notch for Windows.</Description>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <!-- Windows 10 1809 (17763) minimum — full-trust desktop packages + StartupTask -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+  <Applications>
+    <Application Id="HykeNotch" Executable="HykeNotch.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Hyke Notch" Description="the notch for Windows" BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" Square310x310Logo="Assets\Square310x310Logo.png" Square71x71Logo="Assets\Square71x71Logo.png" ShortName="Hyke Notch">
+          <uap:ShowNameOnTiles>
+            <uap:ShowOn Tile="square150x150Logo" />
+            <uap:ShowOn Tile="wide310x150Logo" />
+            <uap:ShowOn Tile="square310x310Logo" />
+          </uap:ShowNameOnTiles>
+        </uap:DefaultTile>
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#0B0B0C" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- Disabled on install; enable only after the user's onboarding or Settings consent. -->
+        <uap5:Extension Category="windows.startupTask" Executable="HykeNotch.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap5:StartupTask TaskId="HykeNotchStartup" Enabled="false" DisplayName="Hyke Notch" />
+        </uap5:Extension>
+        <!-- "HykeNotch" from Run / a terminal (CLI: HykeNotch version, HykeNotch status, ...) -->
+        <uap3:Extension Category="windows.appExecutionAlias" Executable="HykeNotch.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap3:AppExecutionAlias>
+            <desktop:ExecutionAlias Alias="HykeNotch.exe" />
+          </uap3:AppExecutionAlias>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <!-- Outbound HTTPS only: weather (Open-Meteo, BigDataCloud, OpenStreetMap search), currency rates, link
+         previews and the optional analytics widgets the user connects. Never a listener. -->
+    <Capability Name="internetClient" />
+    <!-- Hyke Notch Drop: inbound/outbound traffic on the selected private LAN only. No public Internet listener. -->
+    <Capability Name="privateNetworkClientServer" />
+    <!-- runFullTrust: Hyke Notch is a Win32/WPF desktop app. It draws a topmost notch window over the taskbar area,
+         listens to the clipboard (AddClipboardFormatListener), tracks the foreground app for Screen Time
+         (SetWinEventHook), reads media sessions (GlobalSystemMediaTransportControls), reads audio endpoints
+         (Core Audio), and can apply cursor/wallpaper/taskbar personalization the user picks. -->
+    <rescap:Capability Name="runFullTrust" />
+    <!-- Weather uses the Windows location service (only when the user enables location-based weather).
+         Declared so the app appears under Settings > Privacy & security > Location for packaged apps. -->
+    <DeviceCapability Name="location" />
+  </Capabilities>
+  <mp:PhoneIdentity PhoneProductId="47ad3f4e-9ecb-4e5c-8a93-2d6ae09103c0" PhonePublisherId="57ed2761-3846-40b8-bf3e-bac3de52ecc3" />
+</Package>
