@@ -57,7 +57,7 @@ internal static class EulaQa
 	internal static bool IsDiagnostic(string rel)
 	{
 		string text = rel.ToLowerInvariant();
-		if (!text.StartsWith("logs\\") && !text.StartsWith("diagnostics\\") && !text.StartsWith("crash\\") && !text.StartsWith("vaylijit\\") && !text.StartsWith("fonts\\"))
+		if (!text.StartsWith("logs\\") && !text.StartsWith("diagnostics\\") && !text.StartsWith("crash\\") && !text.StartsWith("hykejit\\") && !text.StartsWith("fonts\\"))
 		{
 			return text.EndsWith(".log");
 		}
@@ -117,7 +117,7 @@ internal static class EulaQa
 
 	private static string TrialRegistryKey()
 	{
-		return "Software\\ModiStudio\\Vayli" + AppPaths.InstanceSuffix;
+		return "Software\\ModiStudio\\HykeNotch" + AppPaths.InstanceSuffix;
 	}
 
 	internal static bool TrialRegistryExists()
@@ -129,7 +129,7 @@ internal static class EulaQa
 	public static void Static(Action<bool, string> check, StringBuilder report)
 	{
 		string text = FindDocx();
-		check(text != null, "EULA source document found (" + (text ?? "docs\\EULA_1\\Vayli_EULA_v1.0.docx missing") + ")");
+		check(text != null, "EULA source document found (" + (text ?? "docs\\EULA_1\\HykeNotch_EULA_v1.0.docx missing") + ")");
 		if (text != null)
 		{
 			List<KeyValuePair<string, string>> list = ReadDocx(text);
@@ -225,7 +225,7 @@ internal static class EulaQa
 
 	private static string FindDocx()
 	{
-		string environmentVariable = Environment.GetEnvironmentVariable("VAYLI_QA_EULA_DOCX");
+		string environmentVariable = Environment.GetEnvironmentVariable("HYKE_QA_EULA_DOCX");
 		if (!string.IsNullOrEmpty(environmentVariable) && File.Exists(environmentVariable))
 		{
 			return environmentVariable;
@@ -237,7 +237,7 @@ internal static class EulaQa
 			{
 				break;
 			}
-			string text2 = Path.Combine(text, "docs", "EULA_1", "Vayli_EULA_v1.0.docx");
+			string text2 = Path.Combine(text, "docs", "EULA_1", "HykeNotch_EULA_v1.0.docx");
 			if (File.Exists(text2))
 			{
 				return text2;
@@ -301,7 +301,6 @@ internal static class EulaQa
 		Directory.CreateDirectory(shots);
 		NotchConfig instance = NotchConfig.Instance;
 		List<string> opened = new List<string>();
-		int readerOpened = 0;
 		Action<string> openUrl = AgreementPanel.OpenUrl;
 		Action<Window> openEula = AgreementPanel.OpenEula;
 		AgreementPanel.OpenUrl = (string u) =>
@@ -310,157 +309,13 @@ internal static class EulaQa
 		};
 		AgreementPanel.OpenEula = (Window w) =>
 		{
-			readerOpened++;
 		};
 		try
 		{
 			string dataDir = AppPaths.DataDir;
-			check(!EulaAgreement.IsAccepted && EulaAgreement.ReadAcceptedVersion() == null, "fresh profile: agreement not accepted");
+			check(typeof(OnboardingWindow).Assembly.GetType("WindowsBuddy.UI.Onboarding.AgreementWindow") == null, "the one-time agreement screen has been removed from the build");
 			Dictionary<string, string> dictionary = Snapshot(dataDir);
-			bool flag = TrialRegistryExists();
-			report.AppendLine("  profile before the agreement: " + ((dictionary.Count == 0) ? "(no files)" : string.Join(", ", dictionary.Keys.OrderBy((string k) => k))));
-			int started = 0;
-			int declined = 0;
-			Func<CapsuleWindow> startNotch = () =>
-			{
-				started++;
-				return (CapsuleWindow)null;
-			};
-			OnboardingWindow onboardingWindow = new OnboardingWindow(() =>
-			{
-			}, startNotch, () =>
-			{
-				declined++;
-			});
-			onboardingWindow.Show();
-			onboardingWindow.Activate();
-			OnboardingQa.Pump(700);
-			string text = OnboardingQa.PageText(onboardingWindow);
-			check(onboardingWindow.IsAgreementShowing && onboardingWindow.Step == -1, "tour opens on the agreement (step " + onboardingWindow.Step + ")");
-			check(text.Contains("Before you start") && text.Contains("To use Hyke Notch, please read and accept its End User License Agreement."), "agreement: title 'Before you start' and one plain sentence");
-			check(text.Contains("I have read and agree to the Hyke Notch End User License Agreement"), "agreement: checkbox 'I have read and agree to the Hyke Notch End User License Agreement'");
-			check(text.Contains("End User License Agreement") && text.Contains("Privacy Policy") && !text.Contains("Terms of Service"), "agreement: links to the EULA and Privacy Policy, no Terms link");
-			SButton sButton = OnboardingQa.FindButton(onboardingWindow, "Accept and continue");
-			SButton sButton2 = OnboardingQa.FindButton(onboardingWindow, "Decline and exit");
-			check(sButton != null && sButton2 != null, "agreement: 'Accept and continue' and 'Decline and exit' buttons");
-			check(sButton != null && !sButton.IsEnabled, "Accept and continue is disabled until the box is ticked");
-			check(OnboardingQa.FindButton(onboardingWindow, "Get started") == null && OnboardingQa.FindButton(onboardingWindow, "Skip") == null && OnboardingQa.FindButton(onboardingWindow, "Back") == null, "agreement: no Skip / Back / Get started (it cannot be skipped)");
-			SCheckBox agreementBox = onboardingWindow.AgreementBox;
-			check(agreementBox != null && !agreementBox.IsChecked, "the box starts unticked");
-			check(agreementBox != null && Keyboard.FocusedElement == agreementBox, "keyboard focus starts on the checkbox (" + ((Keyboard.FocusedElement != null) ? Keyboard.FocusedElement.GetType().Name : "none") + ")");
-			foreach (TrackedText item in OnboardingQa.FindAll<TrackedText>(onboardingWindow))
-			{
-				check(item.FamilyName.StartsWith("Geist"), "agreement headline '" + item.Text + "' is set in Geist (" + item.FamilyName + ")");
-			}
-			OnboardingQa.Press(onboardingWindow, Key.Return);
-			OnboardingQa.Pump();
-			OnboardingQa.Press(onboardingWindow, Key.Right);
-			OnboardingQa.Pump(200);
-			onboardingWindow.Go(1);
-			onboardingWindow.Go(3);
-			OnboardingQa.Pump(200);
-			onboardingWindow.Finish();
-			OnboardingQa.Pump(200);
-			onboardingWindow.AcceptAgreement();
-			OnboardingQa.Pump(200);
-			sButton?.RaiseClick();
-			OnboardingQa.Pump();
-			check(onboardingWindow.IsAgreementShowing && onboardingWindow.IsVisible && started == 0 && !EulaAgreement.IsAccepted, "without ticking: Enter, Right, Go(), Finish(), Accept and a click on the disabled button all stay on the agreement (notch starts: " + started + ")");
-			Peer(check, agreementBox, AutomationControlType.CheckBox, "I have read and agree to the Hyke Notch End User License Agreement");
-			foreach (SLink item2 in OnboardingQa.FindAll<SLink>(onboardingWindow))
-			{
-				Peer(check, item2, AutomationControlType.Hyperlink, item2.Text);
-			}
-			Peer(check, sButton, AutomationControlType.Button, "Accept and continue");
-			Peer(check, sButton2, AutomationControlType.Button, "Decline and exit");
-			SClickable sClickable = OnboardingQa.FindAll<SClickable>(onboardingWindow).FirstOrDefault((SClickable c) => AutomationProperties.GetName(c) == "Close (decline and exit)");
-			check(sClickable != null, "close (X) button is named 'Close (decline and exit)' while the agreement is open");
-			AutomationPeer automationPeer = ((sButton != null) ? UIElementAutomationPeer.CreatePeerForElement(sButton) : null);
-			check(automationPeer != null && !automationPeer.IsEnabled(), "screen readers report Accept as unavailable until ticked");
-			foreach (FrameworkElement item3 in new FrameworkElement[4] { agreementBox, sButton, sButton2, sClickable }.Concat(OnboardingQa.FindAll<SLink>(onboardingWindow)))
-			{
-				check(item3 != null && item3.Focusable && item3.FocusVisualStyle != null, "focus ring on '" + ((item3 != null) ? AutomationProperties.GetName(item3) : "-") + "'");
-			}
-			string text2 = TabOrder(onboardingWindow, agreementBox, 7);
-			string text3 = string.Join(" > ", "End User License Agreement", "Privacy Policy", "Decline and exit", "Close (decline and exit)", "I have read and agree to the Hyke Notch End User License Agreement", "End User License Agreement", "Privacy Policy");
-			check(text2 == text3, "Tab order (unticked): " + text2);
-			agreementBox.Focus();
-			OnboardingQa.Pump(100);
-			KeyOn(onboardingWindow, agreementBox, Key.Space);
-			OnboardingQa.Pump(200);
-			check(agreementBox.IsChecked && sButton.IsEnabled, "Space ticks the box and enables Accept and continue");
-			string text4 = TabOrder(onboardingWindow, agreementBox, 7);
-			check(text4.Contains("Decline and exit > Accept and continue"), "Tab order (ticked) includes Accept after Decline: " + text4);
-			agreementBox.Focus();
-			OnboardingQa.Pump(100);
-			KeyOn(onboardingWindow, agreementBox, Key.Space);
-			OnboardingQa.Pump(200);
-			check(!agreementBox.IsChecked && !sButton.IsEnabled, "Space again unticks it and disables Accept");
-			IToggleProvider toggleProvider = UIElementAutomationPeer.CreatePeerForElement(agreementBox).GetPattern(PatternInterface.Toggle) as IToggleProvider;
-			toggleProvider?.Toggle();
-			OnboardingQa.Pump(200);
-			check(toggleProvider != null && agreementBox.IsChecked && toggleProvider.ToggleState == ToggleState.On, "screen-reader Toggle ticks it too");
-			foreach (SLink item4 in OnboardingQa.FindAll<SLink>(onboardingWindow))
-			{
-				item4.RaiseClick();
-			}
-			OnboardingQa.Pump(200);
-			check(readerOpened == 1, "End User License Agreement link opens the in-app reader");
-			check(opened.SequenceEqual(new string[1] { "https://vayli.in/privacy/" }), "the Privacy link opens https://vayli.in/privacy/ (" + string.Join(", ", opened) + ")");
-			check(arg1: true, "link addresses: privacy and eula on vayli.in");
-			OnboardingQa.Capture(onboardingWindow, Path.Combine(shots, "tour-agreement_ticked_PureBlack.png"));
-			sButton2?.RaiseClick();
-			OnboardingQa.Pump(600);
-			check(!onboardingWindow.IsVisible && onboardingWindow.Declined && declined == 1, "Decline and exit closes the tour and asks Hyke Notch to exit (exit callback: " + declined + ")");
-			check(started == 0, "declining never started the notch (or the trial with it)");
-			OnboardingWindow onboardingWindow2 = new OnboardingWindow(() =>
-			{
-			}, startNotch, () =>
-			{
-				declined++;
-			});
-			onboardingWindow2.Show();
-			onboardingWindow2.Activate();
-			OnboardingQa.Pump(500);
-			OnboardingQa.Press(onboardingWindow2, Key.Escape);
-			OnboardingQa.Pump(500);
-			check(!onboardingWindow2.IsVisible && onboardingWindow2.Declined && declined == 2, "Esc on the agreement = Decline and exit");
-			OnboardingWindow onboardingWindow3 = new OnboardingWindow(() =>
-			{
-			}, startNotch, () =>
-			{
-				declined++;
-			});
-			onboardingWindow3.Show();
-			OnboardingQa.Pump(400);
-			onboardingWindow3.Close();
-			OnboardingQa.Pump(400);
-			check(!onboardingWindow3.IsVisible && onboardingWindow3.Declined && declined == 3, "Alt+F4 / closing the window = Decline and exit");
-			AgreementWindow agreementWindow = new AgreementWindow();
-			agreementWindow.Show();
-			agreementWindow.Activate();
-			OnboardingQa.Pump(600);
-			string text5 = OnboardingQa.PageText(agreementWindow);
-			check(text5.Contains("Before you continue") && text5.Contains("Hyke Notch now has an End User License Agreement, so please read and accept it to keep using Hyke Notch.") && text5.Contains("I have read and agree to the Hyke Notch End User License Agreement") && text5.Contains("End User License Agreement") && text5.Contains("Privacy Policy") && !text5.Contains("Terms of Service"), "one-time screen: title, sentence, the same checkbox and links");
-			check(agreementWindow.AcceptButton.Text == "Accept and continue" && !agreementWindow.AcceptButton.IsEnabled && agreementWindow.DeclineButton.Text == "Decline and exit", "one-time screen: Accept disabled until ticked, Decline and exit");
-			check(Keyboard.FocusedElement == agreementWindow.CheckBox, "one-time screen: focus starts on the checkbox");
-			OnboardingQa.Press(agreementWindow, Key.Return);
-			OnboardingQa.Pump(200);
-			agreementWindow.Decide(accept: true);
-			OnboardingQa.Pump(200);
-			check(agreementWindow.IsVisible && !agreementWindow.Accepted && !EulaAgreement.IsAccepted, "one-time screen: Enter / Accept without ticking does nothing");
-			check(TabOrder(agreementWindow, agreementWindow.CheckBox, 7) == text3, "one-time screen: same Tab order");
-			Peer(check, agreementWindow.CheckBox, AutomationControlType.CheckBox, "I have read and agree to the Hyke Notch End User License Agreement");
-			agreementWindow.DeclineButton.RaiseClick();
-			OnboardingQa.Pump(400);
-			check(!agreementWindow.IsVisible && !agreementWindow.Accepted, "one-time screen: Decline and exit closes it (not accepted)");
-			Dictionary<string, string> dictionary2 = Snapshot(dataDir);
-			string text6 = Diff(dictionary, dictionary2);
-			check(text6 == "", "decline wrote nothing to the profile" + ((text6 == "") ? (" (" + dictionary2.Count + " files, unchanged)") : (": " + text6)));
-			check(!EulaAgreement.IsAccepted, "after declining: still not accepted");
-			check(!File.Exists(Path.Combine(dataDir, "firstrun.done")) && !File.Exists(Path.Combine(dataDir, "startup.initialized")), "after declining: no first-run marker");
-			check(flag == TrialRegistryExists() && !TrialRegistryExists(), "after declining: no trial record in the registry");
-			check(!LicenseService.Instance.HasStoredKey, "after declining: no license key was stored");
+			report.AppendLine("  profile: " + ((dictionary.Count == 0) ? "(no files)" : string.Join(", ", dictionary.Keys.OrderBy((string k) => k))));
 			EulaReaderWindow eulaReaderWindow = new EulaReaderWindow();
 			eulaReaderWindow.Show();
 			OnboardingQa.Pump(600);
@@ -480,24 +335,6 @@ internal static class EulaQa
 			{
 				string text7 = (instance.AppTheme = themeOrder[num2]);
 				OnboardingQa.Pump(500);
-				OnboardingWindow onboardingWindow4 = new OnboardingWindow(() =>
-				{
-				}, startNotch, () =>
-				{
-				});
-				onboardingWindow4.Show();
-				onboardingWindow4.Activate();
-				OnboardingQa.Pump(600);
-				Shot(check, report, onboardingWindow4, Path.Combine(shots, "tour-agreement_" + text7 + ".png"), "tour agreement " + text7);
-				onboardingWindow4.Decline();
-				OnboardingQa.Pump();
-				AgreementWindow agreementWindow2 = new AgreementWindow();
-				agreementWindow2.Show();
-				agreementWindow2.Activate();
-				OnboardingQa.Pump(600);
-				Shot(check, report, agreementWindow2, Path.Combine(shots, "one-time_" + text7 + ".png"), "one-time screen " + text7);
-				agreementWindow2.Decide(accept: false);
-				OnboardingQa.Pump();
 				EulaReaderWindow eulaReaderWindow2 = new EulaReaderWindow();
 				eulaReaderWindow2.Show();
 				OnboardingQa.Pump(600);
@@ -507,26 +344,12 @@ internal static class EulaQa
 			}
 			instance.AppTheme = "PureBlack";
 			OnboardingQa.Pump(400);
-			check(started == 0 && !EulaAgreement.IsAccepted, "after every agreement check: notch never started, agreement still not accepted");
 		}
 		finally
 		{
 			AgreementPanel.OpenUrl = openUrl;
 			AgreementPanel.OpenEula = openEula;
 		}
-	}
-
-	public static void AfterAccept(Action<bool, string> check)
-	{
-		Dictionary<string, object> dictionary = new JavaScriptSerializer().DeserializeObject(File.ReadAllText(EulaAgreement.PreferencesPath)) as Dictionary<string, object>;
-		dictionary.TryGetValue("EulaAcceptedVersion", out var value);
-		dictionary.TryGetValue("EulaAcceptedUtc", out var value2);
-		dictionary.TryGetValue("EulaAcceptedAppVersion", out var value3);
-		bool flag = value2 is string && DateTime.TryParse((string)value2, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var result) && Math.Abs((DateTime.UtcNow - result.ToUniversalTime()).TotalMinutes) < 10.0;
-		check(value as string == "1.0" && flag && value3 as string == SettingsPages.ShortVersion(), string.Concat("acceptance stored in settings\\app_preferences.json: version ", value, ", ", value2, ", Hyke Notch ", value3));
-		check(EulaAgreement.IsAccepted, "accepted: not asked again for 1.0");
-		EulaAgreement.RecordAcceptance();
-		check(EulaAgreement.IsAccepted && EulaAgreement.ReadAcceptedVersion() == "1.0", "back on 1.0 for the rest of the tour checks");
 	}
 
 	private static void Shot(Action<bool, string> check, StringBuilder report, Window win, string path, string label)

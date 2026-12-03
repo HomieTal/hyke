@@ -59,7 +59,7 @@ public static class MessageRenderer
 
 	private static readonly Dictionary<string, MessageLayoutResult> _layoutCache = new Dictionary<string, MessageLayoutResult>();
 
-	private static FontFamily DefaultFont => VayliType.Family(TypeSurface.Notch, 12.5);
+	private static FontFamily DefaultFont => HykeType.Family(TypeSurface.Notch, 12.5);
 
 	private static double MaxNotchWidth
 	{
@@ -104,7 +104,7 @@ public static class MessageRenderer
 		TextBlock textBlock = new TextBlock();
 		textBlock.FontFamily = DefaultFont;
 		textBlock.FontSize = size;
-		textBlock.FontWeight = VayliType.Medium;
+		textBlock.FontWeight = HykeType.Medium;
 		textBlock.Foreground = fg;
 		textBlock.TextAlignment = TextAlignment.Center;
 		textBlock.TextWrapping = ((!wrap) ? TextWrapping.NoWrap : TextWrapping.Wrap);

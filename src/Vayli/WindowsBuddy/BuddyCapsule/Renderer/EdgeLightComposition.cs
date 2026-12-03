@@ -149,7 +149,7 @@ internal sealed class EdgeLightComposition : IEdgeLightSurface, IDisposable
 
 	private const uint SWP_NOOWNERZORDER = 512u;
 
-	private const string ClassName = "VayliEdgeLight";
+	private const string ClassName = "HykeNotchEdgeLight";
 
 	public const double BeatGlowDepth = 13.0;
 
@@ -426,12 +426,12 @@ internal sealed class EdgeLightComposition : IEdgeLightSurface, IDisposable
 				cbSize = Marshal.SizeOf(typeof(WNDCLASSEX)),
 				lpfnWndProc = Proc,
 				hInstance = moduleHandle,
-				lpszClassName = "VayliEdgeLight"
+				lpszClassName = "HykeNotchEdgeLight"
 			};
 			RegisterClassEx(ref c);
 			_classRegistered = true;
 		}
-		IntPtr intPtr = CreateWindowEx(136839336, "VayliEdgeLight", title, int.MinValue, 0, 0, 1, 1, IntPtr.Zero, IntPtr.Zero, moduleHandle, IntPtr.Zero);
+		IntPtr intPtr = CreateWindowEx(136839336, "HykeNotchEdgeLight", title, int.MinValue, 0, 0, 1, 1, IntPtr.Zero, IntPtr.Zero, moduleHandle, IntPtr.Zero);
 		if (intPtr == IntPtr.Zero)
 		{
 			throw new InvalidOperationException("CreateWindowEx failed (" + Marshal.GetLastWin32Error() + ")");

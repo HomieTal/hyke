@@ -50,7 +50,7 @@ public class BuddyMetricDisplay : StackPanel
 			Text = value,
 			FontFamily = (flag ? BuddyTypography.FontDisplay : BuddyTypography.FontText),
 			FontSize = fontSize,
-			FontWeight = VayliType.Calm(FontWeights.SemiBold, fontSize),
+			FontWeight = HykeType.Calm(FontWeights.SemiBold, fontSize),
 			Foreground = (valueBrush ?? BuddyTokens.TextDisplayBrush),
 			LineStackingStrategy = LineStackingStrategy.BlockLineHeight
 		};

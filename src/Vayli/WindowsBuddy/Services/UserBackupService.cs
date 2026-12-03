@@ -22,7 +22,7 @@ public static class UserBackupService
 {
 	public sealed class Bundle
 	{
-		public string App = "Vayli";
+		public string App = "HykeNotch";
 
 		public string Kind = "backup";
 
@@ -39,13 +39,11 @@ public static class UserBackupService
 
 	public const long MaxBytes = 268435456L;
 
-	private const string ClipPrefix = "VAYLI-CLIP-DPAPI1:";
+	public static string DefaultFolder => Path.Combine(AppPaths.IsSandboxed ? Path.Combine(AppPaths.LocalAppData, "Documents") : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Documents"), "Hyke Notch Backups");
 
 	private static readonly string[] ContentFiles = new string[6] { "notes\\notes.json", "clipboard\\history.json", "calendar\\calendar.json", "shelf\\parked_shelves.json", "links\\bookmarks.json", "timer\\timers_state.json" };
 
 	private static readonly string[] ExtraSettings = new string[4] { "message\\settings.json", "units\\units_state.json", "sounds\\mixer_state.json", "converter_state.json" };
-
-	public static string DefaultFolder => Path.Combine(AppPaths.IsSandboxed ? Path.Combine(AppPaths.LocalAppData, "Documents") : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Documents"), "Vayli Backups");
 
 	private static string DataPath(string relative)
 	{
@@ -58,7 +56,7 @@ public static class UserBackupService
 		{
 			return null;
 		}
-		foreach (string item in Directory.GetFiles(DefaultFolder, "*.vaylibackup").OrderByDescending(File.GetLastWriteTimeUtc))
+		foreach (string item in Directory.GetFiles(DefaultFolder, "*backup").OrderByDescending(File.GetLastWriteTimeUtc))
 		{
 			try
 			{
@@ -122,8 +120,8 @@ public static class UserBackupService
 	{
 		CheckFile(DefaultFolder);
 		Directory.CreateDirectory(DefaultFolder);
-		Export(Path.Combine(DefaultFolder, "Vayli-auto-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".vaylibackup"), images: false, shelfFiles: false);
-		foreach (string item in Directory.GetFiles(DefaultFolder, "Vayli-auto-*.vaylibackup").OrderByDescending(File.GetLastWriteTimeUtc).Skip(4))
+		Export(Path.Combine(DefaultFolder, "HykeNotch-auto-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".hykebackup"), images: false, shelfFiles: false);
+		foreach (string item in Directory.GetFiles(DefaultFolder, "*-auto-*backup").OrderByDescending(File.GetLastWriteTimeUtc).Skip(4))
 		{
 			File.Delete(item);
 		}
@@ -133,7 +131,7 @@ public static class UserBackupService
 	{
 		if (Directory.Exists(DefaultFolder))
 		{
-			return !Directory.GetFiles(DefaultFolder, "Vayli-auto-*.vaylibackup").Any((string p) => DateTime.UtcNow - File.GetLastWriteTimeUtc(p) < TimeSpan.FromDays(7.0));
+			return !Directory.GetFiles(DefaultFolder, "*-auto-*backup").Any((string p) => DateTime.UtcNow - File.GetLastWriteTimeUtc(p) < TimeSpan.FromDays(7.0));
 		}
 		return true;
 	}
@@ -225,16 +223,43 @@ public static class UserBackupService
 
 	public static string DecodeClipboard(string text)
 	{
-		if (!text.StartsWith("VAYLI-CLIP-DPAPI1:", StringComparison.Ordinal))
+		int start = CipherHeaderStart(text);
+		if (start < 0)
 		{
 			return text;
 		}
-		return Encoding.UTF8.GetString(ProtectedData.Unprotect(Convert.FromBase64String(text.Substring("VAYLI-CLIP-DPAPI1:".Length)), null, DataProtectionScope.CurrentUser));
+		return Encoding.UTF8.GetString(ProtectedData.Unprotect(Convert.FromBase64String(text.Substring(start)), null, DataProtectionScope.CurrentUser));
 	}
 
 	public static string EncodeClipboard(string text)
 	{
-		return "VAYLI-CLIP-DPAPI1:" + Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(text), null, DataProtectionScope.CurrentUser));
+		return CipherPrefix + Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(text), null, DataProtectionScope.CurrentUser));
+	}
+
+	// Header reads tolerate any earlier brand prefix so pre-existing clipboard
+	// data keeps opening; new writes always use CipherPrefix.
+	public const string CipherPrefix = "HYKE-CLIP-DPAPI1:";
+
+	public const string CipherMarker = "-CLIP-DPAPI1:";
+
+	public static bool IsCipherText(string text)
+	{
+		return CipherHeaderStart(text) >= 0;
+	}
+
+	private static int CipherHeaderStart(string text)
+	{
+		if (string.IsNullOrEmpty(text))
+		{
+			return -1;
+		}
+		int at = text.IndexOf(CipherMarker, StringComparison.Ordinal);
+		if (at < 0 || at > 32)
+		{
+			return -1;
+		}
+		int colon = text.IndexOf(':', at);
+		return (colon > 0) ? (colon + 1) : -1;
 	}
 
 	public static Bundle Capture(bool images, bool shelfFiles)
@@ -408,7 +433,7 @@ public static class UserBackupService
 			}
 			bundle = Json().Deserialize<Bundle>(text);
 		}
-		if (bundle == null || bundle.App != "Vayli" || bundle.Kind != "backup" || bundle.Version != 1 || !DateTime.TryParse(bundle.CreatedUtc, out var _) || bundle.Files == null || bundle.Files.Count == 0 || bundle.Files.Count > 50 || bundle.Assets == null || bundle.Assets.Count != 0 || bundle.AssetHashes == null)
+		if (bundle == null || string.IsNullOrEmpty(bundle.App) || bundle.Kind != "backup" || bundle.Version != 1 || !DateTime.TryParse(bundle.CreatedUtc, out var _) || bundle.Files == null || bundle.Files.Count == 0 || bundle.Files.Count > 50 || bundle.Assets == null || bundle.Assets.Count != 0 || bundle.AssetHashes == null)
 		{
 			throw new InvalidDataException("Not a supported Hyke Notch backup (version 1 required).");
 		}

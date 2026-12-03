@@ -237,7 +237,7 @@ public class BuddyAnimationStyleSelector : Grid
 				option.Container.Background = new SolidColorBrush(Color.FromRgb(26, 26, 32));
 				option.Container.BorderBrush = ThemeTokens.Text;
 				option.Label.Foreground = ThemeTokens.Text;
-				option.Label.FontWeight = VayliType.Medium;
+				option.Label.FontWeight = HykeType.Medium;
 			}
 			else
 			{

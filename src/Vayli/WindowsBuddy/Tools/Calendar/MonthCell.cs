@@ -80,7 +80,7 @@ internal sealed class MonthCell : Grid
 			Visibility = Visibility.Collapsed
 		};
 		grid.Children.Add(_circle);
-		_num = BuddyTheme.Text("", 13.0, BuddyTheme.Text92, VayliType.Regular);
+		_num = BuddyTheme.Text("", 13.0, BuddyTheme.Text92, HykeType.Regular);
 		_num.HorizontalAlignment = HorizontalAlignment.Center;
 		_num.VerticalAlignment = VerticalAlignment.Center;
 		TextOptions.SetTextFormattingMode(_num, TextFormattingMode.Display);
@@ -236,6 +236,6 @@ internal sealed class MonthCell : Grid
 		}
 		fill.Background = background;
 		_num.Foreground = (_today ? ThemeTokens.AccentFg : BuddyTheme.Text92);
-		_num.FontWeight = ((_today || _selected) ? VayliType.Semibold : VayliType.Regular);
+		_num.FontWeight = ((_today || _selected) ? HykeType.Semibold : HykeType.Regular);
 	}
 }

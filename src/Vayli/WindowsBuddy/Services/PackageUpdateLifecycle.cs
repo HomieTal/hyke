@@ -50,7 +50,7 @@ public static class PackageUpdateLifecycle
 		// Please report the exception below,
 		// along with the assembly it came from, at https://github.com/icsharpcode/ILSpy/issues/new
 		// Error decompiling @060002C1 WindowsBuddy.Services.PackageUpdateLifecycle.Subscribe
-		// in assembly "C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\msix_extracted\Vayli.exe"
+		// in assembly "C:\Users\VLAD\.gemini\antigravity\brain\01c691b3-ae04-4b50-ae5e-0ae51a1b6be8\scratch\msix_extracted\HykeNotch.exe"
 		//  ---> System.ArgumentNullException: Value cannot be null. (Parameter 'source')
 		//    at System.Linq.ThrowHelper.ThrowArgumentNullException(ExceptionArgument) + 0x31
 		//    at System.Linq.Enumerable.Take[TSource](IEnumerable`1, Int32) + 0x48

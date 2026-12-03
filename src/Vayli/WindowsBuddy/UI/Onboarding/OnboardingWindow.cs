@@ -49,8 +49,6 @@ internal sealed class OnboardingWindow : Window
 
 	private readonly Func<CapsuleWindow> _startNotch;
 
-	private readonly Action _onDeclined;
-
 	private readonly bool _replay;
 
 	private readonly Grid _stepHost = new Grid();
@@ -66,8 +64,6 @@ internal sealed class OnboardingWindow : Window
 	private readonly SButton _primary;
 
 	private readonly SButton _skip;
-
-	private readonly SButton _decline;
 
 	private readonly SClickable _close;
 
@@ -85,12 +81,6 @@ internal sealed class OnboardingWindow : Window
 
 	private bool _launchAtLogin;
 
-	private bool _agreementPending;
-
-	private bool _declined;
-
-	private SCheckBox _agreeBox;
-
 	private DispatcherTimer _autoAdvance;
 
 	private Action _settle;
@@ -98,22 +88,6 @@ internal sealed class OnboardingWindow : Window
 	public int Step => _step;
 
 	public bool IsReplay => _replay;
-
-	public bool IsAgreementShowing => _agreementPending;
-
-	public bool Declined => _declined;
-
-	internal SCheckBox AgreementBox
-	{
-		get
-		{
-			if (!_agreementPending)
-			{
-				return null;
-			}
-			return _agreeBox;
-		}
-	}
 
 	internal CapsuleWindow Notch => _notch;
 
@@ -142,23 +116,21 @@ internal sealed class OnboardingWindow : Window
 	}
 
 	public OnboardingWindow(Action onFinished, CapsuleWindow notch, bool replay = false)
-		: this(onFinished, notch, null, null, agreementFirst: false, replay)
+		: this(onFinished, notch, null, replay)
 	{
 	}
 
-	public OnboardingWindow(Action onFinished, Func<CapsuleWindow> startNotch, Action onDeclined)
-		: this(onFinished, null, startNotch, onDeclined, agreementFirst: true, replay: false)
+	public OnboardingWindow(Action onFinished, Func<CapsuleWindow> startNotch, bool replay = false)
+		: this(onFinished, null, startNotch, replay)
 	{
 	}
 
-	private OnboardingWindow(Action onFinished, CapsuleWindow notch, Func<CapsuleWindow> startNotch, Action onDeclined, bool agreementFirst, bool replay)
+	private OnboardingWindow(Action onFinished, CapsuleWindow notch, Func<CapsuleWindow> startNotch, bool replay)
 	{
 		_onFinished = onFinished;
 		_notch = notch;
 		_startNotch = startNotch;
-		_onDeclined = onDeclined;
 		_replay = replay;
-		_agreementPending = agreementFirst && !replay;
 		Title = "Hyke Notch";
 		Width = 760.0;
 		Height = 540.0;
@@ -173,7 +145,7 @@ internal sealed class OnboardingWindow : Window
 		ShowInTaskbar = true;
 		UseLayoutRounding = true;
 		SnapsToDevicePixels = true;
-		VayliType.PrepareRoot(this, TypeSurface.Settings);
+		HykeType.PrepareRoot(this, TypeSurface.Settings);
 		try
 		{
 			Icon = AppIcon();
@@ -222,19 +194,6 @@ internal sealed class OnboardingWindow : Window
 			Orientation = Orientation.Horizontal,
 			VerticalAlignment = VerticalAlignment.Center
 		});
-		_decline = new SButton("Decline and exit", SButtonKind.Ghost)
-		{
-			Height = 36.0,
-			Padding = new Thickness(14.0, 0.0, 14.0, 0.0),
-			Margin = new Thickness(0.0, 0.0, 8.0, 0.0),
-			Visibility = Visibility.Collapsed
-		};
-		AutomationProperties.SetHelpText(_decline, "Closes Hyke Notch without changing anything");
-		_decline.Click += (object s, EventArgs e) =>
-		{
-			Decline();
-		};
-		stackPanel.Children.Add(_decline);
 		_skip = new SButton("Skip", SButtonKind.Ghost)
 		{
 			Height = 36.0,
@@ -323,15 +282,8 @@ internal sealed class OnboardingWindow : Window
 		{
 			if (!_finished)
 			{
-				if (_agreementPending)
-				{
-					MarkDeclined("window closed");
-				}
-				else
-				{
-					e.Cancel = true;
-					RequestSkip();
-				}
+				e.Cancel = true;
+				RequestSkip();
 			}
 		};
 		Closed += (object s, EventArgs e) =>
@@ -344,27 +296,20 @@ internal sealed class OnboardingWindow : Window
 			{
 				_autoAdvance.Stop();
 			}
-			if (_declined && _onDeclined != null)
-			{
-				try
-				{
-					_onDeclined();
-				}
-				catch (Exception ex)
-				{
-					TransactionLogger.Warn("Exit after declining the agreement failed: " + ex.Message);
-				}
-			}
 		};
 		SettingsLauncher.Redirect = BringToFront;
-		if (_agreementPending)
+		if (_notch == null && _startNotch != null && !replay)
 		{
-			ShowAgreement();
+			try
+			{
+				_notch = _startNotch();
+			}
+			catch (Exception ex)
+			{
+				TransactionLogger.Error("Starting the notch for the welcome tour failed: " + ex.Message, ex);
+			}
 		}
-		else
-		{
-			Go(0);
-		}
+		Go(0);
 	}
 
 	public static void ShowReplay()
@@ -383,7 +328,7 @@ internal sealed class OnboardingWindow : Window
 
 	public void Go(int step)
 	{
-		if (_agreementPending || step < 0 || step >= 4 || step == _step)
+		if (step < 0 || step >= 4 || step == _step)
 		{
 			return;
 		}
@@ -459,11 +404,7 @@ internal sealed class OnboardingWindow : Window
 
 	private void OnPrimary()
 	{
-		if (_agreementPending)
-		{
-			AcceptAgreement();
-		}
-		else if (_step < 3)
+		if (_step < 3)
 		{
 			Go(_step + 1);
 		}
@@ -475,28 +416,6 @@ internal sealed class OnboardingWindow : Window
 
 	private void OnKey(object sender, KeyEventArgs e)
 	{
-		if (_agreementPending)
-		{
-			if (e.Key == Key.Escape)
-			{
-				Decline();
-				e.Handled = true;
-			}
-			else if (e.Key == Key.Return || e.Key == Key.Return)
-			{
-				IInputElement focusedElement = Keyboard.FocusedElement;
-				if (!(focusedElement is SLink) && focusedElement != _decline && focusedElement != _close)
-				{
-					AcceptAgreement();
-					e.Handled = true;
-				}
-			}
-			else if (e.Key == Key.Left || e.Key == Key.Right)
-			{
-				e.Handled = true;
-			}
-			return;
-		}
 		DependencyObject dependencyObject = Keyboard.FocusedElement as DependencyObject;
 		bool flag = false;
 		for (DependencyObject dependencyObject2 = dependencyObject; dependencyObject2 != null; dependencyObject2 = VisualTreeHelper.GetParent(dependencyObject2) ?? LogicalTreeHelper.GetParent(dependencyObject2))
@@ -562,11 +481,6 @@ internal sealed class OnboardingWindow : Window
 		{
 			return;
 		}
-		if (_agreementPending)
-		{
-			Decline();
-			return;
-		}
 		if (!_skipAsked)
 		{
 			if (!SUI.Confirm(this, "Skip setup?", "Hyke Notch keeps its default look. Change it any time in Settings", "Skip", danger: false))
@@ -582,11 +496,6 @@ internal sealed class OnboardingWindow : Window
 	{
 		if (_finished)
 		{
-			return;
-		}
-		if (_agreementPending)
-		{
-			TransactionLogger.Warn("Welcome tour: finish ignored, the agreement is not accepted.");
 			return;
 		}
 		_finished = true;
@@ -842,110 +751,6 @@ internal sealed class OnboardingWindow : Window
 		}
 	}
 
-	private void ShowAgreement()
-	{
-		StackPanel stackPanel = new StackPanel();
-		stackPanel.HorizontalAlignment = HorizontalAlignment.Center;
-		stackPanel.VerticalAlignment = VerticalAlignment.Center;
-		stackPanel.Margin = new Thickness(0.0, 8.0, 0.0, 0.0);
-		StackPanel stackPanel2 = stackPanel;
-		FrameworkElement frameworkElement = BrandAssets.CreateLogo(48.0);
-		frameworkElement.HorizontalAlignment = HorizontalAlignment.Center;
-		AutomationProperties.SetName(frameworkElement, "Hyke Notch");
-		stackPanel2.Children.Add(frameworkElement);
-		UIElement uIElement = Headline("Before you start", 30.0, -0.02);
-		((FrameworkElement)uIElement).Margin = new Thickness(0.0, 18.0, 0.0, 0.0);
-		AutomationProperties.SetName(uIElement, "Before you start");
-		stackPanel2.Children.Add(uIElement);
-		FrameworkElement frameworkElement2 = Centered(SettingsTheme.Text("To use Hyke Notch, please read and accept its End User License Agreement.", 15.0, SettingsTheme.TextSecondary, FontWeights.Normal), 8.0);
-		frameworkElement2.MaxWidth = 520.0;
-		stackPanel2.Children.Add(frameworkElement2);
-		StackPanel stackPanel3 = AgreementPanel.Content(() => this, 520.0, out var box);
-		stackPanel3.Margin = new Thickness(0.0, 28.0, 0.0, 0.0);
-		stackPanel2.Children.Add(stackPanel3);
-		_agreeBox = box;
-		box.Changed += (bool v) =>
-		{
-			if (_agreementPending)
-			{
-				_primary.IsEnabled = v;
-			}
-		};
-		_page = new Page
-		{
-			View = stackPanel2
-		};
-		_stepHost.Children.Add(stackPanel2);
-		_dots.Visibility = Visibility.Hidden;
-		AutomationProperties.SetName(_dots, "");
-		_skip.Visibility = Visibility.Collapsed;
-		_back.Visibility = Visibility.Collapsed;
-		_decline.Visibility = Visibility.Visible;
-		_primary.Text = "Accept and continue";
-		_primary.IsEnabled = false;
-		AutomationProperties.SetHelpText(_primary, "Available after you tick the agreement box");
-		_close.ToolTip = "Decline and exit";
-		AutomationProperties.SetName(_close, "Close (decline and exit)");
-		Dispatcher.BeginInvoke(DispatcherPriority.Input, (Action)(() =>
-		{
-			if (_agreeBox != null)
-			{
-				_agreeBox.Focus();
-			}
-		}));
-	}
-
-	public void AcceptAgreement()
-	{
-		if (!_agreementPending || _agreeBox == null || !_agreeBox.IsChecked)
-		{
-			return;
-		}
-		EulaAgreement.RecordAcceptance();
-		_agreementPending = false;
-		if (_notch == null && _startNotch != null)
-		{
-			try
-			{
-				_notch = _startNotch();
-			}
-			catch (Exception ex)
-			{
-				TransactionLogger.Error("Starting the notch after the agreement failed: " + ex.Message, ex);
-			}
-		}
-		_decline.Visibility = Visibility.Collapsed;
-		_dots.Visibility = Visibility.Visible;
-		_primary.IsEnabled = true;
-		AutomationProperties.SetHelpText(_primary, "");
-		_close.ToolTip = "Skip setup";
-		AutomationProperties.SetName(_close, "Skip setup");
-		Go(0);
-		try
-		{
-			Activate();
-		}
-		catch
-		{
-		}
-	}
-
-	public void Decline()
-	{
-		if (!_finished && _agreementPending)
-		{
-			MarkDeclined("Decline and exit");
-			Close();
-		}
-	}
-
-	private void MarkDeclined(string how)
-	{
-		_finished = true;
-		_declined = true;
-		TransactionLogger.Info("End User License Agreement declined in the welcome tour (" + how + "); Hyke Notch exits without changes.");
-	}
-
 	private Page WelcomePage()
 	{
 		Grid grid = new Grid();
@@ -1173,7 +978,7 @@ internal sealed class OnboardingWindow : Window
 			StrokeLineJoin = PenLineJoin.Round
 		});
 		done.Children.Add(grid2);
-		TextBlock textBlock = SettingsTheme.Text("That's it", 18.0, SettingsTheme.TextPrimary, VayliType.Semibold);
+		TextBlock textBlock = SettingsTheme.Text("That's it", 18.0, SettingsTheme.TextPrimary, HykeType.Semibold);
 		textBlock.Margin = new Thickness(12.0, 0.0, 0.0, 0.0);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		done.Children.Add(textBlock);
@@ -1414,7 +1219,7 @@ internal sealed class OnboardingWindow : Window
 		stackPanel.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel.Margin = new Thickness(14.0, 0.0, 14.0, 0.0);
 		StackPanel stackPanel2 = stackPanel;
-		stackPanel2.Children.Add(SettingsTheme.Text(title, 15.0, SettingsTheme.TextPrimary, VayliType.Medium));
+		stackPanel2.Children.Add(SettingsTheme.Text(title, 15.0, SettingsTheme.TextPrimary, HykeType.Medium));
 		TextBlock textBlock = SettingsTheme.Text(detail, 13.5, SettingsTheme.TextSecondary, FontWeights.Normal);
 		textBlock.TextWrapping = TextWrapping.Wrap;
 		textBlock.Margin = new Thickness(0.0, 2.0, 0.0, 0.0);

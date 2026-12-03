@@ -88,7 +88,7 @@ public static class DropFirewall
 				try
 				{
 					string text = Get(item, "ApplicationName") as string;
-					if (!string.IsNullOrEmpty(text) && text.IndexOf("Vayli", StringComparison.OrdinalIgnoreCase) >= 0)
+					if (!string.IsNullOrEmpty(text) && text.IndexOf("HykeNotch", StringComparison.OrdinalIgnoreCase) >= 0)
 					{
 						list.Add(new DropFirewallRule
 						{

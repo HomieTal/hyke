@@ -28,7 +28,7 @@ public static class LegacyFolderCleanup
 			{
 				return "";
 			}
-			if (!string.Equals(AppPaths.FolderName, "Vayli", StringComparison.Ordinal))
+			if (!string.Equals(AppPaths.FolderName, AppPaths.CurrentFolderName, StringComparison.Ordinal))
 			{
 				return "Legacy folder: still in use this session.";
 			}
@@ -159,10 +159,7 @@ public static class LegacyFolderCleanup
 				return list;
 			}
 			string text = PersistenceHelper.ReadShared(path);
-			if (text.StartsWith("VAYLI-CLIP-DPAPI1:", StringComparison.Ordinal))
-			{
-				text = Encoding.UTF8.GetString(ProtectedData.Unprotect(Convert.FromBase64String(text.Substring("VAYLI-CLIP-DPAPI1:".Length)), null, DataProtectionScope.CurrentUser));
-			}
+			text = UserBackupService.DecodeClipboard(text);
 			object obj = ser.DeserializeObject(text);
 			object[] array = obj as object[];
 			Dictionary<string, object> dictionary = obj as Dictionary<string, object>;

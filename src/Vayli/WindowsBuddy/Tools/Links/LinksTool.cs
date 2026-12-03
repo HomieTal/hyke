@@ -320,7 +320,7 @@ public class LinksTool : IBuddyTool, IEscapeAware
 			Text = "Search",
 			FontFamily = BuddyTokens.FontText,
 			FontSize = 11.0,
-			FontWeight = VayliType.Medium,
+			FontWeight = HykeType.Medium,
 			Foreground = BuddyTokens.Text60Brush,
 			VerticalAlignment = VerticalAlignment.Center
 		});
@@ -907,7 +907,7 @@ public class LinksTool : IBuddyTool, IEscapeAware
 			Text = "Saved links",
 			FontFamily = BuddyTokens.FontText,
 			FontSize = 11.0,
-			FontWeight = VayliType.Medium,
+			FontWeight = HykeType.Medium,
 			Foreground = BuddyTokens.Text60Brush,
 			VerticalAlignment = VerticalAlignment.Center,
 			Margin = new Thickness(0.0, 0.0, 8.0, 0.0)
@@ -1084,7 +1084,7 @@ public class LinksTool : IBuddyTool, IEscapeAware
 				Text = AvatarLetter(text, text),
 				FontFamily = BuddyTokens.FontText,
 				FontSize = 11.0,
-				FontWeight = VayliType.Medium,
+				FontWeight = HykeType.Medium,
 				Foreground = BuddyTokens.Text80Brush,
 				HorizontalAlignment = HorizontalAlignment.Center,
 				VerticalAlignment = VerticalAlignment.Center
@@ -1168,7 +1168,7 @@ public class LinksTool : IBuddyTool, IEscapeAware
 		textBlock.Text = text2;
 		textBlock.FontFamily = BuddyTokens.FontText;
 		textBlock.FontSize = 13.5;
-		textBlock.FontWeight = VayliType.Medium;
+		textBlock.FontWeight = HykeType.Medium;
 		textBlock.Foreground = BuddyTokens.Text100Brush;
 		textBlock.TextTrimming = TextTrimming.CharacterEllipsis;
 		textBlock.TextWrapping = TextWrapping.NoWrap;
@@ -1957,7 +1957,7 @@ public class LinksTool : IBuddyTool, IEscapeAware
 			Text = text,
 			FontFamily = BuddyTokens.FontText,
 			FontSize = 13.0,
-			FontWeight = VayliType.Medium,
+			FontWeight = HykeType.Medium,
 			Foreground = (primary ? BuddyTheme.PrimaryInk : BuddyTokens.Text60Brush),
 			VerticalAlignment = VerticalAlignment.Center,
 			HorizontalAlignment = HorizontalAlignment.Center

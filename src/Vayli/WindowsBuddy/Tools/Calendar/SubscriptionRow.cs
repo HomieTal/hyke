@@ -78,7 +78,7 @@ internal sealed class SubscriptionRow : Grid
 		{
 			VerticalAlignment = VerticalAlignment.Center
 		};
-		_name = BuddyTheme.Text("", 13.0, BuddyTheme.Text92, VayliType.Medium);
+		_name = BuddyTheme.Text("", 13.0, BuddyTheme.Text92, HykeType.Medium);
 		_name.TextTrimming = TextTrimming.CharacterEllipsis;
 		stackPanel.Children.Add(_name);
 		_status = BuddyTheme.Text("", 11.0, BuddyTheme.Text50, FontWeights.Normal);

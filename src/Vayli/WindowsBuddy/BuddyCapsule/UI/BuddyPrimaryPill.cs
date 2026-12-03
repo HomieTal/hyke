@@ -53,7 +53,7 @@ public sealed class BuddyPrimaryPill : Border
 			Content = FluentIcons.Create(icon, glyph, BuddyTheme.PrimaryInk, filled: false)
 		};
 		stackPanel.Children.Add(_icon);
-		_label = BuddyTheme.Text(text, 13.0, BuddyTheme.PrimaryInk, VayliType.Medium);
+		_label = BuddyTheme.Text(text, 13.0, BuddyTheme.PrimaryInk, HykeType.Medium);
 		_label.VerticalAlignment = VerticalAlignment.Center;
 		_label.Margin = new Thickness(gap, 0.0, 0.0, 0.0);
 		stackPanel.Children.Add(_label);

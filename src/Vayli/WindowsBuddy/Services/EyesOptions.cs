@@ -8,6 +8,6 @@ public sealed class EyesOptions
 
 	public EyesOptions()
 	{
-		Skin = "vayli";
+		Skin = "hyke";
 	}
 }

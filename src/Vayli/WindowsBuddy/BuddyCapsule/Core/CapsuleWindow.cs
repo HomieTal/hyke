@@ -1035,7 +1035,7 @@ public class CapsuleWindow : Window, INotchSurface
 
 	private bool _petRowHitTest;
 
-	private VayliRobotMark _petHeader;
+	private HykeRobotMark _petHeader;
 
 	private bool _petInitialized;
 
@@ -1780,7 +1780,7 @@ public class CapsuleWindow : Window, INotchSurface
 		BannerShadow = CreateBannerShadow();
 		Detail60 = Ink(Colors.White, 179);
 		ArtColors = new ConditionalWeakTable<ImageSource, object>();
-		DwmComposed = Environment.GetEnvironmentVariable("VAYLI_LAYERED") != "1" && CompositionSupported();
+		DwmComposed = Environment.GetEnvironmentVariable("HYKE_LAYERED") != "1" && CompositionSupported();
 		SolidColorBrush solidColorBrush = new SolidColorBrush(System.Windows.Media.Color.FromArgb(24, byte.MaxValue, byte.MaxValue, byte.MaxValue));
 		solidColorBrush.Freeze();
 		TabActiveBrush = solidColorBrush;
@@ -1948,7 +1948,7 @@ public class CapsuleWindow : Window, INotchSurface
 		Height = 388.0;
 		SnapsToDevicePixels = true;
 		UseLayoutRounding = true;
-		VayliType.PrepareRoot(this, TypeSurface.Notch);
+		HykeType.PrepareRoot(this, TypeSurface.Notch);
 		LiveMessageVisuals.Crisp(this);
 		_clearTypeOpaque = NotchConfig.Instance.Opacity >= 0.999;
 		if (!_clearTypeHandlerRegistered)
@@ -3904,9 +3904,9 @@ public class CapsuleWindow : Window, INotchSurface
 		_collapsedPrimaryValueText = new TextBlock
 		{
 			Text = DateTime.Now.ToString("h:mm tt"),
-			FontWeight = VayliType.Medium,
+			FontWeight = HykeType.Medium,
 			Foreground = current.Foreground,
-			FontFamily = VayliType.Family(TypeSurface.Notch, 12.5),
+			FontFamily = HykeType.Family(TypeSurface.Notch, 12.5),
 			VerticalAlignment = VerticalAlignment.Center
 		};
 		BuddyTypography.SetTabularFigures(_collapsedPrimaryValueText);
@@ -3969,7 +3969,7 @@ public class CapsuleWindow : Window, INotchSurface
 			Text = liveTelemetry.BatteryPercent.ToString(),
 			FontWeight = FontWeights.Medium,
 			Foreground = current.Foreground,
-			FontFamily = VayliType.Family(TypeSurface.Notch, 12.5),
+			FontFamily = HykeType.Family(TypeSurface.Notch, 12.5),
 			VerticalAlignment = VerticalAlignment.Center
 		};
 		BuddyTypography.SetTabularFigures(_collapsedBatteryText);
@@ -4051,9 +4051,9 @@ public class CapsuleWindow : Window, INotchSurface
 		{
 			Text = "Welcome to Hyke Notch",
 			FontSize = PrimaryFontSize,
-			FontWeight = VayliType.Medium,
+			FontWeight = HykeType.Medium,
 			Foreground = System.Windows.Media.Brushes.White,
-			FontFamily = VayliType.Family(TypeSurface.Notch, PrimaryFontSize),
+			FontFamily = HykeType.Family(TypeSurface.Notch, PrimaryFontSize),
 			VerticalAlignment = VerticalAlignment.Center,
 			HorizontalAlignment = System.Windows.HorizontalAlignment.Center,
 			MaxWidth = 152.0,
@@ -4083,7 +4083,7 @@ public class CapsuleWindow : Window, INotchSurface
 			FontSize = SecondaryFontSize,
 			FontWeight = FontWeights.Normal,
 			Foreground = current.Foreground,
-			FontFamily = VayliType.Family(TypeSurface.Notch, SecondaryFontSize),
+			FontFamily = HykeType.Family(TypeSurface.Notch, SecondaryFontSize),
 			TextTrimming = TextTrimming.CharacterEllipsis,
 			TextWrapping = TextWrapping.NoWrap,
 			VerticalAlignment = VerticalAlignment.Center,
@@ -4183,7 +4183,7 @@ public class CapsuleWindow : Window, INotchSurface
 			NotchEditing.Changed -= RefreshEditing;
 			NotchEditing.AddWidgetRequested -= addWidget;
 		};
-		VayliType.PrepareRoot(_expandedContent, TypeSurface.Capsule);
+		HykeType.PrepareRoot(_expandedContent, TypeSurface.Capsule);
 		RenderOptions.SetClearTypeHint(_expandedContent, ClearTypeHint.Enabled);
 		Grid.SetRow(_capsuleHeader, 0);
 		_expandedContent.Children.Add(_capsuleHeader);
@@ -8709,9 +8709,9 @@ public class CapsuleWindow : Window, INotchSurface
 			{
 				Text = act.Title,
 				FontSize = PrimaryFontSize,
-				FontWeight = VayliType.Medium,
+				FontWeight = HykeType.Medium,
 				Foreground = foregroundBrush,
-				FontFamily = VayliType.Family(TypeSurface.Notch, PrimaryFontSize),
+				FontFamily = HykeType.Family(TypeSurface.Notch, PrimaryFontSize),
 				VerticalAlignment = VerticalAlignment.Center,
 				Margin = new Thickness(0.0, 0.0, 8.0, 0.0)
 			};
@@ -8863,9 +8863,9 @@ public class CapsuleWindow : Window, INotchSurface
 		TextBlock textBlock = new TextBlock();
 		textBlock.Text = act.Title ?? "";
 		textBlock.FontSize = PrimaryFontSize;
-		textBlock.FontWeight = VayliType.Medium;
+		textBlock.FontWeight = HykeType.Medium;
 		textBlock.Foreground = foregroundBrush;
-		textBlock.FontFamily = VayliType.Family(TypeSurface.Notch, PrimaryFontSize);
+		textBlock.FontFamily = HykeType.Family(TypeSurface.Notch, PrimaryFontSize);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		textBlock.Margin = new Thickness(5.0, 0.0, 0.0, 0.0);
 		TextBlock element2 = textBlock;
@@ -8956,9 +8956,9 @@ public class CapsuleWindow : Window, INotchSurface
 			{
 				Text = text,
 				FontSize = PrimaryFontSize,
-				FontWeight = VayliType.Medium,
+				FontWeight = HykeType.Medium,
 				Foreground = fg,
-				FontFamily = VayliType.Family(TypeSurface.Notch, PrimaryFontSize),
+				FontFamily = HykeType.Family(TypeSurface.Notch, PrimaryFontSize),
 				VerticalAlignment = VerticalAlignment.Center,
 				HorizontalAlignment = System.Windows.HorizontalAlignment.Center
 			};
@@ -9442,7 +9442,7 @@ public class CapsuleWindow : Window, INotchSurface
 		textBlock.FontSize = SecondaryFontSize;
 		textBlock.FontWeight = weight;
 		textBlock.Foreground = new SolidColorBrush(color);
-		textBlock.FontFamily = VayliType.Family(TypeSurface.Notch, SecondaryFontSize);
+		textBlock.FontFamily = HykeType.Family(TypeSurface.Notch, SecondaryFontSize);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		textBlock.Margin = new Thickness(2.0, 0.0, 2.0, 0.0);
 		return textBlock;
@@ -9523,7 +9523,7 @@ public class CapsuleWindow : Window, INotchSurface
 		textBlock.FontSize = size;
 		textBlock.FontWeight = weight;
 		textBlock.Foreground = fg;
-		textBlock.FontFamily = VayliType.Family(TypeSurface.Notch, size);
+		textBlock.FontFamily = HykeType.Family(TypeSurface.Notch, size);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		textBlock.TextTrimming = TextTrimming.CharacterEllipsis;
 		TextBlock textBlock2 = textBlock;
@@ -9604,13 +9604,13 @@ public class CapsuleWindow : Window, INotchSurface
 		if (_collapsedPrimaryValueText != null)
 		{
 			_collapsedPrimaryValueText.FontSize = PrimaryFontSize;
-			_collapsedPrimaryValueText.FontFamily = VayliType.Family(TypeSurface.Notch, PrimaryFontSize);
+			_collapsedPrimaryValueText.FontFamily = HykeType.Family(TypeSurface.Notch, PrimaryFontSize);
 			CenterCaps(_collapsedPrimaryValueText);
 		}
 		if (_collapsedBatteryText != null)
 		{
 			_collapsedBatteryText.FontSize = NumberFontSize;
-			_collapsedBatteryText.FontFamily = VayliType.Family(TypeSurface.Notch, NumberFontSize);
+			_collapsedBatteryText.FontFamily = HykeType.Family(TypeSurface.Notch, NumberFontSize);
 			CenterCaps(_collapsedBatteryText);
 		}
 		if (_restingSeparator != null)
@@ -10103,7 +10103,7 @@ public class CapsuleWindow : Window, INotchSurface
 	internal static double MessageLineWidth(string title, string detail)
 	{
 		double messageScale = MessageScale;
-		return Math.Min(260.0 * messageScale, CopyWidth(title, 15.0 * messageScale, VayliType.Semibold)) + (string.IsNullOrWhiteSpace(detail) ? 0.0 : (6.0 * messageScale + CopyWidth("· " + detail, 13.5 * messageScale, VayliType.Regular)));
+		return Math.Min(260.0 * messageScale, CopyWidth(title, 15.0 * messageScale, HykeType.Semibold)) + (string.IsNullOrWhiteSpace(detail) ? 0.0 : (6.0 * messageScale + CopyWidth("· " + detail, 13.5 * messageScale, HykeType.Regular)));
 	}
 
 	private static double ButtonsWidth(IEnumerable<string> labels, bool calendar)
@@ -10114,7 +10114,7 @@ public class CapsuleWindow : Window, INotchSurface
 		{
 			return 0.0;
 		}
-		return 12.0 * k + list.Sum((string l) => CopyWidth(l, 13.0 * k, VayliType.Medium) + 22.0 * k) + (double)((list.Count - 1) * 8) * k + (calendar ? (18.0 * k) : 0.0);
+		return 12.0 * k + list.Sum((string l) => CopyWidth(l, 13.0 * k, HykeType.Medium) + 22.0 * k) + (double)((list.Count - 1) * 8) * k + (calendar ? (18.0 * k) : 0.0);
 	}
 
 	private FrameworkElement BuildChargingVisual(NotchActivity act)
@@ -10199,9 +10199,9 @@ public class CapsuleWindow : Window, INotchSurface
 		}
 		else
 		{
-			VayliRobotMark vayliRobotMark = new VayliRobotMark(MessageRobot(StatusMessageHeight));
-			vayliRobotMark.VerticalAlignment = VerticalAlignment.Center;
-			obj = vayliRobotMark;
+			HykeRobotMark hykeRobotMark = new HykeRobotMark(MessageRobot(StatusMessageHeight));
+			hykeRobotMark.VerticalAlignment = VerticalAlignment.Center;
+			obj = hykeRobotMark;
 		}
 		FrameworkElement element = (FrameworkElement)obj;
 		grid2.Children.Add(element);
@@ -10602,9 +10602,9 @@ public class CapsuleWindow : Window, INotchSurface
 		TextBlock textBlock = new TextBlock();
 		textBlock.Text = label;
 		textBlock.FontSize = 13.0 * messageScale;
-		textBlock.FontWeight = VayliType.Medium;
+		textBlock.FontWeight = HykeType.Medium;
 		textBlock.Foreground = ink;
-		textBlock.FontFamily = VayliType.Family(TypeSurface.Notch, 13.0);
+		textBlock.FontFamily = HykeType.Family(TypeSurface.Notch, 13.0);
 		textBlock.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		TextBlock textBlock2 = textBlock;
@@ -10776,9 +10776,9 @@ public class CapsuleWindow : Window, INotchSurface
 		TextBlock textBlock = new TextBlock();
 		textBlock.Text = text ?? "";
 		textBlock.FontSize = size;
-		textBlock.FontWeight = VayliType.Semibold;
+		textBlock.FontWeight = HykeType.Semibold;
 		textBlock.Foreground = NotchInk.Primary;
-		textBlock.FontFamily = VayliType.Family(TypeSurface.Notch, size);
+		textBlock.FontFamily = HykeType.Family(TypeSurface.Notch, size);
 		textBlock.TextTrimming = TextTrimming.CharacterEllipsis;
 		textBlock.TextWrapping = TextWrapping.NoWrap;
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
@@ -10789,7 +10789,7 @@ public class CapsuleWindow : Window, INotchSurface
 
 	private static TextBlock MessageDetail(string text)
 	{
-		TextBlock textBlock = NotchText(text ?? "", 13.5 * MessageScale, VayliType.Regular, Detail60);
+		TextBlock textBlock = NotchText(text ?? "", 13.5 * MessageScale, HykeType.Regular, Detail60);
 		LiveMessageVisuals.Crisp(textBlock);
 		textBlock.RenderTransform = Transform.Identity;
 		textBlock.TextTrimming = TextTrimming.CharacterEllipsis;
@@ -10896,7 +10896,7 @@ public class CapsuleWindow : Window, INotchSurface
 		textBlock.Text = copy ?? "";
 		textBlock.FontSize = size;
 		textBlock.FontWeight = weight;
-		textBlock.FontFamily = VayliType.Family(TypeSurface.Notch, size);
+		textBlock.FontFamily = HykeType.Family(TypeSurface.Notch, size);
 		TextBlock textBlock2 = textBlock;
 		LiveMessageVisuals.Crisp(textBlock2);
 		textBlock2.Measure(new System.Windows.Size(double.PositiveInfinity, double.PositiveInfinity));
@@ -10963,7 +10963,7 @@ public class CapsuleWindow : Window, INotchSurface
 		{
 			num = 64.0;
 			string copy = MomentSubtitle(notchActivity);
-			val = 32.0 * messageScale + 16.0 * messageScale + Math.Max(CopyWidth(MomentTitle(notchActivity), 16.0 * messageScale, VayliType.Semibold), CopyWidth(copy, 13.0 * messageScale, VayliType.Regular)) + 56.0 * messageScale;
+			val = 32.0 * messageScale + 16.0 * messageScale + Math.Max(CopyWidth(MomentTitle(notchActivity), 16.0 * messageScale, HykeType.Semibold), CopyWidth(copy, 13.0 * messageScale, HykeType.Regular)) + 56.0 * messageScale;
 			val = Math.Max(300.0 * messageScale, Math.Min(480.0 * messageScale, val));
 		}
 		else if (UsesStatusPill(snap))
@@ -10988,11 +10988,11 @@ public class CapsuleWindow : Window, INotchSurface
 			val = num2 + 10.0 * messageScale + MessageLineWidth(title, text) + 2.0 * MessageSideInset(card: false) + 6.0 * messageScale;
 			if (notchActivity.Type == ActivityType.BluetoothConnected || notchActivity.Type == ActivityType.BluetoothDisconnected)
 			{
-				val = MessageGlyph(StatusMessageHeight) + 10.0 * messageScale + CopyWidth(notchActivity.Title, 15.0 * messageScale, VayliType.Semibold) + 8.0 * messageScale + CopyWidth(text, 13.5 * messageScale, VayliType.Regular) + 2.0 * MessageSideInset(card: false) + 4.0 * messageScale + BluetoothPresentation.BatteryRoom(notchActivity.Title, messageScale);
+				val = MessageGlyph(StatusMessageHeight) + 10.0 * messageScale + CopyWidth(notchActivity.Title, 15.0 * messageScale, HykeType.Semibold) + 8.0 * messageScale + CopyWidth(text, 13.5 * messageScale, HykeType.Regular) + 2.0 * MessageSideInset(card: false) + 4.0 * messageScale + BluetoothPresentation.BatteryRoom(notchActivity.Title, messageScale);
 			}
 			if (notchActivity.Type == ActivityType.Volume)
 			{
-				val = 22.0 * messageScale + 10.0 * messageScale + CopyWidth("Volume", 15.0 * messageScale, VayliType.Semibold) + 20.0 * messageScale + 64.0 * messageScale + 12.0 * messageScale + CopyWidth("100%", 13.5 * messageScale, VayliType.Regular) + 2.0 * MessageSideInset(card: false);
+				val = 22.0 * messageScale + 10.0 * messageScale + CopyWidth("Volume", 15.0 * messageScale, HykeType.Semibold) + 20.0 * messageScale + 64.0 * messageScale + 12.0 * messageScale + CopyWidth("100%", 13.5 * messageScale, HykeType.Regular) + 2.0 * MessageSideInset(card: false);
 			}
 			val = Math.Max(NotchConfig.Instance.GetCollapsedWidth(), Math.Min(CompactMessages ? 360.0 : (480.0 * messageScale), val));
 		}
@@ -11085,7 +11085,7 @@ public class CapsuleWindow : Window, INotchSurface
 		{
 			Width = new GridLength(1.0, GridUnitType.Star)
 		});
-		grid2.Children.Add(new VayliRobotMark(32.0 * messageScale)
+		grid2.Children.Add(new HykeRobotMark(32.0 * messageScale)
 		{
 			VerticalAlignment = VerticalAlignment.Center
 		});
@@ -11184,9 +11184,9 @@ public class CapsuleWindow : Window, INotchSurface
 		}
 		else
 		{
-			VayliRobotMark vayliRobotMark = new VayliRobotMark(MessageRobot(num));
-			vayliRobotMark.VerticalAlignment = VerticalAlignment.Center;
-			obj = vayliRobotMark;
+			HykeRobotMark hykeRobotMark = new HykeRobotMark(MessageRobot(num));
+			hykeRobotMark.VerticalAlignment = VerticalAlignment.Center;
+			obj = hykeRobotMark;
 		}
 		FrameworkElement frameworkElement = (FrameworkElement)obj;
 		frameworkElement.Margin = new Thickness(0.0, 0.0, 10.0 * messageScale, 0.0);
@@ -11751,7 +11751,7 @@ public class CapsuleWindow : Window, INotchSurface
 		{
 			TextBlock textBlock = new TextBlock();
 			textBlock.FontSize = PrimaryFontSize;
-			textBlock.FontFamily = VayliType.Family(TypeSurface.Notch, PrimaryFontSize);
+			textBlock.FontFamily = HykeType.Family(TypeSurface.Notch, PrimaryFontSize);
 			textBlock.TextTrimming = TextTrimming.WordEllipsis;
 			textBlock.TextWrapping = TextWrapping.NoWrap;
 			textBlock.VerticalAlignment = VerticalAlignment.Center;
@@ -11759,15 +11759,15 @@ public class CapsuleWindow : Window, INotchSurface
 			TextBlock textBlock2 = textBlock;
 			_mediaTitleRun = new Run(text)
 			{
-				FontWeight = VayliType.Medium,
+				FontWeight = HykeType.Medium,
 				Foreground = primaryBrush
 			};
 			textBlock2.Inlines.Add(_mediaTitleRun);
 			_mediaArtistRun = new Run(string.IsNullOrEmpty(text2) ? "" : ("  ·  " + text2))
 			{
 				FontSize = SecondaryFontSize,
-				FontFamily = VayliType.Family(TypeSurface.Notch, SecondaryFontSize),
-				FontWeight = VayliType.Regular,
+				FontFamily = HykeType.Family(TypeSurface.Notch, SecondaryFontSize),
+				FontWeight = HykeType.Regular,
 				Foreground = NotchGlyphs.SecondaryBrush
 			};
 			textBlock2.Inlines.Add(_mediaArtistRun);
@@ -11829,9 +11829,9 @@ public class CapsuleWindow : Window, INotchSurface
 			{
 				Text = text,
 				FontSize = NotchSize(13.0),
-				FontWeight = VayliType.Medium,
+				FontWeight = HykeType.Medium,
 				Foreground = primaryBrush,
-				FontFamily = VayliType.Family(TypeSurface.Notch, NotchSize(13.0)),
+				FontFamily = HykeType.Family(TypeSurface.Notch, NotchSize(13.0)),
 				TextTrimming = TextTrimming.CharacterEllipsis,
 				TextWrapping = TextWrapping.NoWrap,
 				Margin = new Thickness(0.0, Math.Round(-1.0 * activityScale), Math.Round(8.0 * activityScale), 0.0)
@@ -11841,9 +11841,9 @@ public class CapsuleWindow : Window, INotchSurface
 			{
 				Text = (text2 ?? ""),
 				FontSize = SecondaryFontSize,
-				FontWeight = VayliType.Regular,
+				FontWeight = HykeType.Regular,
 				Foreground = NotchGlyphs.SecondaryBrush,
-				FontFamily = VayliType.Family(TypeSurface.Notch, SecondaryFontSize),
+				FontFamily = HykeType.Family(TypeSurface.Notch, SecondaryFontSize),
 				TextTrimming = TextTrimming.CharacterEllipsis,
 				TextWrapping = TextWrapping.NoWrap,
 				Margin = new Thickness(0.0, Math.Round(1.0 * activityScale), Math.Round(8.0 * activityScale), 0.0)
@@ -11853,13 +11853,13 @@ public class CapsuleWindow : Window, INotchSurface
 			_mediaRemainingText = new TextBlock
 			{
 				FontSize = SecondaryFontSize,
-				FontWeight = VayliType.Regular,
+				FontWeight = HykeType.Regular,
 				Foreground = NotchGlyphs.SecondaryBrush,
-				FontFamily = VayliType.Family(TypeSurface.Notch, SecondaryFontSize),
+				FontFamily = HykeType.Family(TypeSurface.Notch, SecondaryFontSize),
 				VerticalAlignment = VerticalAlignment.Center,
 				Margin = new Thickness(0.0, Math.Round(1.0 * activityScale), 0.0, 0.0)
 			};
-			VayliType.Tabular(_mediaRemainingText);
+			HykeType.Tabular(_mediaRemainingText);
 			Grid.SetColumn(_mediaRemainingText, 1);
 			grid6.Children.Add(_mediaRemainingText);
 			_mediaRemainingText.MinWidth = Math.Round(42.0 * activityScale);
@@ -12038,7 +12038,7 @@ public class CapsuleWindow : Window, INotchSurface
 		_mediaFitWidth = text.ActualWidth;
 		_mediaFitTitle = text2;
 		_mediaFitArtist = _mediaCompactArtist;
-		Typeface face = new Typeface(text.FontFamily, FontStyles.Normal, VayliType.Medium, FontStretches.Normal);
+		Typeface face = new Typeface(text.FontFamily, FontStyles.Normal, HykeType.Medium, FontStretches.Normal);
 		double dpi = VisualTreeHelper.GetDpi(text).PixelsPerDip;
 		Func<string, double> func = (string value) => new FormattedText(value, CultureInfo.CurrentCulture, System.Windows.FlowDirection.LeftToRight, face, text.FontSize, PrimaryBrush, dpi).WidthIncludingTrailingWhitespace;
 		double num = func(text2);
@@ -12549,7 +12549,7 @@ public class CapsuleWindow : Window, INotchSurface
 		}
 		else if (_petHeader == null)
 		{
-			_petHeader = new VayliRobotMark(28.0)
+			_petHeader = new HykeRobotMark(28.0)
 			{
 				Margin = new Thickness(0.0, 0.0, 8.0, 0.0),
 				VerticalAlignment = VerticalAlignment.Center
@@ -13067,10 +13067,10 @@ public class CapsuleWindow : Window, INotchSurface
 		{
 			Width = GridLength.Auto
 		});
-		VayliRobotMark vayliRobotMark = new VayliRobotMark(MessageRobot(num));
-		vayliRobotMark.VerticalAlignment = VerticalAlignment.Center;
-		vayliRobotMark.Margin = new Thickness(0.0, 0.0, 10.0 * messageScale, 0.0);
-		VayliRobotMark element = vayliRobotMark;
+		HykeRobotMark hykeRobotMark = new HykeRobotMark(MessageRobot(num));
+		hykeRobotMark.VerticalAlignment = VerticalAlignment.Center;
+		hykeRobotMark.Margin = new Thickness(0.0, 0.0, 10.0 * messageScale, 0.0);
+		HykeRobotMark element = hykeRobotMark;
 		grid2.Children.Add(element);
 		Grid grid3 = MessageLine(title, detail, out var heading);
 		if (flag2 && activity.Type != ActivityType.BatteryLow)

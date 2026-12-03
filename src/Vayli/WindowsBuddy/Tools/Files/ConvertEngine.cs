@@ -960,7 +960,7 @@ public static class ConvertEngine
 			{
 				return "Save folder is missing";
 			}
-			string path = Path.Combine(dir, ".vayli-write-test-" + Guid.NewGuid().ToString("N").Substring(0, 8));
+			string path = Path.Combine(dir, ".hyke-write-test-" + Guid.NewGuid().ToString("N").Substring(0, 8));
 			using (new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose))
 			{
 			}

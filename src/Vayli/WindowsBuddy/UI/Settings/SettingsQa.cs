@@ -193,10 +193,10 @@ public static class SettingsQa
 				instance2.OpenOn = "click";
 				check(instance2.OpensOnClick, "opens-on click");
 				instance2.OpenOn = "hover";
-				check(PageInfo.All.Length == 8, "sidebar has 8 pages");
+				check(PageInfo.All.Length == 7, "sidebar has 7 pages");
 				current.Navigate("updates");
 				Pump();
-				check(current.CurrentPage == "license", "old 'updates' page opens Plan & Updates");
+				check(current.CurrentPage == "about", "old 'updates' page opens About");
 				current.Navigate("module:clock");
 				Pump();
 				check(current.CurrentPage == "module:clock", "module settings stay reachable");
@@ -290,7 +290,7 @@ public static class SettingsQa
 				check(SettingsSearch.Find("hover").Any((SettingsSearch.Hit h) => h.Title == "Opens on"), "search finds Opens on");
 				check(!SettingsSearch.Find("animation speed").Any((SettingsSearch.Hit h) => h.Title == "Animation speed") && !SettingsSearch.Find("hover").Any((SettingsSearch.Hit h) => h.Title == "Open on hover"), "removed Animation speed / Open on hover settings are not searchable");
 				check(SettingsSearch.Find("celsius").Any((SettingsSearch.Hit h) => h.Page == "general"), "search finds Temperature by keyword");
-				check(SettingsSearch.Find("update").Any((SettingsSearch.Hit h) => h.Page == "license"), "search finds Updates on Plan & Updates");
+				check(SettingsSearch.Find("update").Any((SettingsSearch.Hit h) => h.Page == "about"), "search finds Updates on About");
 				check(SettingsSearch.Find("login").Any((SettingsSearch.Hit h) => h.Title == "Launch at login"), "search finds Launch at login");
 				check(SettingsSearch.Find("outline").Any((SettingsSearch.Hit h) => h.Page == "appearance"), "search finds Outline on appearance page");
 				check(SettingsSearch.Find("blur").Any((SettingsSearch.Hit h) => h.Page == "appearance"), "search finds Background blur on appearance page");

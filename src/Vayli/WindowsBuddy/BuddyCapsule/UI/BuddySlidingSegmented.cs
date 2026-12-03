@@ -67,8 +67,8 @@ public class BuddySlidingSegmented : Border
 			{
 				Text = labels[i],
 				FontSize = fontSize,
-				FontWeight = VayliType.Medium,
-				FontFamily = VayliType.Family(TypeSurface.Capsule, fontSize),
+				FontWeight = HykeType.Medium,
+				FontFamily = HykeType.Family(TypeSurface.Capsule, fontSize),
 				HorizontalAlignment = HorizontalAlignment.Center,
 				VerticalAlignment = VerticalAlignment.Center
 			};

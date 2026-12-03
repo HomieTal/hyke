@@ -201,7 +201,7 @@ internal class SSegmented : Border
 			FontWeight[] array = new FontWeight[2]
 			{
 				FontWeights.Normal,
-				VayliType.Medium
+				HykeType.Medium
 			};
 			foreach (FontWeight weight in array)
 			{
@@ -261,7 +261,7 @@ internal class SSegmented : Border
 				foreground = ((IsEnabled && _segs[i].IsMouseOver) ? SettingsTheme.TextPrimary : SettingsTheme.TextSecondary);
 			}
 			textBlock.Foreground = foreground;
-			_labels[i].FontWeight = VayliType.Medium;
+			_labels[i].FontWeight = HykeType.Medium;
 		}
 		AutomationProperties.SetItemStatus(this, _selected ?? "");
 		_indicator.Opacity = (IsEnabled ? 1.0 : 0.4);

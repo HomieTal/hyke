@@ -295,9 +295,9 @@ public static class BuddyTokens
 	[Obsolete("Removed in monochrome redesign. Preserved only for legacy tabs.")]
 	public static readonly Brush SignatureOrangeBrush = BuddyOrangeBrush;
 
-	public static FontFamily FontDisplay => VayliType.Family(TypeSurface.Capsule, 28.0);
+	public static FontFamily FontDisplay => HykeType.Family(TypeSurface.Capsule, 28.0);
 
-	public static FontFamily FontText => VayliType.Family(TypeSurface.Capsule, 13.0);
+	public static FontFamily FontText => HykeType.Family(TypeSurface.Capsule, 13.0);
 
 	public static Brush FreezeBrush(Brush b)
 	{

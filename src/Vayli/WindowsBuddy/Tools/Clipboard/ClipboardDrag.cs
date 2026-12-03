@@ -220,7 +220,7 @@ public static class ClipboardDrag
 		}
 	}
 
-	public const string Marker = "Vayli.ClipboardDrag";
+	public const string Marker = "HykeNotch.ClipboardDrag";
 
 	private static readonly List<string> temporary = new List<string>();
 
@@ -228,7 +228,7 @@ public static class ClipboardDrag
 
 	public static bool Active { get; private set; }
 
-	public static string TempRoot => Path.Combine(Path.GetTempPath(), "Vayli", "ClipboardDrag");
+	public static string TempRoot => Path.Combine(Path.GetTempPath(), "HykeNotch", "ClipboardDrag");
 
 	public static bool PastThreshold(System.Windows.Point start, System.Windows.Point current)
 	{
@@ -241,7 +241,7 @@ public static class ClipboardDrag
 		{
 			return;
 		}
-		string[] files = Directory.GetFiles(TempRoot, "vayli-drag-*.png");
+		string[] files = Directory.GetFiles(TempRoot, "hyke-drag-*.png");
 		foreach (string path in files)
 		{
 			try
@@ -261,7 +261,7 @@ public static class ClipboardDrag
 	{
 		DataObject dataObject = new DataObject();
 		string text = null;
-		dataObject.SetData("Vayli.ClipboardDrag", (item.Kind == ClipKind.Image) ? "image" : "text");
+		dataObject.SetData("HykeNotch.ClipboardDrag", (item.Kind == ClipKind.Image) ? "image" : "text");
 		if (item.Kind == ClipKind.Files)
 		{
 			string[] array = (item.FilePaths ?? new List<string>()).Where((string p) => File.Exists(p) || Directory.Exists(p)).ToArray();
@@ -270,13 +270,13 @@ public static class ClipboardDrag
 				throw new IOException("Source files unavailable");
 			}
 			dataObject.SetData(DataFormats.FileDrop, array);
-			dataObject.SetData("Vayli.ClipboardDrag", "files");
+			dataObject.SetData("HykeNotch.ClipboardDrag", "files");
 		}
 		else if (item.Kind == ClipKind.Image)
 		{
 			Directory.CreateDirectory(TempRoot);
 			Cleanup(DateTime.UtcNow);
-			text = Path.Combine(TempRoot, "vayli-drag-" + Guid.NewGuid().ToString("N") + ".png");
+			text = Path.Combine(TempRoot, "hyke-drag-" + Guid.NewGuid().ToString("N") + ".png");
 			File.Copy(item.ImagePath, text, overwrite: false);
 			File.SetLastWriteTimeUtc(text, DateTime.UtcNow);
 			temporary.Add(text);

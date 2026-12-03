@@ -116,8 +116,8 @@ internal class STextBox : Border
 		{
 			UpdatePlaceholder();
 		};
-		VayliType.ApplyTextMode(Box, 13.5);
-		VayliType.Tabular(Box);
+		HykeType.ApplyTextMode(Box, 13.5);
+		HykeType.Tabular(Box);
 		Box.GotKeyboardFocus += (object s, KeyboardFocusChangedEventArgs e) =>
 		{
 			RefreshState();

@@ -99,7 +99,7 @@ public class BuddyWaveMeter : Grid
 		{
 			FontFamily = BuddyTokens.FontDisplay,
 			FontSize = 11.5,
-			FontWeight = VayliType.Medium,
+			FontWeight = HykeType.Medium,
 			Foreground = BuddyTokens.Text100Brush,
 			VerticalAlignment = VerticalAlignment.Center,
 			HorizontalAlignment = HorizontalAlignment.Right,

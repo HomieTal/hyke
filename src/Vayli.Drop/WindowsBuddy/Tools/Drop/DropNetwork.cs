@@ -87,7 +87,7 @@ public static class DropNetwork
 		int GetCategory();
 	}
 
-	public const string PublicMessage = "Your network is set to Public; switch to Private to use Vayli Drop";
+	public const string PublicMessage = "Your network is set to Public; switch to Private to use Hyke Notch Drop";
 
 	private static readonly string[] VirtualMarks = new string[20]
 	{

@@ -754,7 +754,7 @@ public class NotesTool : IBuddyTool, IEscapeAware
 			SelectionBrush = BuddyTheme.Text50,
 			FontFamily = BuddyTheme.DisplayFont,
 			FontSize = 20.0,
-			FontWeight = VayliType.Semibold,
+			FontWeight = HykeType.Semibold,
 			TextWrapping = TextWrapping.Wrap,
 			AcceptsReturn = false,
 			MaxLines = 2,
@@ -779,7 +779,7 @@ public class NotesTool : IBuddyTool, IEscapeAware
 			}
 		};
 		grid4.Children.Add(_title);
-		_titleHint = BuddyTheme.Text("Title", 20.0, BuddyTheme.Placeholder, VayliType.Semibold);
+		_titleHint = BuddyTheme.Text("Title", 20.0, BuddyTheme.Placeholder, HykeType.Semibold);
 		_titleHint.IsHitTestVisible = false;
 		_titleHint.Margin = new Thickness(2.0, 0.0, 0.0, 0.0);
 		_titleHint.VerticalAlignment = VerticalAlignment.Top;

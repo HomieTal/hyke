@@ -147,7 +147,7 @@ public class CapsuleTextScrollController : IDisposable
 					}
 					if (formattedSpan.IsBold)
 					{
-						run.FontWeight = VayliType.Medium;
+						run.FontWeight = HykeType.Medium;
 					}
 					_previewText.Inlines.Add(run);
 				}

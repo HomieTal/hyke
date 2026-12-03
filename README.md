@@ -21,12 +21,12 @@ Output lands at `src/Vayli/bin/Release/net48/HykeNotch.exe`.
 
 ## QA verbs
 
-The executable doubles as its own QA harness. Point `VAYLI_DATA_DIR` at a
+The executable doubles as its own QA harness. Point `HYKE_DATA_DIR` at a
 scratch directory first — without it the QA verbs are unavailable in a release
 build.
 
 ```powershell
-$env:VAYLI_DATA_DIR = "$env:TEMP\hyke-qa"
+$env:HYKE_DATA_DIR = "$env:TEMP\hyke-qa"
 
 .\HykeNotch.exe onboarding-qa
 .\HykeNotch.exe settings-qa

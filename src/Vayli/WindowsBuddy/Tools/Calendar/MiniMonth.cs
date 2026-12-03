@@ -60,7 +60,7 @@ internal sealed class MiniMonth : StackPanel
 		};
 		Border element = CalendarTool.QuietIcon(-90.0, "Previous month", click);
 		grid.Children.Add(element);
-		_title = BuddyTheme.Text("", 13.0, BuddyTheme.Text100, VayliType.Semibold);
+		_title = BuddyTheme.Text("", 13.0, BuddyTheme.Text100, HykeType.Semibold);
 		_title.HorizontalAlignment = HorizontalAlignment.Center;
 		_title.VerticalAlignment = VerticalAlignment.Center;
 		Grid.SetColumn(_title, 1);
@@ -81,7 +81,7 @@ internal sealed class MiniMonth : StackPanel
 		DateTime dateTime = CalendarTool.WeekStart(_month);
 		for (int num = 0; num < 7; num++)
 		{
-			TextBlock textBlock = BuddyTheme.Text(CultureInfo.InvariantCulture.DateTimeFormat.GetAbbreviatedDayName(dateTime.AddDays(num).DayOfWeek).Substring(0, 1), 10.0, BuddyTheme.Text50, VayliType.Medium);
+			TextBlock textBlock = BuddyTheme.Text(CultureInfo.InvariantCulture.DateTimeFormat.GetAbbreviatedDayName(dateTime.AddDays(num).DayOfWeek).Substring(0, 1), 10.0, BuddyTheme.Text50, HykeType.Medium);
 			textBlock.HorizontalAlignment = HorizontalAlignment.Center;
 			uniformGrid.Children.Add(textBlock);
 		}
@@ -122,7 +122,7 @@ internal sealed class MiniMonth : StackPanel
 			{
 				ink = (flag ? ThemeTokens.Accent : BuddyTheme.Text92);
 			}
-			TextBlock textBlock = BuddyTheme.Text(text, 11.5, ink, (sel || flag) ? VayliType.Semibold : VayliType.Regular);
+			TextBlock textBlock = BuddyTheme.Text(text, 11.5, ink, (sel || flag) ? HykeType.Semibold : HykeType.Regular);
 			textBlock.HorizontalAlignment = HorizontalAlignment.Center;
 			textBlock.VerticalAlignment = VerticalAlignment.Center;
 			Typography.SetNumeralAlignment(textBlock, FontNumeralAlignment.Tabular);

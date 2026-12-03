@@ -161,7 +161,7 @@ public class BuddyPillButton : Border
 			BorderBrush = ActiveBorderBrush;
 			BorderThickness = new Thickness(1.5);
 			_label.Foreground = ThemeTokens.Text;
-			_label.FontWeight = VayliType.Medium;
+			_label.FontWeight = HykeType.Medium;
 			if (_iconFactory != null)
 			{
 				_iconHost.Content = _iconFactory(ThemeTokens.Text);

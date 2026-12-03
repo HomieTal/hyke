@@ -931,7 +931,7 @@ public class ScreenTimeService
 		case "explorer":
 			return "File Explorer";
 		case "windowsbuddy":
-		case "vayli":
+		case "hyke":
 			return "Hyke Notch";
 		case "notepad":
 			return "Notepad";

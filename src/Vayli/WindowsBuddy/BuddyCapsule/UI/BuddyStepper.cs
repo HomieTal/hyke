@@ -106,7 +106,7 @@ public sealed class BuddyStepper : Border
 		RepeatButton element2 = StepButton("add", "Increase " + label, 1);
 		Grid.SetColumn(element2, 2);
 		grid.Children.Add(element2);
-		_valueText = BuddyTheme.Text("", 11.0, ThemeTokens.Text, VayliType.Medium);
+		_valueText = BuddyTheme.Text("", 11.0, ThemeTokens.Text, HykeType.Medium);
 		_valueText.HorizontalAlignment = HorizontalAlignment.Center;
 		_valueText.VerticalAlignment = VerticalAlignment.Center;
 		Typography.SetNumeralAlignment(_valueText, FontNumeralAlignment.Tabular);

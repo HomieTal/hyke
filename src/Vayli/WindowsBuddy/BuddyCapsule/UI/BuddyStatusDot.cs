@@ -29,7 +29,7 @@ public static class BuddyStatusDot
 		{
 			Text = label,
 			FontSize = fontSize,
-			FontWeight = VayliType.Medium,
+			FontWeight = HykeType.Medium,
 			Foreground = fill,
 			FontFamily = BuddyTypography.FontText,
 			Margin = new Thickness(4.0, 0.0, 0.0, 0.0),

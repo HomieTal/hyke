@@ -88,7 +88,7 @@ public static class CredentialStore
 					CredentialBlob = intPtr,
 					CredentialBlobSize = (uint)blob.Length,
 					Persist = 2u,
-					Comment = "Vayli Entitlement Token"
+					Comment = "Hyke Notch Entitlement Token"
 				};
 				if (!CredWrite(ref credential, 0u))
 				{
@@ -196,7 +196,7 @@ public static class CredentialStore
 
 	private const string Magic = "\u0001VCR1\n";
 
-	private static readonly byte[] EntropySalt = Encoding.UTF8.GetBytes("Vayli_SecurityEntropy_2026");
+	private static readonly byte[] EntropySalt = Encoding.UTF8.GetBytes("HykeNotch_SecurityEntropy_2026");
 
 	private static readonly UTF8Encoding Utf8 = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
 
@@ -280,16 +280,16 @@ public static class CredentialStore
 		switch (target)
 		{
 		default:
-			if (!(target == "Vayli.Dev.PendingRelease"))
+			if (!(target == "HykeNotch.Dev.PendingRelease"))
 			{
 				text = AppPaths.DataDir;
 				break;
 			}
-			goto case "Vayli_LicenseRecord";
-		case "Vayli_LicenseRecord":
-		case "Vayli_LicenseRecord.PendingRelease":
-		case "Vayli.Dev":
-			text = Path.Combine(AppPaths.IsSandboxed ? Path.Combine(AppPaths.LocalAppData, "user-profile") : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".Vayli");
+			goto case "HykeNotch_LicenseRecord";
+		case "HykeNotch_LicenseRecord":
+		case "HykeNotch_LicenseRecord.PendingRelease":
+		case "HykeNotch.Dev":
+			text = Path.Combine(AppPaths.IsSandboxed ? Path.Combine(AppPaths.LocalAppData, "user-profile") : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".HykeNotch");
 			break;
 		}
 		string path = text;

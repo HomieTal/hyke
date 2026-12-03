@@ -55,7 +55,7 @@ internal sealed class DayColumn : Grid
 			VerticalAlignment = VerticalAlignment.Center,
 			IsHitTestVisible = false
 		};
-		_letter = BuddyTheme.Text("", 11.0, BuddyTheme.Text50, VayliType.Medium);
+		_letter = BuddyTheme.Text("", 11.0, BuddyTheme.Text50, HykeType.Medium);
 		_letter.HorizontalAlignment = HorizontalAlignment.Center;
 		stackPanel.Children.Add(_letter);
 		Grid grid = new Grid
@@ -172,7 +172,7 @@ internal sealed class DayColumn : Grid
 			foreground = ((_past && !_selected) ? BuddyTheme.Text50 : BuddyTheme.Text92);
 		}
 		num.Foreground = foreground;
-		_num.FontWeight = ((_today || _selected) ? VayliType.Semibold : VayliType.Regular);
+		_num.FontWeight = ((_today || _selected) ? HykeType.Semibold : HykeType.Regular);
 		_letter.Foreground = ((_today || _selected) ? BuddyTheme.Text100 : BuddyTheme.Text50);
 	}
 }

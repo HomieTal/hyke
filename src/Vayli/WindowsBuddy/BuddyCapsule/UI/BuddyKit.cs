@@ -230,7 +230,7 @@ public static class BuddyKit
 
 	public static Border TextButton(string text, Action click)
 	{
-		TextBlock child = BuddyTheme.Text(text, 13.0, BuddyTheme.Text100, VayliType.Medium);
+		TextBlock child = BuddyTheme.Text(text, 13.0, BuddyTheme.Text100, HykeType.Medium);
 		Border b = new Border
 		{
 			Background = Brushes.Transparent,

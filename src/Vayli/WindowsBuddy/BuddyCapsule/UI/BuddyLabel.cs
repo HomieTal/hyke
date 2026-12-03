@@ -14,7 +14,7 @@ public class BuddyLabel : FrameworkElement
 
 	private double _fontSize = 11.0;
 
-	private FontWeight _fontWeight = VayliType.Medium;
+	private FontWeight _fontWeight = HykeType.Medium;
 
 	private FontFamily _fontFamily = BuddyTokens.FontDisplay;
 
@@ -199,7 +199,7 @@ public class BuddyLabel : FrameworkElement
 		{
 			return new Size(0.0, Math.Ceiling(_fontSize * 1.3));
 		}
-		Typeface typeface = new Typeface(_fontFamily, FontStyles.Normal, VayliType.Calm(_fontWeight, _fontSize), FontStretches.Normal);
+		Typeface typeface = new Typeface(_fontFamily, FontStyles.Normal, HykeType.Calm(_fontWeight, _fontSize), FontStretches.Normal);
 		if (typeface.TryGetGlyphTypeface(out var glyphTypeface))
 		{
 			double num = 0.0;
@@ -230,7 +230,7 @@ public class BuddyLabel : FrameworkElement
 		{
 			return;
 		}
-		Typeface typeface = new Typeface(_fontFamily, FontStyles.Normal, VayliType.Calm(_fontWeight, _fontSize), FontStretches.Normal);
+		Typeface typeface = new Typeface(_fontFamily, FontStyles.Normal, HykeType.Calm(_fontWeight, _fontSize), FontStretches.Normal);
 		if (typeface.TryGetGlyphTypeface(out var glyphTypeface))
 		{
 			try

@@ -2,22 +2,23 @@ using System;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
+using WindowsBuddy.Core;
 
 namespace WindowsBuddy.Services;
 
 public static class AppPaths
 {
-	public const string OverrideVariable = "VAYLI_DATA_DIR";
+	public const string OverrideVariable = "HYKE_DATA_DIR";
 
 	public const string LegacyOverrideVariable = "WINDOWSBUDDY_DATA_DIR";
 
-	public const string CurrentFolderName = "Vayli";
+	public const string CurrentFolderName = "HykeNotch";
 
 	public const string LegacyFolderName = "WindowsBuddy";
 
 	private const int APPMODEL_ERROR_NO_PACKAGE = 15700;
 
-	private static string _folderName = "Vayli";
+	private static string _folderName = "HykeNotch";
 
 	private static int _packaged = -1;
 
@@ -29,7 +30,7 @@ public static class AppPaths
 	{
 		get
 		{
-			string environmentVariable = Environment.GetEnvironmentVariable("VAYLI_DATA_DIR");
+			string environmentVariable = Environment.GetEnvironmentVariable("HYKE_DATA_DIR");
 			if (string.IsNullOrWhiteSpace(environmentVariable))
 			{
 				environmentVariable = Environment.GetEnvironmentVariable("WINDOWSBUDDY_DATA_DIR");
@@ -143,6 +144,94 @@ public static class AppPaths
 		_folderName = "WindowsBuddy";
 	}
 
+	// The product folder was renamed from the earlier brand to HykeNotch. Move the
+	// old folder across exactly once; if it cannot be moved (typically because this
+	// executable still lives inside it), keep reading the old folder for this
+	// session so no data is ever hidden, and never delete anything.
+	public static void MigrateLegacyDataFolder()
+	{
+		if (Override != null)
+		{
+			return;
+		}
+		string current = Path.Combine(LocalAppData, CurrentFolderName);
+		string legacy = Path.Combine(LocalAppData, "Vayli");
+		try
+		{
+			if (!Directory.Exists(legacy))
+			{
+				return;
+			}
+			string self = "";
+			try
+			{
+				self = System.Reflection.Assembly.GetExecutingAssembly().Location ?? "";
+			}
+			catch
+			{
+			}
+			if (self.StartsWith(legacy + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || string.Equals(Path.GetDirectoryName(self), legacy, StringComparison.OrdinalIgnoreCase))
+			{
+				_folderName = "Vayli";
+				TransactionLogger.Info("Legacy data folder kept for this session: the app still runs from inside it.");
+				return;
+			}
+			if (!Directory.Exists(current))
+			{
+				Directory.Move(legacy, current);
+				TransactionLogger.Info("Migrated the data folder to " + current);
+				return;
+			}
+			// The new folder already exists (a fresh install landed in it) while the
+			// old one still holds the profile: carry the profile files across.
+			if (!HasProfile(legacy) || HasProfile(current))
+			{
+				return;
+			}
+			foreach (string dir in Directory.GetDirectories(legacy))
+			{
+				if (Path.GetFileName(dir).Equals("bin", StringComparison.OrdinalIgnoreCase))
+				{
+					continue;
+				}
+				string target = Path.Combine(current, Path.GetFileName(dir));
+				if (!Directory.Exists(target))
+				{
+					Directory.Move(dir, target);
+				}
+			}
+			foreach (string file in Directory.GetFiles(legacy))
+			{
+				string target = Path.Combine(current, Path.GetFileName(file));
+				if (!File.Exists(target))
+				{
+					File.Move(file, target);
+				}
+			}
+			TransactionLogger.Info("Migrated the profile from the old data folder into " + current);
+		}
+		catch (Exception ex)
+		{
+			if (Directory.Exists(legacy) && !Directory.Exists(current))
+			{
+				_folderName = "Vayli";
+			}
+			TransactionLogger.Warn("Legacy data folder migration skipped: " + ex.Message);
+		}
+	}
+
+	private static bool HasProfile(string dir)
+	{
+		try
+		{
+			return File.Exists(Path.Combine(dir, "firstrun.done")) || Directory.Exists(Path.Combine(dir, "settings")) || Directory.Exists(Path.Combine(dir, "clipboard"));
+		}
+		catch
+		{
+			return false;
+		}
+	}
+
 	public static string UseTempFolder(string name)
 	{
 		string text = Path.GetFullPath(Path.Combine(Path.GetTempPath(), "WindowsBuddyQA")) + Path.DirectorySeparatorChar;
@@ -162,7 +251,7 @@ public static class AppPaths
 		{
 		}
 		Directory.CreateDirectory(fullPath);
-		Environment.SetEnvironmentVariable("VAYLI_DATA_DIR", fullPath);
+		Environment.SetEnvironmentVariable("HYKE_DATA_DIR", fullPath);
 		return fullPath;
 	}
 

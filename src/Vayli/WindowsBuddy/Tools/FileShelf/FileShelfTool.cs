@@ -1544,7 +1544,7 @@ public class FileShelfTool : IBuddyTool, IFileDropTarget, IEscapeAware
 		stackPanel.Orientation = Orientation.Horizontal;
 		stackPanel.VerticalAlignment = VerticalAlignment.Center;
 		StackPanel stackPanel2 = stackPanel;
-		_title = BuddyTheme.Text(string.Empty, 15.0, BuddyTheme.Text100, VayliType.Semibold);
+		_title = BuddyTheme.Text(string.Empty, 15.0, BuddyTheme.Text100, HykeType.Semibold);
 		_title.FontFamily = BuddyTheme.DisplayFont;
 		_title.MaxWidth = 190.0;
 		_title.VerticalAlignment = VerticalAlignment.Center;
@@ -3569,7 +3569,7 @@ public class FileShelfTool : IBuddyTool, IFileDropTarget, IEscapeAware
 
 	private async Task<int> ImportAny(IDataObject data, string shelfId)
 	{
-		if (data.GetDataPresent("Vayli.ClipboardDrag") && data.GetData("Vayli.ClipboardDrag") as string == "image")
+		if (data.GetDataPresent("HykeNotch.ClipboardDrag") && data.GetData("HykeNotch.ClipboardDrag") as string == "image")
 		{
 			return await ShelfDataImport.ImportAsync(data, _svc, shelfId);
 		}

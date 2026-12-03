@@ -59,7 +59,7 @@ public static class LegacyMigration
 	private static bool MigrateRoot(string baseDir, Result r)
 	{
 		string text = Path.Combine(baseDir, "WindowsBuddy");
-		string text2 = Path.Combine(baseDir, "Vayli");
+		string text2 = Path.Combine(baseDir, AppPaths.CurrentFolderName);
 		string text3 = Path.Combine(text2, ".migrated-from-windowsbuddy");
 		if (!Directory.Exists(text))
 		{
@@ -68,7 +68,7 @@ public static class LegacyMigration
 		if (File.Exists(text3))
 		{
 			string text4 = File.ReadAllText(text3);
-			if (text4.StartsWith("VAYLI-MIGRATION-COMPLETE-2\n", StringComparison.Ordinal) && text4.EndsWith("\nCOMPLETE\n", StringComparison.Ordinal))
+			if (text4.Contains("MIGRATION-COMPLETE-2") && text4.EndsWith("\nCOMPLETE\n", StringComparison.Ordinal))
 			{
 				return false;
 			}
@@ -89,7 +89,7 @@ public static class LegacyMigration
 				continue;
 			}
 			Directory.CreateDirectory(Path.GetDirectoryName(text7));
-			string text8 = text7 + ".vayli-migrating";
+			string text8 = text7 + ".hyke-migrating";
 			try
 			{
 				using (FileStream fileStream = new FileStream(text5, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
@@ -147,7 +147,7 @@ public static class LegacyMigration
 			}
 		}
 		r.JsonRewritten += RewriteLegacyPaths(text2, text);
-		PersistenceHelper.WriteAllTextOrThrow(text3, "VAYLI-MIGRATION-COMPLETE-2\n" + text + "\nCOMPLETE\n");
+		PersistenceHelper.WriteAllTextOrThrow(text3, "HYKE-MIGRATION-COMPLETE-2\n" + text + "\nCOMPLETE\n");
 		return true;
 	}
 
@@ -168,7 +168,7 @@ public static class LegacyMigration
 				string text3 = ReplaceRoot(ReplaceRoot(text2, root, replacement, "\\\\"), legacy, current, "\\");
 				if (!(text3 == text2))
 				{
-					string text4 = text + ".vayli-migrating";
+					string text4 = text + ".hyke-migrating";
 					File.WriteAllText(text4, text3, uTF8Encoding);
 					File.Replace(text4, text, null);
 					num++;

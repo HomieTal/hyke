@@ -527,12 +527,12 @@ public class CalendarTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 			};
 			_monthRun = new Run
 			{
-				FontWeight = VayliType.Semibold,
+				FontWeight = HykeType.Semibold,
 				Foreground = BuddyTheme.Text100
 			};
 			_yearRun = new Run
 			{
-				FontWeight = VayliType.Regular,
+				FontWeight = HykeType.Regular,
 				Foreground = BuddyTheme.Text50
 			};
 			_headerTitle.Inlines.Add(_monthRun);
@@ -542,7 +542,7 @@ public class CalendarTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 			TextBlock textBlock = new TextBlock();
 			textBlock.FontFamily = BuddyTheme.DisplayFont;
 			textBlock.FontSize = 15.0;
-			textBlock.FontWeight = VayliType.Semibold;
+			textBlock.FontWeight = HykeType.Semibold;
 			textBlock.Text = "September 2026";
 			TextBlock textBlock2 = textBlock;
 			textBlock2.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
@@ -728,7 +728,7 @@ public class CalendarTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 		};
 		grid.Children.Add(_focalBar);
 		StackPanel stackPanel = new StackPanel();
-		_focalTitle = BuddyTheme.Text("", 20.0, BuddyTheme.Text100, VayliType.Semibold);
+		_focalTitle = BuddyTheme.Text("", 20.0, BuddyTheme.Text100, HykeType.Semibold);
 		_focalTitle.FontFamily = BuddyTheme.DisplayFont;
 		_focalTitle.TextTrimming = TextTrimming.CharacterEllipsis;
 		stackPanel.Children.Add(_focalTitle);
@@ -790,7 +790,7 @@ public class CalendarTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 		grid2.Margin = new Thickness(0.0, 0.0, 0.0, 6.0);
 		Grid grid3 = grid2;
 		grid3.Children.Add(BuddyTheme.LabelText("Reminders"));
-		_remCount = BuddyTheme.Text("", 11.0, BuddyTheme.Text50, VayliType.Medium);
+		_remCount = BuddyTheme.Text("", 11.0, BuddyTheme.Text50, HykeType.Medium);
 		_remCount.HorizontalAlignment = HorizontalAlignment.Right;
 		_remCount.VerticalAlignment = VerticalAlignment.Center;
 		grid3.Children.Add(_remCount);
@@ -948,7 +948,7 @@ public class CalendarTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 			{
 				Width = new GridLength(1.0, GridUnitType.Star)
 			});
-			TextBlock textBlock = BuddyTheme.Text("", 11.0, BuddyTheme.Text50, VayliType.Medium);
+			TextBlock textBlock = BuddyTheme.Text("", 11.0, BuddyTheme.Text50, HykeType.Medium);
 			textBlock.HorizontalAlignment = HorizontalAlignment.Center;
 			textBlock.VerticalAlignment = VerticalAlignment.Top;
 			Grid.SetColumn(textBlock, i);
@@ -1960,7 +1960,7 @@ public class CalendarTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 			Fill = InkOf(o)
 		});
 		StackPanel stackPanel2 = new StackPanel();
-		TextBlock textBlock = BuddyTheme.Text(o.Title, 17.0, BuddyTheme.Text100, VayliType.Semibold);
+		TextBlock textBlock = BuddyTheme.Text(o.Title, 17.0, BuddyTheme.Text100, HykeType.Semibold);
 		textBlock.FontFamily = BuddyTheme.DisplayFont;
 		textBlock.TextWrapping = TextWrapping.Wrap;
 		stackPanel2.Children.Add(textBlock);
@@ -2153,7 +2153,7 @@ public class CalendarTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 
 	internal static Border Pill(string text, Action click)
 	{
-		TextBlock textBlock = BuddyTheme.Text(text, 13.0, BuddyTheme.PrimaryInk, VayliType.Medium);
+		TextBlock textBlock = BuddyTheme.Text(text, 13.0, BuddyTheme.PrimaryInk, HykeType.Medium);
 		textBlock.HorizontalAlignment = HorizontalAlignment.Center;
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		Border b = new Border
@@ -2205,7 +2205,7 @@ public class CalendarTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 
 	internal static Border SoftPill(string text, Action click, double height = 28.0)
 	{
-		TextBlock textBlock = BuddyTheme.Text(text, (height <= 24.0) ? 11.5 : 13.0, BuddyTheme.Text92, VayliType.Medium);
+		TextBlock textBlock = BuddyTheme.Text(text, (height <= 24.0) ? 11.5 : 13.0, BuddyTheme.Text92, HykeType.Medium);
 		textBlock.HorizontalAlignment = HorizontalAlignment.Center;
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		Border b = new Border

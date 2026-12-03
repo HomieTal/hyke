@@ -70,7 +70,7 @@ public static class SettingsData
 		}
 		dictionary["settings\\app_preferences.json"] = result;
 		Dictionary<string, object> dictionary2 = new Dictionary<string, object>();
-		dictionary2.Add("app", "Vayli");
+		dictionary2.Add("app", "HykeNotch");
 		dictionary2.Add("kind", "settings");
 		dictionary2.Add("version", 1);
 		dictionary2.Add("exported", DateTime.UtcNow.ToString("o"));
@@ -95,7 +95,7 @@ public static class SettingsData
 			JavaScriptSerializer javaScriptSerializer = new JavaScriptSerializer();
 			javaScriptSerializer.MaxJsonLength = 67108864;
 			Dictionary<string, object> dictionary = javaScriptSerializer.Deserialize<Dictionary<string, object>>(PersistenceHelper.ReadShared(source));
-			if (dictionary == null || !dictionary.TryGetValue("app", out var value) || !"Vayli".Equals(value) || !dictionary.TryGetValue("kind", out var value2) || !"settings".Equals(value2) || !dictionary.TryGetValue("version", out var value3) || !(value3 is int) || (int)value3 != 1 || !dictionary.TryGetValue("files", out var value4) || !(value4 is Dictionary<string, object>))
+			if (dictionary == null || !dictionary.TryGetValue("app", out var value) || !(value is string app) || app.Length == 0 || !dictionary.TryGetValue("kind", out var value2) || !"settings".Equals(value2) || !dictionary.TryGetValue("version", out var value3) || !(value3 is int) || (int)value3 != 1 || !dictionary.TryGetValue("files", out var value4) || !(value4 is Dictionary<string, object>))
 			{
 				throw new InvalidDataException("This is not a supported Hyke Notch settings bundle.");
 			}

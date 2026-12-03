@@ -435,7 +435,7 @@ internal static class BluetoothPresentation
 		{
 			Width = size,
 			Height = size,
-			Content = (pet ? new VayliRobotMark(size) : LiveMessageVisuals.Glyph(Fallback(name), size, LiveMessageVisuals.Blue)),
+			Content = (pet ? new HykeRobotMark(size) : LiveMessageVisuals.Glyph(Fallback(name), size, LiveMessageVisuals.Blue)),
 			Focusable = false
 		};
 		icon.Margin = new Thickness(0.0, 0.0, 10.0 * scale, 0.0);
@@ -443,7 +443,7 @@ internal static class BluetoothPresentation
 		TextBlock textBlock = new TextBlock();
 		textBlock.Text = name;
 		textBlock.FontSize = 15.0 * scale;
-		textBlock.FontWeight = VayliType.Semibold;
+		textBlock.FontWeight = HykeType.Semibold;
 		textBlock.FontFamily = BuddyFonts.Geist;
 		textBlock.Foreground = Brushes.White;
 		textBlock.VerticalAlignment = VerticalAlignment.Center;

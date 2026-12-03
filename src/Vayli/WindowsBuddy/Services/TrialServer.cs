@@ -26,25 +26,25 @@ public static class TrialServer
 		public string Composite;
 	}
 
-	private const string SignedPrefix = "vayli-trial-v1|";
+	private const string SignedPrefix = "hyke-trial-v1|";
 
-	private const string SignedPrefixV2 = "vayli-trial-v2|";
+	private const string SignedPrefixV2 = "hyke-trial-v2|";
 
-	private const string DeviceSalt = "vayli-trial-device-v1|";
+	private const string DeviceSalt = "hyke-trial-device-v1|";
 
-	private const string FactorSalt = "vayli-trial-factor-v2|";
+	private const string FactorSalt = "hyke-trial-factor-v2|";
 
-	private const string CompositeSalt = "vayli-trial-device-v2|";
+	private const string CompositeSalt = "hyke-trial-device-v2|";
 
 	private const string DefaultUrl = "https://api.vayli.in/trial/start";
 
 	private const string DefaultPublicKey = "5zoraaMNaQLPTj1LNozJkF+et8caumnoJ7hyxm/Kszc=";
 
-	public const string UrlVariable = "VAYLI_TRIAL_URL";
+	public const string UrlVariable = "HYKE_TRIAL_URL";
 
-	public const string DeviceIdVariable = "VAYLI_TRIAL_DEVICE_ID";
+	public const string DeviceIdVariable = "HYKE_TRIAL_DEVICE_ID";
 
-	public const string PublicKeyVariable = "VAYLI_TRIAL_PUBLIC_KEY";
+	public const string PublicKeyVariable = "HYKE_TRIAL_PUBLIC_KEY";
 
 	internal static readonly string[] HardwareFactorNames = new string[4] { "smbios", "bios", "board", "disk" };
 
@@ -169,7 +169,7 @@ public static class TrialServer
 			{
 				return _deviceHash;
 			}
-			return _deviceHash = Sha256Hex("vayli-trial-device-v1|" + MachineIdProvider());
+			return _deviceHash = Sha256Hex("hyke-trial-device-v1|" + MachineIdProvider());
 		}
 	}
 
@@ -379,7 +379,7 @@ public static class TrialServer
 
 	internal static string CompositeOf(IDictionary<string, string> factors)
 	{
-		return Sha256Hex("vayli-trial-device-v2|" + string.Join(";", from kv in factors.OrderBy((KeyValuePair<string, string> kv) => kv.Key, StringComparer.Ordinal)
+		return Sha256Hex("hyke-trial-device-v2|" + string.Join(";", from kv in factors.OrderBy((KeyValuePair<string, string> kv) => kv.Key, StringComparer.Ordinal)
 			select kv.Key + "=" + kv.Value));
 	}
 
@@ -414,7 +414,7 @@ public static class TrialServer
 					string text2 = NormalizeFactor(text, value);
 					if (text2 != null)
 					{
-						deviceIdentity.Factors[text] = Sha256Hex("vayli-trial-factor-v2|" + text + "|" + text2);
+						deviceIdentity.Factors[text] = Sha256Hex("hyke-trial-factor-v2|" + text + "|" + text2);
 					}
 				}
 			}
@@ -427,9 +427,9 @@ public static class TrialServer
 	{
 		if (a.Version >= 2)
 		{
-			return "vayli-trial-v2|" + a.DeviceHash + "|" + a.Mg + "|" + a.TrialStartMs + "|" + a.ServerTimeMs + "|" + a.Nonce;
+			return "hyke-trial-v2|" + a.DeviceHash + "|" + a.Mg + "|" + a.TrialStartMs + "|" + a.ServerTimeMs + "|" + a.Nonce;
 		}
-		return "vayli-trial-v1|" + a.DeviceHash + "|" + a.TrialStartMs + "|" + a.ServerTimeMs;
+		return "hyke-trial-v1|" + a.DeviceHash + "|" + a.TrialStartMs + "|" + a.ServerTimeMs;
 	}
 
 	internal static bool VerifyAnchor(SignedTrialAnchor anchor, string expectedDeviceHash)

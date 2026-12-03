@@ -54,7 +54,7 @@ public class ClockTool : IBuddyTool
 			for (int i = 0; i < labels.Length; i++)
 			{
 				int idx = i;
-				TextBlock textBlock = Txt(labels[i], 11.5, BuddyTheme.Text50, VayliType.Regular);
+				TextBlock textBlock = Txt(labels[i], 11.5, BuddyTheme.Text50, HykeType.Regular);
 				textBlock.HorizontalAlignment = HorizontalAlignment.Center;
 				Border border = new Border
 				{
@@ -153,7 +153,7 @@ public class ClockTool : IBuddyTool
 				}
 				border2.BorderBrush = borderBrush;
 				_labels[i].Foreground = (flag ? BuddyTheme.SelectedInk : BuddyTheme.Text50);
-				_labels[i].FontWeight = (flag ? FontWeights.SemiBold : VayliType.Regular);
+				_labels[i].FontWeight = (flag ? FontWeights.SemiBold : HykeType.Regular);
 			}
 		}
 	}
@@ -165,7 +165,7 @@ public class ClockTool : IBuddyTool
 		public LinkButton(string text, double size, string tip, Action click)
 		{
 			LinkButton linkButton = this;
-			_t = Txt(text, size, BuddyTheme.Text50, VayliType.Medium);
+			_t = Txt(text, size, BuddyTheme.Text50, HykeType.Medium);
 			Child = _t;
 			Padding = new Thickness(4.0, 1.0, 4.0, 1.0);
 			CornerRadius = new CornerRadius(6.0);
@@ -634,7 +634,7 @@ public class ClockTool : IBuddyTool
 		stackPanel.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel.Margin = new Thickness(8.0, 0.0, 8.0, 0.0);
 		StackPanel stackPanel2 = stackPanel;
-		stackPanel2.Children.Add(Txt("This view only ·", 11.0, BuddyTheme.Text30, VayliType.Regular));
+		stackPanel2.Children.Add(Txt("This view only ·", 11.0, BuddyTheme.Text30, HykeType.Regular));
 		LinkButton linkButton = new LinkButton("Notch style", 11.0, "Change how the notch shows the time", () =>
 		{
 			OpenSettings("notch");
@@ -665,7 +665,7 @@ public class ClockTool : IBuddyTool
 		_heroTime = At(BuddyTheme.HeroText("--:--", 28.0), 36.0);
 		_heroTime.HorizontalAlignment = HorizontalAlignment.Left;
 		grid.Children.Add(_heroTime);
-		_heroDate = At(Txt("", 11.5, BuddyTheme.Text50, VayliType.Regular), 68.0);
+		_heroDate = At(Txt("", 11.5, BuddyTheme.Text50, HykeType.Regular), 68.0);
 		_heroDate.TextTrimming = TextTrimming.CharacterEllipsis;
 		grid.Children.Add(_heroDate);
 		StackPanel stackPanel = new StackPanel();
@@ -675,7 +675,7 @@ public class ClockTool : IBuddyTool
 		canvas.VerticalAlignment = VerticalAlignment.Center;
 		canvas.Margin = new Thickness(0.0, 0.0, 4.0, 0.0);
 		stackPanel2.Children.Add(canvas);
-		_heroZone = Txt("", 11.0, BuddyTheme.Text30, VayliType.Regular);
+		_heroZone = Txt("", 11.0, BuddyTheme.Text30, HykeType.Regular);
 		_heroZone.TextTrimming = TextTrimming.CharacterEllipsis;
 		_heroZone.MaxWidth = 340.0;
 		stackPanel2.Children.Add(_heroZone);
@@ -692,7 +692,7 @@ public class ClockTool : IBuddyTool
 		stackPanel3.Orientation = Orientation.Horizontal;
 		stackPanel3.VerticalAlignment = VerticalAlignment.Center;
 		StackPanel stackPanel4 = stackPanel3;
-		_formatValue = Txt("", 13.0, BuddyTheme.Text92, VayliType.Medium);
+		_formatValue = Txt("", 13.0, BuddyTheme.Text92, HykeType.Medium);
 		stackPanel4.Children.Add(_formatValue);
 		LinkButton linkButton = new LinkButton("Change", 11.5, "Settings › General › Time format (used everywhere)", () =>
 		{
@@ -774,7 +774,7 @@ public class ClockTool : IBuddyTool
 		{
 			Width = GridLength.Auto
 		});
-		grid2.Children.Add(Txt(label, 11.5, BuddyTheme.Text50, VayliType.Medium));
+		grid2.Children.Add(Txt(label, 11.5, BuddyTheme.Text50, HykeType.Medium));
 		return grid2;
 	}
 
@@ -789,7 +789,7 @@ public class ClockTool : IBuddyTool
 		{
 			Width = GridLength.Auto
 		});
-		grid.Children.Add(Txt(label, 11.5, BuddyTheme.Text50, VayliType.Medium));
+		grid.Children.Add(Txt(label, 11.5, BuddyTheme.Text50, HykeType.Medium));
 		Grid.SetColumn(toggle, 1);
 		grid.Children.Add(toggle);
 		return grid;
@@ -958,7 +958,7 @@ public class ClockTool : IBuddyTool
 			for (int j = 1; j <= 12; j++)
 			{
 				double num7 = (double)j * 30.0 * Math.PI / 180.0;
-				TextBlock textBlock = Txt(j.ToString(CultureInfo.InvariantCulture), 10.0, BuddyTheme.Text50, VayliType.Regular);
+				TextBlock textBlock = Txt(j.ToString(CultureInfo.InvariantCulture), 10.0, BuddyTheme.Text50, HykeType.Regular);
 				textBlock.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
 				Canvas.SetLeft(textBlock, num + num6 * Math.Sin(num7) - textBlock.DesiredSize.Width / 2.0);
 				Canvas.SetTop(textBlock, num - num6 * Math.Cos(num7) - textBlock.DesiredSize.Height / 2.0);
@@ -994,7 +994,7 @@ public class ClockTool : IBuddyTool
 		_cityList = new StackPanel();
 		scrollViewer2.Content = _cityList;
 		grid.Children.Add(scrollViewer2);
-		_cityHint = Txt("Add a city to compare times", 11.5, BuddyTheme.Text50, VayliType.Regular);
+		_cityHint = Txt("Add a city to compare times", 11.5, BuddyTheme.Text50, HykeType.Regular);
 		_cityHint.VerticalAlignment = VerticalAlignment.Top;
 		_cityHint.Margin = new Thickness(0.0, 76.0, 0.0, 0.0);
 		grid.Children.Add(_cityHint);
@@ -1052,14 +1052,14 @@ public class ClockTool : IBuddyTool
 		StackPanel stackPanel = new StackPanel();
 		stackPanel.VerticalAlignment = VerticalAlignment.Center;
 		StackPanel stackPanel2 = stackPanel;
-		TextBlock textBlock = Txt(city.IsLocal ? "Local" : city.CityName, 13.0, BuddyTheme.Text92, VayliType.Medium);
+		TextBlock textBlock = Txt(city.IsLocal ? "Local" : city.CityName, 13.0, BuddyTheme.Text92, HykeType.Medium);
 		textBlock.TextTrimming = TextTrimming.CharacterEllipsis;
 		stackPanel2.Children.Add(textBlock);
-		TextBlock textBlock2 = Txt("", 11.0, BuddyTheme.Text30, VayliType.Regular);
+		TextBlock textBlock2 = Txt("", 11.0, BuddyTheme.Text30, HykeType.Regular);
 		textBlock2.TextTrimming = TextTrimming.CharacterEllipsis;
 		stackPanel2.Children.Add(textBlock2);
 		row.Children.Add(stackPanel2);
-		TextBlock textBlock3 = Txt("", 13.0, BuddyTheme.Text92, VayliType.Medium);
+		TextBlock textBlock3 = Txt("", 13.0, BuddyTheme.Text92, HykeType.Medium);
 		Typography.SetNumeralAlignment(textBlock3, FontNumeralAlignment.Tabular);
 		textBlock3.Margin = new Thickness(8.0, 0.0, 0.0, 0.0);
 		Grid.SetColumn(textBlock3, 1);
@@ -1193,7 +1193,7 @@ public class ClockTool : IBuddyTool
 			border.Margin = new Thickness(0.0, 0.0, 0.0, 8.0);
 			Border border2 = border;
 			Grid grid2 = new Grid();
-			_citySearchPlaceholder = Txt("Search city or time zone", 13.0, BuddyTheme.Placeholder, VayliType.Regular);
+			_citySearchPlaceholder = Txt("Search city or time zone", 13.0, BuddyTheme.Placeholder, HykeType.Regular);
 			_citySearchPlaceholder.IsHitTestVisible = false;
 			grid2.Children.Add(_citySearchPlaceholder);
 			_citySearchBox = new TextBox
@@ -1306,7 +1306,7 @@ public class ClockTool : IBuddyTool
 		_selectedResultIndex = -1;
 		if (_filteredTimezones.Count == 0)
 		{
-			TextBlock textBlock = Txt("No matching city or time zone", 11.5, BuddyTheme.Text50, VayliType.Regular);
+			TextBlock textBlock = Txt("No matching city or time zone", 11.5, BuddyTheme.Text50, HykeType.Regular);
 			textBlock.Margin = new Thickness(8.0, 8.0, 0.0, 0.0);
 			_cityResultsPanel.Children.Add(textBlock);
 			return;
@@ -1340,17 +1340,17 @@ public class ClockTool : IBuddyTool
 			stackPanel.Orientation = Orientation.Horizontal;
 			stackPanel.VerticalAlignment = VerticalAlignment.Center;
 			StackPanel stackPanel2 = stackPanel;
-			TextBlock textBlock2 = Txt(timeZoneOption.CitySuggestion, 13.0, added ? BuddyTheme.Text30 : BuddyTheme.Text92, VayliType.Medium);
+			TextBlock textBlock2 = Txt(timeZoneOption.CitySuggestion, 13.0, added ? BuddyTheme.Text30 : BuddyTheme.Text92, HykeType.Medium);
 			textBlock2.TextTrimming = TextTrimming.CharacterEllipsis;
 			textBlock2.MaxWidth = 170.0;
 			stackPanel2.Children.Add(textBlock2);
-			TextBlock textBlock3 = Txt(ClockService.Instance.GetTimeZoneAbbreviation(timeZoneOption.Id), 11.0, BuddyTheme.Text30, VayliType.Regular);
+			TextBlock textBlock3 = Txt(ClockService.Instance.GetTimeZoneAbbreviation(timeZoneOption.Id), 11.0, BuddyTheme.Text30, HykeType.Regular);
 			textBlock3.Margin = new Thickness(6.0, 0.0, 0.0, 0.0);
 			stackPanel2.Children.Add(textBlock3);
 			grid.Children.Add(stackPanel2);
 			if (added)
 			{
-				TextBlock element = Txt("Added", 11.0, BuddyTheme.Text30, VayliType.Medium);
+				TextBlock element = Txt("Added", 11.0, BuddyTheme.Text30, HykeType.Medium);
 				Grid.SetColumn(element, 1);
 				grid.Children.Add(element);
 			}

@@ -411,9 +411,9 @@ public static class SettingsTransaction
 
 	private static bool ProtectedName(string name)
 	{
-		if (!name.Equals("logs", StringComparison.OrdinalIgnoreCase) && !name.Equals("trial", StringComparison.OrdinalIgnoreCase) && !(name == ".migrated-from-windowsbuddy") && !(name == ".reset-pending") && !name.StartsWith("Vayli_Trial.dat", StringComparison.OrdinalIgnoreCase) && !name.StartsWith("Vayli_DevTrial.dat", StringComparison.OrdinalIgnoreCase))
+		if (!name.Equals("logs", StringComparison.OrdinalIgnoreCase) && !name.Equals("trial", StringComparison.OrdinalIgnoreCase) && !(name == ".migrated-from-windowsbuddy") && !(name == ".reset-pending") && !name.StartsWith("HykeNotch_Trial.dat", StringComparison.OrdinalIgnoreCase) && !name.StartsWith("HykeNotch_DevTrial.dat", StringComparison.OrdinalIgnoreCase))
 		{
-			return name.Contains(".vayli-");
+			return name.Contains(".hyke-");
 		}
 		return true;
 	}
@@ -584,7 +584,7 @@ public static class SettingsTransaction
 
 	private static string Backup(string target, Journal journal)
 	{
-		return target + ".vayli-rollback-" + journal.Id;
+		return target + ".hyke-rollback-" + journal.Id;
 	}
 
 	private static bool Exists(string path)
@@ -669,7 +669,7 @@ public static class SettingsTransaction
 			{
 				Remove(text);
 			}
-			Remove(text + ".vayli-incoming-" + journal.Id);
+			Remove(text + ".hyke-incoming-" + journal.Id);
 			item.Started = false;
 		}
 		journal.State = "Queued";
@@ -727,7 +727,7 @@ public static class SettingsTransaction
 						{
 							continue;
 						}
-						string text3 = text + ".vayli-incoming-" + journal.Id;
+						string text3 = text + ".hyke-incoming-" + journal.Id;
 						if (item2.Kind == "BackupAsset")
 						{
 							Directory.CreateDirectory(Path.GetDirectoryName(text3));

@@ -100,7 +100,7 @@ internal sealed class CalendarSettingsPanel : Grid
 		Grid grid = new Grid();
 		grid.Height = 40.0;
 		Grid grid2 = grid;
-		TextBlock textBlock = BuddyTheme.Text(label, 13.0, BuddyTheme.Text92, VayliType.Regular);
+		TextBlock textBlock = BuddyTheme.Text(label, 13.0, BuddyTheme.Text92, HykeType.Regular);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		grid2.Children.Add(textBlock);
 		FrameworkElement frameworkElement = (FrameworkElement)right;
@@ -126,7 +126,7 @@ internal sealed class CalendarSettingsPanel : Grid
 		stackPanel3.Background = Brushes.Transparent;
 		stackPanel3.Cursor = Cursors.Hand;
 		StackPanel stackPanel4 = stackPanel3;
-		_countryValue = BuddyTheme.Text("", 13.0, BuddyTheme.Text50, VayliType.Regular);
+		_countryValue = BuddyTheme.Text("", 13.0, BuddyTheme.Text50, HykeType.Regular);
 		_countryValue.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel4.Children.Add(_countryValue);
 		FrameworkElement frameworkElement = FluentIcons.Create("chevron_down", 10.0, BuddyTheme.Text50, filled: false);

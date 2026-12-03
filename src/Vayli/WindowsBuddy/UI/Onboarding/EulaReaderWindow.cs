@@ -37,7 +37,7 @@ internal sealed class EulaReaderWindow : Window
 		Foreground = SettingsTheme.TextPrimary;
 		FontFamily = SettingsTheme.Font;
 		FontSize = 15.0;
-		VayliType.PrepareRoot(this, TypeSurface.Settings);
+		HykeType.PrepareRoot(this, TypeSurface.Settings);
 		AutomationProperties.SetName(this, Title);
 		Border shell = new Border
 		{
@@ -213,7 +213,7 @@ internal sealed class EulaReaderWindow : Window
 		{
 		case EulaBlockKind.H2:
 		{
-			TextBlock textBlock2 = SettingsTheme.Text(b.Text, 15.5, SettingsTheme.TextPrimary, VayliType.Semibold);
+			TextBlock textBlock2 = SettingsTheme.Text(b.Text, 15.5, SettingsTheme.TextPrimary, HykeType.Semibold);
 			textBlock2.Margin = new Thickness(0.0, (!first) ? 22 : 0, 0.0, 6.0);
 			textBlock2.SetValue(AutomationProperties.NameProperty, b.Text);
 			return textBlock2;

@@ -38,7 +38,7 @@ public sealed class BuddyUndoToast : Border
 		_message = BuddyTheme.BodyText(string.Empty);
 		_message.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel.Children.Add(_message);
-		TextBlock textBlock = BuddyTheme.Text("Undo", 13.0, BuddyTheme.Text100, VayliType.Medium);
+		TextBlock textBlock = BuddyTheme.Text("Undo", 13.0, BuddyTheme.Text100, HykeType.Medium);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		Border border = (_undoHit = new Border
 		{

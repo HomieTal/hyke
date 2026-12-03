@@ -19,7 +19,7 @@ internal static class SUI
 		StackPanel stackPanel = new StackPanel();
 		stackPanel.Margin = new Thickness(0.0, 0.0, 0.0, 0.0);
 		StackPanel stackPanel2 = stackPanel;
-		stackPanel2.Children.Add(SettingsTheme.Text(title, 28.0, SettingsTheme.TextPrimary, VayliType.Semibold));
+		stackPanel2.Children.Add(SettingsTheme.Text(title, 28.0, SettingsTheme.TextPrimary, HykeType.Semibold));
 		if (!string.IsNullOrEmpty(subtitle))
 		{
 			TextBlock textBlock = SettingsTheme.Text(subtitle, 14.0, SettingsTheme.TextSecondary, FontWeights.Normal);
@@ -31,7 +31,7 @@ internal static class SUI
 
 	public static FrameworkElement SectionLabel(string text)
 	{
-		TextBlock textBlock = SettingsTheme.Text(text.ToUpperInvariant(), 12.0, SettingsTheme.TextLabel, VayliType.Medium);
+		TextBlock textBlock = SettingsTheme.Text(text.ToUpperInvariant(), 12.0, SettingsTheme.TextLabel, HykeType.Medium);
 		textBlock.Margin = new Thickness(0.0, 32.0, 0.0, 12.0);
 		return textBlock;
 	}
@@ -113,7 +113,7 @@ internal static class SUI
 			StackPanel stackPanel = new StackPanel();
 			stackPanel.VerticalAlignment = VerticalAlignment.Center;
 			StackPanel stackPanel2 = stackPanel;
-			TextBlock textBlock = SettingsTheme.Text(title, 15.0, SettingsTheme.TextPrimary, VayliType.Medium);
+			TextBlock textBlock = SettingsTheme.Text(title, 15.0, SettingsTheme.TextPrimary, HykeType.Medium);
 			textBlock.TextWrapping = TextWrapping.Wrap;
 			textBlock.TextTrimming = TextTrimming.None;
 			stackPanel2.Children.Add(textBlock);
@@ -132,7 +132,7 @@ internal static class SUI
 		}
 		else
 		{
-			TextBlock textBlock3 = SettingsTheme.Text(title, 15.0, SettingsTheme.TextPrimary, VayliType.Medium);
+			TextBlock textBlock3 = SettingsTheme.Text(title, 15.0, SettingsTheme.TextPrimary, HykeType.Medium);
 			textBlock3.TextWrapping = TextWrapping.Wrap;
 			textBlock3.TextTrimming = TextTrimming.None;
 			left.Children.Add(textBlock3);
@@ -347,7 +347,7 @@ internal static class SUI
 
 	public static Border Badge(string text)
 	{
-		TextBlock textBlock = SettingsTheme.Text(text, 12.0, SettingsTheme.TextSecondary, VayliType.Medium);
+		TextBlock textBlock = SettingsTheme.Text(text, 12.0, SettingsTheme.TextSecondary, HykeType.Medium);
 		textBlock.TextWrapping = TextWrapping.Wrap;
 		Border border = new Border();
 		border.Background = SettingsTheme.ControlBg;
@@ -400,7 +400,7 @@ internal static class SUI
 		StackPanel stackPanel = new StackPanel();
 		stackPanel.Width = 380.0;
 		StackPanel stackPanel2 = stackPanel;
-		stackPanel2.Children.Add(SettingsTheme.Text(title, 15.0, SettingsTheme.TextPrimary, VayliType.Medium));
+		stackPanel2.Children.Add(SettingsTheme.Text(title, 15.0, SettingsTheme.TextPrimary, HykeType.Medium));
 		TextBlock textBlock = SettingsTheme.Text(message, 15.0, SettingsTheme.TextSecondary, FontWeights.Normal);
 		textBlock.Margin = new Thickness(0.0, 8.0, 0.0, 20.0);
 		stackPanel2.Children.Add(textBlock);
@@ -479,7 +479,7 @@ internal static class SUI
 		StackPanel stackPanel = new StackPanel();
 		stackPanel.Width = 460.0;
 		StackPanel stackPanel2 = stackPanel;
-		stackPanel2.Children.Add(SettingsTheme.Text("Send diagnostics", 15.0, SettingsTheme.TextPrimary, VayliType.Medium));
+		stackPanel2.Children.Add(SettingsTheme.Text("Send diagnostics", 15.0, SettingsTheme.TextPrimary, HykeType.Medium));
 		TextBlock textBlock = SettingsTheme.Text("This is the full report. It has no files, names or content. Send opens your email app with it; nothing is sent until you send that email.", 15.0, SettingsTheme.TextSecondary, FontWeights.Normal);
 		textBlock.TextWrapping = TextWrapping.Wrap;
 		textBlock.Margin = new Thickness(0.0, 8.0, 0.0, 12.0);

@@ -62,7 +62,7 @@ public class BuddyButton : Button
 		FocusVisualStyle = null;
 		FontFamily = BuddyTypography.FontText;
 		FontSize = 13.0;
-		FontWeight = VayliType.Medium;
+		FontWeight = HykeType.Medium;
 		Padding = new Thickness(14.0, 0.0, 14.0, 0.0);
 		VerticalContentAlignment = VerticalAlignment.Center;
 		HorizontalContentAlignment = HorizontalAlignment.Center;
@@ -183,7 +183,7 @@ public class BuddyButton : Button
 			Background = ThemeTokens.AccentStrong;
 			BorderBrush = Brushes.Transparent;
 			Foreground = ThemeTokens.AccentFg;
-			FontWeight = VayliType.Medium;
+			FontWeight = HykeType.Medium;
 		}
 		else if (_variant == BuddyButtonVariant.Secondary)
 		{
@@ -204,7 +204,7 @@ public class BuddyButton : Button
 			Background = ThemeTokens.DangerSoft;
 			BorderBrush = Brushes.Transparent;
 			Foreground = BuddyTokens.DangerRedBrush;
-			FontWeight = VayliType.Medium;
+			FontWeight = HykeType.Medium;
 		}
 	}
 

@@ -145,12 +145,12 @@ public static class StartupService
 				{
 					return null;
 				}
-				object asyncOp = type.GetMethod("GetAsync", new Type[1] { typeof(string) }).Invoke(null, new object[1] { "VayliStartup" });
+				object asyncOp = type.GetMethod("GetAsync", new Type[1] { typeof(string) }).Invoke(null, new object[1] { "HykeNotchStartup" });
 				return Await(asyncOp, type);
 			}
 			catch (Exception ex)
 			{
-				TransactionLogger.Warn("StartupTask 'VayliStartup' unavailable: " + ex.Message);
+				TransactionLogger.Warn("StartupTask 'HykeNotchStartup' unavailable: " + ex.Message);
 				return null;
 			}
 		}
@@ -191,11 +191,11 @@ public static class StartupService
 
 	private const string DefaultRunKeyPath = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 
-	private const string AppValueName = "Vayli";
+	private const string AppValueName = "HykeNotch";
 
 	private const string LegacyValueName = "WindowsBuddy";
 
-	public const string StartupTaskId = "VayliStartup";
+	public const string StartupTaskId = "HykeNotchStartup";
 
 	private const int WTS_CURRENT_SESSION = -1;
 
@@ -231,7 +231,7 @@ public static class StartupService
 
 	private static DateTime? SessionLogonTime()
 	{
-		if (AppPaths.IsSandboxed && Environment.GetEnvironmentVariable("VAYLI_QA_SHELL_START") == "now")
+		if (AppPaths.IsSandboxed && Environment.GetEnvironmentVariable("HYKE_QA_SHELL_START") == "now")
 		{
 			return ShellStartTime();
 		}
@@ -263,7 +263,7 @@ public static class StartupService
 	{
 		try
 		{
-			if (AppPaths.IsSandboxed && Environment.GetEnvironmentVariable("VAYLI_QA_SHELL_START") == "now")
+			if (AppPaths.IsSandboxed && Environment.GetEnvironmentVariable("HYKE_QA_SHELL_START") == "now")
 			{
 				return Process.GetCurrentProcess().StartTime.AddSeconds(-30.0);
 			}
@@ -395,7 +395,7 @@ public static class StartupService
 			{
 				return false;
 			}
-			object value = registryKey.GetValue("Vayli");
+			object value = registryKey.GetValue("HykeNotch");
 			if (value == null)
 			{
 				return false;
@@ -446,8 +446,9 @@ public static class StartupService
 				return false;
 			}
 			string text = $"\"{GetExecutablePath()}\" capsule";
-			registryKey.SetValue("Vayli", text);
+			registryKey.SetValue("HykeNotch", text);
 			registryKey.DeleteValue("WindowsBuddy", throwOnMissingValue: false);
+			registryKey.DeleteValue("Vayli", throwOnMissingValue: false);
 			TransactionLogger.Info("Auto-start registered: " + text);
 			return true;
 		}
@@ -478,8 +479,9 @@ public static class StartupService
 			{
 				return true;
 			}
-			registryKey.DeleteValue("Vayli", throwOnMissingValue: false);
+			registryKey.DeleteValue("HykeNotch", throwOnMissingValue: false);
 			registryKey.DeleteValue("WindowsBuddy", throwOnMissingValue: false);
+			registryKey.DeleteValue("Vayli", throwOnMissingValue: false);
 			ClearStartupApproved();
 			TransactionLogger.Info("Auto-start removed.");
 			return true;
@@ -500,7 +502,7 @@ public static class StartupService
 		try
 		{
 			using RegistryKey registryKey = Registry.CurrentUser.OpenSubKey("Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run", writable: false);
-			byte[] array = ((registryKey != null) ? (registryKey.GetValue("Vayli") as byte[]) : null);
+			byte[] array = ((registryKey != null) ? (registryKey.GetValue("HykeNotch") as byte[]) : null);
 			return array != null && array.Length > 0 && (array[0] & 1) == 1;
 		}
 		catch
@@ -518,6 +520,7 @@ public static class StartupService
 		try
 		{
 			using RegistryKey registryKey = Registry.CurrentUser.OpenSubKey("Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run", writable: true);
+			registryKey?.DeleteValue("HykeNotch", throwOnMissingValue: false);
 			registryKey?.DeleteValue("Vayli", throwOnMissingValue: false);
 		}
 		catch (Exception ex)
@@ -535,7 +538,7 @@ public static class StartupService
 		try
 		{
 			using RegistryKey registryKey = Registry.CurrentUser.OpenSubKey(RunKeyPath, writable: true);
-			string text = ((registryKey != null) ? (registryKey.GetValue("Vayli") as string) : null);
+			string text = ((registryKey != null) ? (registryKey.GetValue("HykeNotch") as string) : null);
 			if (!string.IsNullOrEmpty(text))
 			{
 				string text2 = text.Trim();
@@ -547,7 +550,7 @@ public static class StartupService
 				if (!File.Exists(text2))
 				{
 					string text3 = $"\"{GetExecutablePath()}\" capsule";
-					registryKey.SetValue("Vayli", text3);
+					registryKey.SetValue("HykeNotch", text3);
 					TransactionLogger.Info("Auto-start entry pointed at a missing exe; repaired to " + text3);
 				}
 			}
@@ -569,10 +572,11 @@ public static class StartupService
 			bool flag;
 			using (RegistryKey registryKey = Registry.CurrentUser.OpenSubKey(RunKeyPath, writable: true))
 			{
-				flag = registryKey != null && registryKey.GetValue("WindowsBuddy") != null;
+				flag = registryKey != null && (registryKey.GetValue("WindowsBuddy") != null || registryKey.GetValue("Vayli") != null);
 				if (flag)
 				{
 					registryKey.DeleteValue("WindowsBuddy", throwOnMissingValue: false);
+					registryKey.DeleteValue("Vayli", throwOnMissingValue: false);
 				}
 			}
 			if (!flag)
@@ -580,7 +584,7 @@ public static class StartupService
 				return false;
 			}
 			bool flag2 = EnableAutoStart();
-			TransactionLogger.Info("Migrated legacy 'WindowsBuddy' startup entry to Hyke Notch: " + (flag2 ? "enabled" : "could not enable"));
+			TransactionLogger.Info("Migrated legacy startup entry to Hyke Notch: " + (flag2 ? "enabled" : "could not enable"));
 			return true;
 		}
 		catch (Exception ex)

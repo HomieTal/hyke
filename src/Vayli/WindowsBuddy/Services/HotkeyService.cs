@@ -69,7 +69,7 @@ public sealed class HotkeyService
 	{
 		if (_source == null)
 		{
-			HwndSourceParameters hwndSourceParameters = new HwndSourceParameters("VayliHotkey");
+			HwndSourceParameters hwndSourceParameters = new HwndSourceParameters("HykeNotchHotkey");
 			hwndSourceParameters.ParentWindow = new IntPtr(-3);
 			hwndSourceParameters.Width = 0;
 			hwndSourceParameters.Height = 0;

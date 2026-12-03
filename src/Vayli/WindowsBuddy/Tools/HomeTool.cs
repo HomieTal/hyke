@@ -74,8 +74,8 @@ public class HomeTool : IBuddyTool
 			Children.Add(_arc);
 			if (showValue)
 			{
-				_value = BuddyTheme.Text("—", 13.0, BuddyTheme.Text100, VayliType.Medium);
-				_value.FontWeight = VayliType.Semibold;
+				_value = BuddyTheme.Text("—", 13.0, BuddyTheme.Text100, HykeType.Medium);
+				_value.FontWeight = HykeType.Semibold;
 				_value.HorizontalAlignment = HorizontalAlignment.Center;
 				_value.VerticalAlignment = VerticalAlignment.Center;
 				Typography.SetNumeralAlignment(_value, FontNumeralAlignment.Tabular);

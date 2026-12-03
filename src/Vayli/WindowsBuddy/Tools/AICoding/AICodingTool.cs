@@ -94,7 +94,7 @@ public class AICodingTool : IBuddyTool, IEscapeAware, IHeaderStatusLead
 			{
 				VerticalAlignment = VerticalAlignment.Center
 			};
-			TextBlock textBlock = Txt((r.Tokens > 0) ? Compact(r.Tokens) : "—", 13.0, (r.Tokens > 0) ? BuddyTheme.Text100 : BuddyTheme.Text50, VayliType.Medium);
+			TextBlock textBlock = Txt((r.Tokens > 0) ? Compact(r.Tokens) : "—", 13.0, (r.Tokens > 0) ? BuddyTheme.Text100 : BuddyTheme.Text50, HykeType.Medium);
 			textBlock.HorizontalAlignment = HorizontalAlignment.Right;
 			stackPanel2.Children.Add(textBlock);
 			TextBlock textBlock2 = Txt((r.Tokens == 0) ? "No usage today" : ((r.HasUnpriced && r.Cost == 0.0) ? "no price" : ("≈ " + Money(r.Cost))), 11.5, BuddyTheme.Text50, FontWeights.Medium);
@@ -188,7 +188,7 @@ public class AICodingTool : IBuddyTool, IEscapeAware, IHeaderStatusLead
 				bar.Children.Add(fill);
 				Grid.SetColumn(bar, 1);
 				grid.Children.Add(bar);
-				TextBlock textBlock2 = Txt(Compact(v), 11.5, BuddyTheme.Text92, VayliType.Medium);
+				TextBlock textBlock2 = Txt(Compact(v), 11.5, BuddyTheme.Text92, HykeType.Medium);
 				textBlock2.HorizontalAlignment = HorizontalAlignment.Right;
 				textBlock2.VerticalAlignment = VerticalAlignment.Center;
 				Grid.SetColumn(textBlock2, 2);
@@ -844,7 +844,7 @@ public class AICodingTool : IBuddyTool, IEscapeAware, IHeaderStatusLead
 		StackPanel stackPanel = new StackPanel();
 		stackPanel.VerticalAlignment = VerticalAlignment.Center;
 		StackPanel stackPanel2 = stackPanel;
-		_tHero = Txt("", 28.0, BuddyTheme.Text100, VayliType.Semibold);
+		_tHero = Txt("", 28.0, BuddyTheme.Text100, HykeType.Semibold);
 		_tHero.FontFamily = BuddyTheme.DisplayFont;
 		_tHero.LineHeight = 34.0;
 		_tHero.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
@@ -870,7 +870,7 @@ public class AICodingTool : IBuddyTool, IEscapeAware, IHeaderStatusLead
 			stackPanel5.Width = 74.0;
 			stackPanel5.VerticalAlignment = VerticalAlignment.Center;
 			StackPanel stackPanel6 = stackPanel5;
-			_tStat[i] = Txt("0", 20.0, BuddyTheme.Text100, VayliType.Semibold);
+			_tStat[i] = Txt("0", 20.0, BuddyTheme.Text100, HykeType.Semibold);
 			_tStat[i].FontFamily = BuddyTheme.DisplayFont;
 			_tStat[i].HorizontalAlignment = HorizontalAlignment.Center;
 			stackPanel6.Children.Add(_tStat[i]);
@@ -1047,7 +1047,7 @@ public class AICodingTool : IBuddyTool, IEscapeAware, IHeaderStatusLead
 		{
 			FontFamily = BuddyTheme.DisplayFont,
 			FontSize = 20.0,
-			FontWeight = VayliType.Semibold,
+			FontWeight = HykeType.Semibold,
 			Foreground = BuddyTheme.Text100
 		};
 		_mBudget = new Run
@@ -1157,7 +1157,7 @@ public class AICodingTool : IBuddyTool, IEscapeAware, IHeaderStatusLead
 			SelectionOpacity = 0.45,
 			FontFamily = BuddyTheme.Font,
 			FontSize = 13.0,
-			FontWeight = VayliType.Medium,
+			FontWeight = HykeType.Medium,
 			Padding = new Thickness(6.0, 1.0, 6.0, 1.0),
 			MaxLength = 8,
 			FocusVisualStyle = null,
@@ -1406,7 +1406,7 @@ public class AICodingTool : IBuddyTool, IEscapeAware, IHeaderStatusLead
 		foreach (double num2 in array)
 		{
 			fontSize = num2;
-			if (Measure(text, num2, VayliType.Semibold, BuddyTheme.DisplayFont) + Measure(text2, 13.0, FontWeights.Medium, BuddyTheme.Font) <= num)
+			if (Measure(text, num2, HykeType.Semibold, BuddyTheme.DisplayFont) + Measure(text2, 13.0, FontWeights.Medium, BuddyTheme.Font) <= num)
 			{
 				break;
 			}
@@ -1438,7 +1438,7 @@ public class AICodingTool : IBuddyTool, IEscapeAware, IHeaderStatusLead
 		string text2 = list[list.Count - 1];
 		foreach (string item in list)
 		{
-			if (Measure("≈ ", 13.0, FontWeights.Medium, BuddyTheme.Font) + Measure(text, 13.0, VayliType.Medium, BuddyTheme.Font) + Measure(item, 13.0, FontWeights.Medium, BuddyTheme.Font) <= num)
+			if (Measure("≈ ", 13.0, FontWeights.Medium, BuddyTheme.Font) + Measure(text, 13.0, HykeType.Medium, BuddyTheme.Font) + Measure(item, 13.0, FontWeights.Medium, BuddyTheme.Font) <= num)
 			{
 				text2 = item;
 				break;
@@ -1449,7 +1449,7 @@ public class AICodingTool : IBuddyTool, IEscapeAware, IHeaderStatusLead
 		_tCost.Inlines.Add(new Run(text)
 		{
 			Foreground = BuddyTheme.Text92,
-			FontWeight = VayliType.Medium
+			FontWeight = HykeType.Medium
 		});
 		_tCost.Inlines.Add(new Run(text2));
 	}

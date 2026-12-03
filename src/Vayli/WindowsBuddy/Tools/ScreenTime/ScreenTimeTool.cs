@@ -151,7 +151,7 @@ public class ScreenTimeTool : IBuddyTool, IEscapeAware
 			Children.Add(_day);
 			_tip = new StackPanel();
 			_tipDate = Txt("", 11.5, BuddyTheme.Text50, FontWeights.Medium);
-			_tipTotal = Txt("", 13.0, BuddyTheme.Text100, VayliType.Medium);
+			_tipTotal = Txt("", 13.0, BuddyTheme.Text100, HykeType.Medium);
 			_tipTotal.Margin = new Thickness(0.0, 2.0, 0.0, 0.0);
 			_tipTop = Txt("", 11.5, BuddyTheme.Text50, FontWeights.Medium);
 			_tipTop.Margin = new Thickness(0.0, 2.0, 0.0, 0.0);
@@ -230,9 +230,9 @@ public class ScreenTimeTool : IBuddyTool, IEscapeAware
 				foreground = (_empty ? BuddyTheme.Text30 : BuddyTheme.Text50);
 			}
 			value.Foreground = foreground;
-			_value.FontWeight = (_today ? VayliType.Medium : VayliType.Regular);
+			_value.FontWeight = (_today ? HykeType.Medium : HykeType.Regular);
 			_day.Foreground = ((_today || isMouseOver) ? BuddyTheme.Text100 : BuddyTheme.Text50);
-			_day.FontWeight = (_today ? VayliType.Medium : VayliType.Regular);
+			_day.FontWeight = (_today ? HykeType.Medium : HykeType.Regular);
 		}
 
 		private static void SetText(TextBlock tb, string s)
@@ -696,7 +696,7 @@ public class ScreenTimeTool : IBuddyTool, IEscapeAware
 				VerticalAlignment = VerticalAlignment.Center,
 				MinWidth = 40.0
 			};
-			_time = Txt("", 13.0, BuddyTheme.Text100, VayliType.Medium);
+			_time = Txt("", 13.0, BuddyTheme.Text100, HykeType.Medium);
 			_time.HorizontalAlignment = HorizontalAlignment.Right;
 			stackPanel2.Children.Add(_time);
 			_pct = Txt("", 10.0, BuddyTheme.Text50, FontWeights.Medium);
@@ -1004,7 +1004,7 @@ public class ScreenTimeTool : IBuddyTool, IEscapeAware
 
 	private static TextBlock ValueText(string text)
 	{
-		TextBlock textBlock = Txt(text, 24.0, BuddyTheme.Text100, VayliType.Semibold);
+		TextBlock textBlock = Txt(text, 24.0, BuddyTheme.Text100, HykeType.Semibold);
 		textBlock.FontFamily = BuddyTheme.DisplayFont;
 		textBlock.LineHeight = 26.0;
 		textBlock.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
@@ -1365,7 +1365,7 @@ public class ScreenTimeTool : IBuddyTool, IEscapeAware
 			num = 140.0;
 		}
 		double num2 = 42.0;
-		double num3 = Measure(text, 24.0, VayliType.Semibold, BuddyTheme.DisplayFont);
+		double num3 = Measure(text, 24.0, HykeType.Semibold, BuddyTheme.DisplayFont);
 		double num4 = ((text2 != null) ? Measure(" " + text2, 11.5, FontWeights.Medium, BuddyTheme.Font) : 0.0);
 		Func<string, double> func = (string t) => Measure(t, 11.5, FontWeights.Medium, BuddyTheme.Font) + 16.0;
 		string text4 = ((text2 == null) ? text3 : ("of " + text3));
@@ -1614,7 +1614,7 @@ public class ScreenTimeTool : IBuddyTool, IEscapeAware
 			Save();
 		};
 		grid4.Children.Add(remove);
-		TextBlock textBlock2 = Txt("Save", 13.0, BuddyTheme.PrimaryInk, VayliType.Medium);
+		TextBlock textBlock2 = Txt("Save", 13.0, BuddyTheme.PrimaryInk, HykeType.Medium);
 		textBlock2.HorizontalAlignment = HorizontalAlignment.Center;
 		textBlock2.VerticalAlignment = VerticalAlignment.Center;
 		Border save = new Border
@@ -1744,7 +1744,7 @@ public class ScreenTimeTool : IBuddyTool, IEscapeAware
 			pChip.Item1.BorderBrush = (flag ? BuddyTheme.SelectedEdge : Brushes.Transparent);
 			TextBlock textBlock = (TextBlock)pChip.Item1.Child;
 			textBlock.Foreground = (flag ? BuddyTheme.SelectedInk : BuddyTheme.Text92);
-			textBlock.FontWeight = (flag ? VayliType.Medium : VayliType.Regular);
+			textBlock.FontWeight = (flag ? HykeType.Medium : HykeType.Regular);
 		}
 	}
 

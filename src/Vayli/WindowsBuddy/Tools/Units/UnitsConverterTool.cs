@@ -127,7 +127,7 @@ public class UnitsConverterTool : IBuddyTool, IEscapeAware
 			_name = Txt("", 13.0, BuddyTheme.Text92, FontWeights.Medium);
 			_name.VerticalAlignment = VerticalAlignment.Center;
 			stackPanel.Children.Add(_name);
-			_symbol = Txt("", 13.0, BuddyTheme.Text100, VayliType.Medium);
+			_symbol = Txt("", 13.0, BuddyTheme.Text100, HykeType.Medium);
 			_symbol.VerticalAlignment = VerticalAlignment.Center;
 			_symbol.Margin = new Thickness(8.0, 0.0, 6.0, 0.0);
 			stackPanel.Children.Add(_symbol);
@@ -950,7 +950,7 @@ public class UnitsConverterTool : IBuddyTool, IEscapeAware
 			SelectionBrush = BuddyTheme.Text50,
 			FontFamily = BuddyTheme.DisplayFont,
 			FontSize = 28.0,
-			FontWeight = VayliType.Semibold,
+			FontWeight = HykeType.Semibold,
 			Padding = new Thickness(0.0),
 			Height = 40.0,
 			MinWidth = 24.0,

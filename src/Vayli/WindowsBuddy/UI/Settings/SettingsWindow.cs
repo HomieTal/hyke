@@ -680,7 +680,7 @@ internal sealed class SettingsWindow : Window
 		stackPanel.Margin = new Thickness(12.0, 0.0, 0.0, 0.0);
 		stackPanel.VerticalAlignment = VerticalAlignment.Center;
 		StackPanel stackPanel2 = stackPanel;
-		TextBlock textBlock = SettingsTheme.Text("Hyke Notch", 15.0, SettingsTheme.TextPrimary, VayliType.Semibold);
+		TextBlock textBlock = SettingsTheme.Text("Hyke Notch", 15.0, SettingsTheme.TextPrimary, HykeType.Semibold);
 		textBlock.TextWrapping = TextWrapping.NoWrap;
 		stackPanel2.Children.Add(textBlock);
 		Grid.SetColumn(stackPanel2, 1);
@@ -734,18 +734,11 @@ internal sealed class SettingsWindow : Window
 		stackPanel.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
 		stackPanel.Margin = new Thickness(0.0, 12.0, 0.0, 4.0);
 		StackPanel stackPanel2 = stackPanel;
-		FrameworkElement element3 = CreateFooterLink("Feedback", () =>
-		{
-			AppLinks.Open("https://vayli.in/contact/");
-		});
-		TextBlock element4 = CreateFooterDot();
 		string text = "v" + SettingsPages.ShortVersion();
 		FrameworkElement element5 = CreateFooterLink(text, () =>
 		{
 			Navigate("about");
 		});
-		stackPanel2.Children.Add(element3);
-		stackPanel2.Children.Add(element4);
 		stackPanel2.Children.Add(element5);
 		return stackPanel2;
 	}
@@ -767,16 +760,9 @@ internal sealed class SettingsWindow : Window
 		return sButton2;
 	}
 
-	private static TextBlock CreateFooterDot()
-	{
-		TextBlock textBlock = SettingsTheme.Text(" · ", 12.0, SettingsTheme.TextSecondary, FontWeights.Normal);
-		textBlock.IsHitTestVisible = false;
-		return textBlock;
-	}
-
 	private void OnLicenseChanged()
 	{
-		InvalidatePage("license");
+		InvalidatePage("about");
 	}
 
 	private static string SafeStatusLine()

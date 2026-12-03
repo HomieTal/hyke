@@ -717,7 +717,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 		art = DropArt();
 		art.RenderTransform = artLift;
 		stackPanel.Children.Add(art);
-		zoneTitle = BuddyTheme.Text("Drop files to send to your phone", 15.0, BuddyTheme.Text100, VayliType.Medium);
+		zoneTitle = BuddyTheme.Text("Drop files to send to your phone", 15.0, BuddyTheme.Text100, HykeType.Medium);
 		zoneTitle.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
 		zoneTitle.Margin = new Thickness(0.0, 14.0, 0.0, 0.0);
 		stackPanel.Children.Add(zoneTitle);
@@ -803,11 +803,11 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 			{
 				text = (flag ? "Your Wi-Fi is set to Public" : "Connect to Wi-Fi or Ethernet");
 			}
-			children.Add(BuddyTheme.Text(text, 15.0, BuddyTheme.Text100, VayliType.Medium));
+			children.Add(BuddyTheme.Text(text, 15.0, BuddyTheme.Text100, HykeType.Medium));
 			string text2;
 			if (flag2)
 			{
-				text2 = "Your phone can't connect. In Inbound Rules, delete the \"Vayli.Drop\" Block rules, then try again.";
+				text2 = "Your phone can't connect. In Inbound Rules, delete the Block rules for Hyke Notch Drop, then try again.";
 			}
 			else
 			{
@@ -896,7 +896,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 		StackPanel stackPanel2 = stackPanel;
 		Grid.SetColumn(stackPanel2, 1);
 		grid2.Children.Add(stackPanel2);
-		TextBlock textBlock = BuddyTheme.Text("Windows will ask to allow Hyke Notch Drop on your network", 15.0, BuddyTheme.Text100, VayliType.Medium);
+		TextBlock textBlock = BuddyTheme.Text("Windows will ask to allow Hyke Notch Drop on your network", 15.0, BuddyTheme.Text100, HykeType.Medium);
 		textBlock.TextWrapping = TextWrapping.Wrap;
 		textBlock.TextTrimming = TextTrimming.None;
 		stackPanel2.Children.Add(textBlock);
@@ -964,7 +964,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 		FrameworkElement frameworkElement = FluentIcons.Create("phone_arrow_up", 16.0, ThemeTokens.Text, filled: false);
 		frameworkElement.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel2.Children.Add(frameworkElement);
-		TextBlock textBlock = BuddyTheme.Text("Hyke Notch Drop", 13.0, BuddyTheme.Text100, VayliType.Medium);
+		TextBlock textBlock = BuddyTheme.Text("Hyke Notch Drop", 13.0, BuddyTheme.Text100, HykeType.Medium);
 		textBlock.Margin = new Thickness(7.0, 0.0, 0.0, 0.0);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel2.Children.Add(textBlock);
@@ -984,7 +984,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 		border3.BorderBrush = ThemeTokens.Accent;
 		border3.BorderThickness = new Thickness(0.0);
 		Border border4 = border3;
-		TextBlock textBlock2 = BuddyTheme.Text("Allow", 11.0, ThemeTokens.AccentFg, VayliType.Medium);
+		TextBlock textBlock2 = BuddyTheme.Text("Allow", 11.0, ThemeTokens.AccentFg, HykeType.Medium);
 		textBlock2.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
 		textBlock2.VerticalAlignment = VerticalAlignment.Center;
 		border4.Child = textBlock2;
@@ -1090,7 +1090,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 		Grid.SetColumn(grid3, 1);
 		grid.Children.Add(grid3);
 		StackPanel stackPanel = new StackPanel();
-		TextBlock textBlock = BuddyTheme.Text(receive ? "Choose files on your phone" : "Scan with your phone camera", 13.5, BuddyTheme.Text100, VayliType.Medium);
+		TextBlock textBlock = BuddyTheme.Text(receive ? "Choose files on your phone" : "Scan with your phone camera", 13.5, BuddyTheme.Text100, HykeType.Medium);
 		textBlock.TextWrapping = TextWrapping.Wrap;
 		textBlock.TextTrimming = TextTrimming.None;
 		stackPanel.Children.Add(textBlock);
@@ -1105,11 +1105,11 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 			stackPanel2.Orientation = System.Windows.Controls.Orientation.Horizontal;
 			stackPanel2.Margin = new Thickness(0.0, 12.0, 0.0, 0.0);
 			StackPanel stackPanel3 = stackPanel2;
-			TextBlock textBlock3 = BuddyTheme.Text("PIN", 11.0, BuddyTheme.Text50, VayliType.Medium);
+			TextBlock textBlock3 = BuddyTheme.Text("PIN", 11.0, BuddyTheme.Text50, HykeType.Medium);
 			textBlock3.VerticalAlignment = VerticalAlignment.Center;
 			stackPanel3.Children.Add(textBlock3);
-			TextBlock textBlock4 = BuddyTheme.Text(string.Join(" ", pin.Select((char c) => c.ToString()).ToArray()), 20.0, BuddyTheme.Text100, VayliType.Semibold);
-			VayliType.Tabular(textBlock4);
+			TextBlock textBlock4 = BuddyTheme.Text(string.Join(" ", pin.Select((char c) => c.ToString()).ToArray()), 20.0, BuddyTheme.Text100, HykeType.Semibold);
+			HykeType.Tabular(textBlock4);
 			textBlock4.Margin = new Thickness(8.0, 0.0, 0.0, 0.0);
 			stackPanel3.Children.Add(textBlock4);
 			stackPanel.Children.Add(stackPanel3);
@@ -1118,7 +1118,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 		Grid grid4 = new Grid();
 		Grid.SetRow(grid4, 2);
 		countdown = BuddyTheme.Text("", 11.0, BuddyTheme.Text50, FontWeights.Normal);
-		VayliType.Tabular(countdown);
+		HykeType.Tabular(countdown);
 		countdown.VerticalAlignment = VerticalAlignment.Center;
 		grid4.Children.Add(countdown);
 		Border border3 = BuddyKit.TextButton("Cancel", Cancel);
@@ -1164,8 +1164,8 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 			}
 			else
 			{
-				ringValue = BuddyTheme.Text("0%", 24.0, BuddyTheme.Text100, VayliType.Semibold);
-				VayliType.Tabular(ringValue);
+				ringValue = BuddyTheme.Text("0%", 24.0, BuddyTheme.Text100, HykeType.Semibold);
+				HykeType.Tabular(ringValue);
 				ringValue.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
 				ringValue.VerticalAlignment = VerticalAlignment.Center;
 				grid3.Children.Add(ringValue);
@@ -1205,7 +1205,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 			{
 				text = (receive ? "Receiving from phone" : "Sending to phone");
 			}
-			reference = BuddyTheme.Text(text, 13.5, BuddyTheme.Text100, VayliType.Medium);
+			reference = BuddyTheme.Text(text, 13.5, BuddyTheme.Text100, HykeType.Medium);
 			stackPanel.Children.Add(progressTitle);
 			ref TextBlock reference2 = ref progressMeta;
 			string text2;
@@ -1218,7 +1218,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 				text2 = "Starting…";
 			}
 			reference2 = BuddyTheme.Text(text2, 11.5, BuddyTheme.Text50, FontWeights.Normal);
-			VayliType.Tabular(progressMeta);
+			HykeType.Tabular(progressMeta);
 			progressMeta.Margin = new Thickness(0.0, 4.0, 0.0, 0.0);
 			stackPanel.Children.Add(progressMeta);
 			Border border = BuddyKit.TextButton("Cancel", Cancel);
@@ -1299,7 +1299,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 		StopTimer(clock);
 		StackPanel stackPanel = Centered();
 		stackPanel.Children.Add(new DrawnCheck(64.0));
-		TextBlock textBlock = BuddyTheme.Text(receive ? "Received ✓" : "Sent to phone ✓", 15.0, BuddyTheme.Text100, VayliType.Medium);
+		TextBlock textBlock = BuddyTheme.Text(receive ? "Received ✓" : "Sent to phone ✓", 15.0, BuddyTheme.Text100, HykeType.Medium);
 		textBlock.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
 		textBlock.Margin = new Thickness(0.0, 14.0, 0.0, 0.0);
 		stackPanel.Children.Add(textBlock);
@@ -1448,7 +1448,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 			border2.Child = incomingFill;
 			grid3.Children.Add(border2);
 			incomingMeta = BuddyTheme.Text("", 11.0, BuddyTheme.Text50, FontWeights.Normal);
-			VayliType.Tabular(incomingMeta);
+			HykeType.Tabular(incomingMeta);
 			incomingMeta.HorizontalAlignment = System.Windows.HorizontalAlignment.Right;
 			Grid.SetColumn(incomingMeta, 1);
 			grid3.Children.Add(incomingMeta);
@@ -1499,7 +1499,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 
 	private static FrameworkElement CardLabel(string text)
 	{
-		TextBlock textBlock = BuddyTheme.Text(text, 11.0, BuddyTheme.Text50, VayliType.Medium);
+		TextBlock textBlock = BuddyTheme.Text(text, 11.0, BuddyTheme.Text50, HykeType.Medium);
 		textBlock.Margin = new Thickness(0.0, 0.0, 0.0, 10.0);
 		return textBlock;
 	}
@@ -1536,9 +1536,9 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 		StackPanel stackPanel2 = stackPanel;
 		Grid.SetColumn(stackPanel2, 1);
 		grid2.Children.Add(stackPanel2);
-		stackPanel2.Children.Add(BuddyTheme.Text(name, 13.0, BuddyTheme.Text92, VayliType.Medium));
+		stackPanel2.Children.Add(BuddyTheme.Text(name, 13.0, BuddyTheme.Text92, HykeType.Medium));
 		TextBlock textBlock = BuddyTheme.Text(meta, 11.0, BuddyTheme.Text50, FontWeights.Normal);
-		VayliType.Tabular(textBlock);
+		HykeType.Tabular(textBlock);
 		textBlock.Margin = new Thickness(0.0, 2.0, 0.0, 0.0);
 		stackPanel2.Children.Add(textBlock);
 		return grid2;
@@ -1580,7 +1580,7 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 		FrameworkElement frameworkElement = FluentIcons.Create(icon, 15.0, BuddyTheme.Text92, filled: false);
 		frameworkElement.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel2.Children.Add(frameworkElement);
-		TextBlock textBlock = BuddyTheme.Text(text, 13.0, BuddyTheme.Text92, VayliType.Medium);
+		TextBlock textBlock = BuddyTheme.Text(text, 13.0, BuddyTheme.Text92, HykeType.Medium);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		textBlock.Margin = new Thickness(8.0, 0.0, 0.0, 0.0);
 		stackPanel2.Children.Add(textBlock);
@@ -1636,8 +1636,8 @@ public sealed class DropTool : IBuddyTool, IFileDropTarget, IEscapeAware
 		FrameworkElement frameworkElement = FluentIcons.Create((current.Name.IndexOf("ethernet", StringComparison.OrdinalIgnoreCase) >= 0) ? "plug_connected" : "wifi_1", 14.0, BuddyTheme.Text50, filled: false);
 		frameworkElement.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel2.Children.Add(frameworkElement);
-		TextBlock textBlock = BuddyTheme.Text(current.Name + " · " + current.Address, 11.5, BuddyTheme.Text92, VayliType.Medium);
-		VayliType.Tabular(textBlock);
+		TextBlock textBlock = BuddyTheme.Text(current.Name + " · " + current.Address, 11.5, BuddyTheme.Text92, HykeType.Medium);
+		HykeType.Tabular(textBlock);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		textBlock.Margin = new Thickness(6.0, 0.0, 4.0, 0.0);
 		stackPanel2.Children.Add(textBlock);

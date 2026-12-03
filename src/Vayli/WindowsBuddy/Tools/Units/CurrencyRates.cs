@@ -113,7 +113,7 @@ internal static class CurrencyRates
 				HttpWebRequest httpWebRequest = (HttpWebRequest)WebRequest.Create("https://open.er-api.com/v6/latest/USD");
 				httpWebRequest.Timeout = 5000;
 				httpWebRequest.ReadWriteTimeout = 5000;
-				httpWebRequest.UserAgent = "Vayli";
+				httpWebRequest.UserAgent = "HykeNotch";
 				string input;
 				using (WebResponse webResponse = httpWebRequest.GetResponse())
 				{

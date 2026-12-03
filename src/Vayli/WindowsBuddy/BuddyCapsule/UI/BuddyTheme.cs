@@ -232,15 +232,15 @@ public static class BuddyTheme
 
 	private static Dictionary<Brush, Color[]> _noteVariants;
 
-	public static FontFamily Font => VayliType.Family(TypeSurface.Capsule, 13.0);
+	public static FontFamily Font => HykeType.Family(TypeSurface.Capsule, 13.0);
 
-	public static FontFamily DisplayFont => VayliType.Family(TypeSurface.Capsule, 28.0);
+	public static FontFamily DisplayFont => HykeType.Family(TypeSurface.Capsule, 28.0);
 
 	public static IEasingFunction EaseOut => _easeOut;
 
 	public static FontFamily FontFor(double size)
 	{
-		return VayliType.Family(TypeSurface.Capsule, size);
+		return HykeType.Family(TypeSurface.Capsule, size);
 	}
 
 	public static T Crisp<T>(T element) where T : FrameworkElement
@@ -252,7 +252,7 @@ public static class BuddyTheme
 
 	public static void ApplyTextMode(DependencyObject element, double fontSize)
 	{
-		VayliType.ApplyTextMode(element, fontSize);
+		HykeType.ApplyTextMode(element, fontSize);
 	}
 
 	public static TextBlock Text(string text, double size, Brush ink, FontWeight weight)
@@ -261,7 +261,7 @@ public static class BuddyTheme
 		textBlock.Text = text ?? string.Empty;
 		textBlock.FontFamily = FontFor(size);
 		textBlock.FontSize = size;
-		textBlock.FontWeight = VayliType.Calm(weight, size);
+		textBlock.FontWeight = HykeType.Calm(weight, size);
 		textBlock.Foreground = ink;
 		textBlock.TextWrapping = TextWrapping.NoWrap;
 		textBlock.TextTrimming = TextTrimming.CharacterEllipsis;
@@ -287,7 +287,7 @@ public static class BuddyTheme
 
 	public static BuddyLabel TrackedHero(string text)
 	{
-		BuddyLabel buddyLabel = new BuddyLabel(string.Empty, Text100, 28.0, VayliType.Semibold);
+		BuddyLabel buddyLabel = new BuddyLabel(string.Empty, Text100, 28.0, HykeType.Semibold);
 		buddyLabel.FontFamily = DisplayFont;
 		buddyLabel.Uppercase = false;
 		buddyLabel.TabularDigits = true;
@@ -309,7 +309,7 @@ public static class BuddyTheme
 
 	public static BuddyLabel LabelText(string text)
 	{
-		BuddyLabel buddyLabel = new BuddyLabel(string.Empty, Text50, 11.0, VayliType.Medium);
+		BuddyLabel buddyLabel = new BuddyLabel(string.Empty, Text50, 11.0, HykeType.Medium);
 		buddyLabel.FontFamily = Font;
 		buddyLabel.Uppercase = false;
 		buddyLabel.Tracking = 0.0;

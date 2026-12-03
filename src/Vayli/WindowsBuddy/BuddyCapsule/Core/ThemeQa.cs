@@ -37,7 +37,7 @@ public static class ThemeQa
 
 	public static int Run(CapsuleWindow win, string[] args)
 	{
-		string text = ((args.Length > 1 && !args[1].StartsWith("--")) ? args[1] : Path.Combine(Path.GetTempPath(), "VayliThemeQa"));
+		string text = ((args.Length > 1 && !args[1].StartsWith("--")) ? args[1] : Path.Combine(Path.GetTempPath(), "HykeNotchThemeQa"));
 		Directory.CreateDirectory(text);
 		ToolRegistry reg = ToolRegistry.Instance;
 		reg.ForceEnableCapsule();
@@ -296,7 +296,7 @@ public static class ThemeQa
 		{
 			rect = new Rect(0.0, 0.0, frameworkElement.ActualWidth, frameworkElement.ActualHeight);
 		}
-		if (Environment.GetEnvironmentVariable("VAYLI_THEMEQA_DEBUG") == "1")
+		if (Environment.GetEnvironmentVariable("HYKE_THEMEQA_DEBUG") == "1")
 		{
 			Console.WriteLine($"  capture root {frameworkElement.ActualWidth:F0}x{frameworkElement.ActualHeight:F0} bounds {rect} scale {num} win {win.ActualWidth:F0}x{win.ActualHeight:F0}");
 		}

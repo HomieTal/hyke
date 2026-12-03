@@ -934,7 +934,7 @@ public class ToolRouter
 		textBlock.Text = $"Unable to load {tool.DisplayName}";
 		textBlock.FontSize = 13.5;
 		textBlock.FontFamily = BuddyTypography.FontText;
-		textBlock.FontWeight = VayliType.Medium;
+		textBlock.FontWeight = HykeType.Medium;
 		textBlock.Foreground = BuddyTokens.TextPrimaryBrush;
 		textBlock.Margin = new Thickness(6.0, 0.0, 0.0, 0.0);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;

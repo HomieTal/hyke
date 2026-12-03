@@ -116,7 +116,7 @@ public class BuddyChip : Button
 				_chipBorder.BorderBrush = ThemeTokens.BorderStrong;
 				_chipBorder.BorderThickness = new Thickness((!Borderless) ? 1 : 0);
 				Foreground = (Borderless ? ThemeTokens.AccentStrong : BuddyTokens.TextPrimaryBrush);
-				FontWeight = VayliType.Medium;
+				FontWeight = HykeType.Medium;
 			}
 			else
 			{

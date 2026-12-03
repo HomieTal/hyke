@@ -239,7 +239,6 @@ internal static class SettingsPages
 			"modules" => ModulesPage(ctx), 
 			"live" => LiveActivitiesPage(ctx), 
 			"privacy" => PrivacyPage(ctx), 
-			"license" => LicenseAndUpdatesPage(ctx), 
 			"about" => AboutPage(ctx), 
 			_ => GeneralPage(ctx), 
 		};
@@ -644,13 +643,13 @@ internal static class SettingsPages
 		page.Children.Add(SUI.Group(SUI.ToggleRow("Hyke Notch Pet (Beta)", "A small companion in your notch", pet.Enabled, (bool v) =>
 		{
 			pet.Enabled = v;
-		}, null, "setting-vayli-pet", () => pet.Enabled)));
+		}, null, "setting-hyke-pet", () => pet.Enabled)));
 		page.Children.Add(SUI.SectionLabel("Eyes"));
 		EyesPreferences eyes = EyesPreferences.Instance;
 		page.Children.Add(SUI.Group(SUI.ToggleRow("Eyes", "Two animated eyes that follow your cursor. While Eyes is on, the closed notch shows only the eyes. Volume, timers, music and other events still appear, then the eyes return.", eyes.Enabled, (bool v) =>
 		{
 			eyes.Enabled = v;
-		}, null, "setting-vayli-eyes", () => eyes.Enabled)));
+		}, null, "setting-hyke-eyes", () => eyes.Enabled)));
 		TextBlock eyesPetNote = SUI.Note("The Hyke Notch Pet is on, so Eyes stay hidden. Turn the Pet off to see them.");
 		eyesPetNote.Visibility = ((!pet.Enabled) ? Visibility.Collapsed : Visibility.Visible);
 		SSettingBinding.Attach(eyesPetNote, () =>
@@ -660,7 +659,7 @@ internal static class SettingsPages
 		page.Children.Add(eyesPetNote);
 		ChoiceCards eyeCards = new ChoiceCards(new ChoiceCards.Option[4]
 		{
-			new ChoiceCards.Option("vayli", "Hyke Notch", EyeSkins.Tagline("vayli"), EyesSettingsPreview("vayli")),
+			new ChoiceCards.Option("hyke", "Hyke Notch", EyeSkins.Tagline("hyke"), EyesSettingsPreview("hyke")),
 			new ChoiceCards.Option("bubble", "Bubble", EyeSkins.Tagline("bubble"), EyesSettingsPreview("bubble")),
 			new ChoiceCards.Option("honey", "Honey", EyeSkins.Tagline("honey"), EyesSettingsPreview("honey")),
 			new ChoiceCards.Option("jade", "Jade", EyeSkins.Tagline("jade"), EyesSettingsPreview("jade"))
@@ -1765,8 +1764,8 @@ internal static class SettingsPages
 		{
 			Microsoft.Win32.SaveFileDialog dialog = new Microsoft.Win32.SaveFileDialog
 			{
-				Filter = "Hyke Notch backup (*.vaylibackup)|*.vaylibackup",
-				FileName = "Vayli-" + DateTime.Now.ToString("yyyy-MM-dd") + ".vaylibackup",
+				Filter = "Hyke Notch backup (*.hykebackup)|*.hykebackup",
+				FileName = "HykeNotch-" + DateTime.Now.ToString("yyyy-MM-dd") + ".hykebackup",
 				Title = "Export Hyke Notch backup"
 			};
 			if (dialog.ShowDialog(ctx.Window) != true)
@@ -1810,7 +1809,7 @@ internal static class SettingsPages
 		{
 			Microsoft.Win32.OpenFileDialog openFileDialog = new Microsoft.Win32.OpenFileDialog
 			{
-				Filter = "Hyke Notch backup (*.vaylibackup)|*.vaylibackup",
+				Filter = "Hyke Notch backup (*.hykebackup)|*.hykebackup;*backup",
 				Title = "Import Hyke Notch backup"
 			};
 			if (openFileDialog.ShowDialog(ctx.Window) != true)
@@ -1855,7 +1854,7 @@ internal static class SettingsPages
 		}, null, "setting-backup-shelf-files", () => AppPreferences.Instance.BackupIncludeShelfFiles), SUI.Row("Export backup", "Notes, clipboard, calendar, links, shelf, timers, water, widgets, dock and settings", sButton, null, isRightAlignedAction: true, "setting-export-backup"), SUI.Row("Last export", "Compressed backup file size", status, null, isRightAlignedAction: true, "setting-backup-size"), SUI.SegmentedRow("Restore mode", "Merge keeps existing values; Replace uses the backed-up stores", new string[2] { "Merge", "Replace" }, new string[2] { "merge", "replace" }, "merge", (string v) =>
 		{
 			replace = v == "replace";
-		}, "setting-backup-mode"), SUI.Row("Import backup", "Preview counts before restoring", sButton2, null, isRightAlignedAction: true, "setting-import-backup"), SUI.ToggleRow("Automatic weekly backup", "While Hyke Notch runs · Documents\\Vayli Backups · last 4 · text and lists only", AppPreferences.Instance.AutomaticWeeklyBackup, (bool v) =>
+		}, "setting-backup-mode"), SUI.Row("Import backup", "Preview counts before restoring", sButton2, null, isRightAlignedAction: true, "setting-import-backup"), SUI.ToggleRow("Automatic weekly backup", "While Hyke Notch runs · Documents\\Hyke Notch Backups · last 4 · text and lists only", AppPreferences.Instance.AutomaticWeeklyBackup, (bool v) =>
 		{
 			AppPreferences.Instance.AutomaticWeeklyBackup = v;
 		}, null, "setting-backup-weekly", () => AppPreferences.Instance.AutomaticWeeklyBackup)));
@@ -1892,54 +1891,6 @@ internal static class SettingsPages
 	{
 		using RegistryKey registryKey = root.OpenSubKey(path, writable: false);
 		return (registryKey != null) ? (registryKey.GetValue("Value") as string) : null;
-	}
-
-	private static UIElement LicenseAndUpdatesPage(PageContext ctx)
-	{
-		StackPanel stackPanel = Page("license");
-		stackPanel.Children.Add(SUI.SectionLabel("Plan"));
-		string title = "Hyke Notch";
-		string description = "Free — every tool unlocked on this PC. Nothing to buy, nothing to activate.";
-		Color hue = SettingsTheme.Hex("#30D158");
-		Grid grid = SUI.Row(title, description, null, IconTile.Create(hue, "key_f", 28.0), isRightAlignedAction: true, "setting-row-058");
-		grid.Tag = "setting-card-plan";
-		AutomationProperties.SetName(grid, "Plan");
-		stackPanel.Children.Add(SUI.Group(grid));
-		TextBlock message = InlineMessage();
-		string text = Safe("license persistence", () => LicenseStub.PersistenceWarning, null);
-		if (!string.IsNullOrEmpty(text))
-		{
-			TextBlock textBlock3 = InlineMessage();
-			Say(textBlock3, text, error: true);
-			stackPanel.Children.Add(textBlock3);
-		}
-		stackPanel.Children.Add(SUI.SectionLabel("Updates"));
-		TextBlock textBlock4 = SettingsTheme.Text(ShortVersion(), 13.5, SettingsTheme.TextSecondary, FontWeights.Normal);
-		textBlock4.TextWrapping = TextWrapping.NoWrap;
-		textBlock4.HorizontalAlignment = System.Windows.HorizontalAlignment.Right;
-		Border border2 = SUI.Group(SUI.Row("Current version", BuildString(), textBlock4, null, isRightAlignedAction: true, "setting-current-version-061"));
-		if (AppPaths.IsPackaged)
-		{
-			SButton sButton2 = new SButton("Open in Store", SButtonKind.Secondary, "store");
-			sButton2.HorizontalAlignment = System.Windows.HorizontalAlignment.Right;
-			sButton2.Click += (object s, EventArgs e) =>
-			{
-				AppLinks.Open("ms-windows-store://pdp/?productid=9PJ5B1HXNSKV");
-			};
-			SUI.AddToGroup(SUI.GroupStack(border2), SUI.Row("Updates", "Updates are delivered by Microsoft Store.", sButton2, null, isRightAlignedAction: true, "setting-updates-062"));
-		}
-		else
-		{
-			SButton sButton3 = new SButton("Get the latest", SButtonKind.Secondary, "external");
-			sButton3.HorizontalAlignment = System.Windows.HorizontalAlignment.Right;
-			sButton3.Click += (object s, EventArgs e) =>
-			{
-				AppLinks.Open("https://vayli.in");
-			};
-			SUI.AddToGroup(SUI.GroupStack(border2), SUI.Row("Updates", "Installed from the Hyke Notch website. New versions are published there", sButton3, null, isRightAlignedAction: true, "setting-updates-063"));
-		}
-		stackPanel.Children.Add(border2);
-		return stackPanel;
 	}
 
 	internal static string VersionString()
@@ -2023,7 +1974,7 @@ internal static class SettingsPages
 		FrameworkElement frameworkElement = BrandAssets.CreateLogo(64.0);
 		frameworkElement.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
 		stackPanel4.Children.Add(frameworkElement);
-		TextBlock textBlock = SettingsTheme.Text("Hyke Notch", 28.0, SettingsTheme.TextPrimary, VayliType.Semibold);
+		TextBlock textBlock = SettingsTheme.Text("Hyke Notch", 28.0, SettingsTheme.TextPrimary, HykeType.Semibold);
 		textBlock.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
 		textBlock.Margin = new Thickness(0.0, 12.0, 0.0, 0.0);
 		stackPanel4.Children.Add(textBlock);
@@ -2059,7 +2010,146 @@ internal static class SettingsPages
 		textBlock4.HorizontalAlignment = System.Windows.HorizontalAlignment.Right;
 		textBlock4.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel2.Children.Add(SUI.Group(SUI.Row("Made by", null, textBlock4, null, isRightAlignedAction: true, "setting-made-by-064"), SUI.Row("Privacy policy", "https://vayli.in/privacy/", func("Open", "https://vayli.in/privacy/"), null, isRightAlignedAction: true, "setting-privacy-policy-067"), SUI.Row("Support", null, func("Contact support", CrashNotice.SupportUri), null, isRightAlignedAction: true, "setting-support-066")));
+		BuildUpdatesSection(ctx, stackPanel2);
 		return stackPanel2;
+	}
+
+	private const string ReleasesApiUrl = "https://api.github.com/repos/HomieTal/hyke/releases/latest";
+
+	private sealed class GitHubRelease
+	{
+		public string Tag;
+
+		public string Url;
+	}
+
+	private static void BuildUpdatesSection(PageContext ctx, StackPanel parent)
+	{
+		FrameworkElement label = SUI.SectionLabel("Updates");
+		label.Margin = new Thickness(0.0, 16.0, 0.0, 12.0);
+		parent.Children.Add(label);
+		TextBlock currentVersion = SettingsTheme.Text("v" + ShortVersion(), 13.5, SettingsTheme.TextSecondary, FontWeights.Normal);
+		currentVersion.TextWrapping = TextWrapping.NoWrap;
+		currentVersion.HorizontalAlignment = System.Windows.HorizontalAlignment.Right;
+		Border group = SUI.Group(SUI.Row("Current version", BuildString(), currentVersion, null, isRightAlignedAction: true, "setting-current-version-070"));
+		bool alive = true;
+		ctx.OnClose(delegate
+		{
+			alive = false;
+		});
+		TextBlock note = InlineMessage();
+		string releaseUrl = null;
+		SButton check = new SButton("Check for updates", SButtonKind.Secondary, "external");
+		check.HorizontalAlignment = System.Windows.HorizontalAlignment.Right;
+		SUI.AddToGroup(SUI.GroupStack(group), SUI.Row("Latest release", "Read from the Hyke Notch releases on GitHub", check, null, isRightAlignedAction: true, "setting-updates-github-071"));
+		check.Click += (object s, EventArgs e) =>
+		{
+			if (releaseUrl != null)
+			{
+				AppLinks.Open(releaseUrl);
+				return;
+			}
+			check.IsEnabled = false;
+			Say(note, "Checking GitHub for a newer release…", error: false);
+			Task.Run(() => FetchLatestRelease()).ContinueWith((Task<GitHubRelease> t) =>
+			{
+				if (!alive)
+				{
+					return;
+				}
+				check.IsEnabled = true;
+				GitHubRelease release = (t.IsFaulted ? null : t.Result);
+				if (release == null)
+				{
+					Say(note, "Couldn't reach GitHub. Check your connection and try again.", error: true);
+					return;
+				}
+				if (IsNewerVersion(release.Tag, ShortVersion()))
+				{
+					releaseUrl = release.Url;
+					check.Text = "Get " + release.Tag;
+					Say(note, release.Tag + " is available. You are running v" + ShortVersion() + ".", error: false);
+				}
+				else
+				{
+					Say(note, "You are up to date — v" + ShortVersion() + " is the latest release.", error: false);
+				}
+			}, TaskScheduler.FromCurrentSynchronizationContext());
+		};
+		parent.Children.Add(group);
+		parent.Children.Add(note);
+	}
+
+	private static GitHubRelease FetchLatestRelease()
+	{
+		System.Net.HttpWebRequest request = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(ReleasesApiUrl);
+		request.Method = "GET";
+		request.UserAgent = "HykeNotch/" + ShortVersion();
+		request.Accept = "application/vnd.github+json";
+		request.Timeout = 15000;
+		request.ReadWriteTimeout = 15000;
+		using (System.Net.HttpWebResponse response = (System.Net.HttpWebResponse)request.GetResponse())
+		using (System.IO.StreamReader reader = new System.IO.StreamReader(response.GetResponseStream(), System.Text.Encoding.UTF8))
+		{
+			if ((int)response.StatusCode != 200)
+			{
+				return null;
+			}
+			object parsed = new System.Web.Script.Serialization.JavaScriptSerializer().DeserializeObject(reader.ReadToEnd());
+			Dictionary<string, object> map = parsed as Dictionary<string, object>;
+			if (map == null)
+			{
+				return null;
+			}
+			GitHubRelease release = new GitHubRelease();
+			object value;
+			if (map.TryGetValue("tag_name", out value))
+			{
+				release.Tag = (value as string);
+			}
+			if (map.TryGetValue("html_url", out value))
+			{
+				release.Url = (value as string);
+			}
+			if (string.IsNullOrEmpty(release.Tag))
+			{
+				return null;
+			}
+			if (string.IsNullOrEmpty(release.Url))
+			{
+				release.Url = "https://github.com/HomieTal/hyke/releases";
+			}
+			return release;
+		}
+	}
+
+	private static bool IsNewerVersion(string candidate, string current)
+	{
+		string[] left = (candidate ?? "").Trim().TrimStart('v', 'V').Split('.');
+		string[] right = (current ?? "").Trim().TrimStart('v', 'V').Split('.');
+		if (left.Length == 1 && left[0].Length == 0)
+		{
+			return false;
+		}
+		int count = Math.Max(left.Length, right.Length);
+		for (int i = 0; i < count; i++)
+		{
+			int a = 0;
+			int b = 0;
+			if (i < left.Length)
+			{
+				int.TryParse(left[i], out a);
+			}
+			if (i < right.Length)
+			{
+				int.TryParse(right[i], out b);
+			}
+			if (a != b)
+			{
+				return a > b;
+			}
+		}
+		return false;
 	}
 
 	private static UIElement LicenseRow(string title, string desc, string resource)
@@ -2082,7 +2172,7 @@ internal static class SettingsPages
 			{
 				string text2 = ReadResource(resource) ?? "The license text isn't bundled with this build.";
 				TextBlock textBlock = SettingsTheme.Text(text2, 13.5, SettingsTheme.TextSecondary, FontWeights.Normal);
-				VayliType.Tabular(textBlock);
+				HykeType.Tabular(textBlock);
 				text.Child = new BuddyScrollViewer
 				{
 					Content = textBlock,

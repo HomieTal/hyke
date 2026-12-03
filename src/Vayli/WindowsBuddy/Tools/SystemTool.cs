@@ -835,7 +835,7 @@ public class SystemTool : IBuddyTool
 		frameworkElement.VerticalAlignment = VerticalAlignment.Center;
 		frameworkElement.Margin = new Thickness(0.0, 0.0, 6.0, 0.0);
 		stackPanel2.Children.Add(frameworkElement);
-		value = Tabular(BuddyTheme.Text("--", 13.5, BuddyTheme.Text100, VayliType.Medium));
+		value = Tabular(BuddyTheme.Text("--", 13.5, BuddyTheme.Text100, HykeType.Medium));
 		value.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel2.Children.Add(value);
 		grid2.Children.Add(stackPanel2);

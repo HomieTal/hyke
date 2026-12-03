@@ -82,7 +82,7 @@ public class WeatherTool : IBuddyTool, IEscapeAware
 				foreground = (IsMouseOver ? BuddyTheme.Text92 : BuddyTheme.Text50);
 			}
 			text.Foreground = foreground;
-			_text.FontWeight = (_active ? VayliType.Medium : VayliType.Regular);
+			_text.FontWeight = (_active ? HykeType.Medium : HykeType.Regular);
 		}
 	}
 
@@ -221,7 +221,7 @@ public class WeatherTool : IBuddyTool, IEscapeAware
 			};
 			Grid.SetColumn(_bar, 3);
 			Children.Add(_bar);
-			_hi = Txt("", 13.0, BuddyTheme.Text92, VayliType.Medium);
+			_hi = Txt("", 13.0, BuddyTheme.Text92, HykeType.Medium);
 			_hi.HorizontalAlignment = HorizontalAlignment.Right;
 			_hi.VerticalAlignment = VerticalAlignment.Center;
 			Grid.SetColumn(_hi, 4);
@@ -1094,7 +1094,7 @@ public class WeatherTool : IBuddyTool, IEscapeAware
 		};
 		Grid.SetRow(_cIcon, 0);
 		grid.Children.Add(_cIcon);
-		_cTemp = Txt("—", 28.0, BuddyTheme.Text100, VayliType.Semibold);
+		_cTemp = Txt("—", 28.0, BuddyTheme.Text100, HykeType.Semibold);
 		_cTemp.LineHeight = 28.0;
 		_cTemp.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
 		_cTemp.TextTrimming = TextTrimming.None;
@@ -1173,7 +1173,7 @@ public class WeatherTool : IBuddyTool, IEscapeAware
 				Focusable = false
 			};
 			stackPanel2.Children.Add(_hIcon[i]);
-			_hTemp[i] = Txt("", 13.0, BuddyTheme.Text92, VayliType.Medium);
+			_hTemp[i] = Txt("", 13.0, BuddyTheme.Text92, HykeType.Medium);
 			_hTemp[i].HorizontalAlignment = HorizontalAlignment.Center;
 			_hTemp[i].Margin = new Thickness(2.0, 5.0, 0.0, 0.0);
 			stackPanel2.Children.Add(_hTemp[i]);
@@ -1259,7 +1259,7 @@ public class WeatherTool : IBuddyTool, IEscapeAware
 		BuddyLabel buddyLabel = BuddyTheme.LabelText(label);
 		buddyLabel.FontSize = 10.0;
 		stackPanel4.Children.Add(buddyLabel);
-		value = Txt("—", 13.0, BuddyTheme.Text92, VayliType.Medium);
+		value = Txt("—", 13.0, BuddyTheme.Text92, HykeType.Medium);
 		value.Margin = new Thickness(0.0, 2.0, 0.0, 0.0);
 		stackPanel4.Children.Add(value);
 		stackPanel2.Children.Add(stackPanel4);
@@ -1316,7 +1316,7 @@ public class WeatherTool : IBuddyTool, IEscapeAware
 			Focusable = false
 		};
 		stackPanel2.Children.Add(_stateIcon);
-		_stateTitle = Txt("", 13.5, BuddyTheme.Text92, VayliType.Medium);
+		_stateTitle = Txt("", 13.5, BuddyTheme.Text92, HykeType.Medium);
 		_stateTitle.HorizontalAlignment = HorizontalAlignment.Center;
 		_stateTitle.Margin = new Thickness(0.0, 12.0, 0.0, 0.0);
 		stackPanel2.Children.Add(_stateTitle);
@@ -1324,7 +1324,7 @@ public class WeatherTool : IBuddyTool, IEscapeAware
 		_stateBody.HorizontalAlignment = HorizontalAlignment.Center;
 		_stateBody.Margin = new Thickness(0.0, 4.0, 0.0, 0.0);
 		stackPanel2.Children.Add(_stateBody);
-		_stateAction = Txt("Try again", 13.0, BuddyTheme.Text100, VayliType.Medium);
+		_stateAction = Txt("Try again", 13.0, BuddyTheme.Text100, HykeType.Medium);
 		_stateAction.HorizontalAlignment = HorizontalAlignment.Center;
 		_stateAction.Margin = new Thickness(0.0, 12.0, 0.0, 0.0);
 		_stateAction.Cursor = Cursors.Hand;
@@ -1457,7 +1457,7 @@ public class WeatherTool : IBuddyTool, IEscapeAware
 			_cStatus.Inlines.Add(new Run("Offline")
 			{
 				Foreground = BuddyTheme.Text92,
-				FontWeight = VayliType.Medium
+				FontWeight = HykeType.Medium
 			});
 			if (text3.Length > 0)
 			{
@@ -1469,7 +1469,7 @@ public class WeatherTool : IBuddyTool, IEscapeAware
 			_cStatus.Inlines.Add(new Run("Couldn't update")
 			{
 				Foreground = BuddyTheme.Text92,
-				FontWeight = VayliType.Medium
+				FontWeight = HykeType.Medium
 			});
 			if (text3.Length > 0)
 			{

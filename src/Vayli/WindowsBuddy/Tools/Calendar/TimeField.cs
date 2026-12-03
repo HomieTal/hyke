@@ -72,12 +72,12 @@ internal sealed class TimeField : Border
 				}
 			}
 		};
-		_ph = BuddyTheme.Text("No time", 13.0, BuddyTheme.Text30, VayliType.Medium);
+		_ph = BuddyTheme.Text("No time", 13.0, BuddyTheme.Text30, HykeType.Medium);
 		_ph.VerticalAlignment = VerticalAlignment.Center;
 		_ph.IsHitTestVisible = false;
 		grid.Children.Add(_ph);
 		_box = CalendarTool.CleanBox(13.0);
-		_box.FontWeight = VayliType.Medium;
+		_box.FontWeight = HykeType.Medium;
 		_box.Foreground = BuddyTheme.Text92;
 		Typography.SetNumeralAlignment(_box, FontNumeralAlignment.Tabular);
 		grid.Children.Add(_box);

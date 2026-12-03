@@ -64,7 +64,7 @@ public class CapsuleTheme
 
 	public DropShadowEffect Shadow { get; set; }
 
-	public FontFamily TypographyFontFamily => VayliType.Family(TypeSurface.Notch, 12.5);
+	public FontFamily TypographyFontFamily => HykeType.Family(TypeSurface.Notch, 12.5);
 
 	public double BaseFontSize { get; set; }
 

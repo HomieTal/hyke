@@ -135,7 +135,7 @@ public static class ShelfDataImport
 		}
 		try
 		{
-			if (d.GetDataPresent("Vayli.ClipboardDrag") && d.GetData("Vayli.ClipboardDrag") as string == "image" && d.GetData(DataFormats.FileDrop) is string[] imagePaths && imagePaths.Length > 0)
+			if (d.GetDataPresent("HykeNotch.ClipboardDrag") && d.GetData("HykeNotch.ClipboardDrag") as string == "image" && d.GetData(DataFormats.FileDrop) is string[] imagePaths && imagePaths.Length > 0)
 			{
 				await svc.CopyFileAsync(shelfId, imagePaths[0]);
 				return 1;

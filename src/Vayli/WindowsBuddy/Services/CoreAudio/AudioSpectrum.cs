@@ -412,7 +412,7 @@ public sealed class AudioSpectrum
 		_thread = new Thread(Loop)
 		{
 			IsBackground = true,
-			Name = "Vayli.Beat",
+			Name = "HykeNotch.Beat",
 			Priority = ThreadPriority.BelowNormal
 		};
 		_thread.SetApartmentState(ApartmentState.MTA);

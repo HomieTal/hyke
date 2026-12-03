@@ -2970,7 +2970,7 @@ public sealed class GardenView : PetView
 
 	public static FormattedText BubbleText(string text, double size, double pixelsPerDip = 1.0)
 	{
-		FormattedText formattedText = new FormattedText((text ?? "").Replace('\r', ' ').Replace('\n', ' '), CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, new Typeface(VayliType.Family(TypeSurface.Notch, size), FontStyles.Normal, VayliType.Semibold, FontStretches.Normal), size, NotchInk.Primary, null, TextFormattingMode.Display, pixelsPerDip);
+		FormattedText formattedText = new FormattedText((text ?? "").Replace('\r', ' ').Replace('\n', ' '), CultureInfo.CurrentUICulture, FlowDirection.LeftToRight, new Typeface(HykeType.Family(TypeSurface.Notch, size), FontStyles.Normal, HykeType.Semibold, FontStretches.Normal), size, NotchInk.Primary, null, TextFormattingMode.Display, pixelsPerDip);
 		formattedText.MaxLineCount = 1;
 		formattedText.Trimming = TextTrimming.CharacterEllipsis;
 		return formattedText;

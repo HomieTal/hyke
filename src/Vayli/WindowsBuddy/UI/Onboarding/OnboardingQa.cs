@@ -68,7 +68,6 @@ public static class OnboardingQa
 				EulaQa.Static(check, report);
 				EulaQa.Screens(check, report, System.IO.Path.Combine(outDir, "eula"));
 				int notchStarts = 0;
-				int declinedTour = 0;
 				Func<CapsuleWindow> startNotch = () =>
 				{
 					notchStarts++;
@@ -82,26 +81,14 @@ public static class OnboardingQa
 				OnboardingWindow onboardingWindow = new OnboardingWindow(() =>
 				{
 					handedOver++;
-				}, startNotch, () =>
-				{
-					declinedTour++;
-				});
+				}, startNotch);
 				onboardingWindow.Show();
 				onboardingWindow.Activate();
 				Pump(600);
-				check(onboardingWindow.IsAgreementShowing && notchStarts == 0, "first run: the agreement is on screen and no notch yet");
-				SCheckBox agreementBox = onboardingWindow.AgreementBox;
-				if (agreementBox != null)
-				{
-					agreementBox.Focus();
-					agreementBox.Toggle();
-				}
-				Pump(200);
-				Press(onboardingWindow, Key.Return);
-				Pump(200);
 				capsuleWindow = onboardingWindow.Notch;
-				check(!onboardingWindow.IsAgreementShowing && onboardingWindow.Step == 0 && notchStarts == 1 && capsuleWindow != null && declinedTour == 0, "ticked + Enter: accepted, the notch starts once and the tour moves to Welcome (step " + onboardingWindow.Step + ")");
-				check(FindButton(onboardingWindow, "Decline and exit") == null, "after Accept: Decline is gone from the bar");
+				check(onboardingWindow.Step == 0 && notchStarts == 1 && capsuleWindow != null, "first run: the tour opens on Welcome (no agreement page) and the notch starts once (" + notchStarts + ")");
+				check(FindButton(onboardingWindow, "Decline and exit") == null, "the agreement's 'Decline and exit' button is gone from the bar");
+				check(!PageText(onboardingWindow).Contains("Before you start") && !PageText(onboardingWindow).Contains("I have read and agree"), "the tour never shows the acceptance page");
 				Pump(150);
 				LetterReveal letterReveal = Find<LetterReveal>(onboardingWindow);
 				double num = letterReveal?.Clock ?? (-2.0);
@@ -111,7 +98,7 @@ public static class OnboardingQa
 				Capture(onboardingWindow, System.IO.Path.Combine(outDir, "00_intro_mid.png"));
 				bool flag = CapsuleMotion.AnimationsEnabled && !PowerSaver.IsBatterySaverOn && !RenderProfile.LightMode;
 				check(letterReveal != null && letterReveal.Text == "Welcome to Hyke Notch" && letterReveal.FamilyName.StartsWith("Geist"), "Welcome: 'Welcome to Hyke Notch' is the letter-by-letter headline, in Geist (" + ((letterReveal != null) ? letterReveal.FamilyName : "-") + ")");
-				check(!flag || (num < num2 && num2 > 0.0 && num2 < letterReveal.DurationMs), $"Welcome: the letters are mid-reveal after 600 ms (clock {num:0} → {num2:0} of {letterReveal?.DurationMs ?? 0.0:0} ms)");
+				check(!flag || (num > 0.0 && num < letterReveal.DurationMs && num2 > num), $"Welcome: the letters are mid-reveal after 600 ms (clock {num:0} → {num2:0} of {letterReveal?.DurationMs ?? 0.0:0} ms)");
 				check(!PageText(onboardingWindow).Contains("Hello"), "Welcome: no 'Hello' screen any more");
 				Pump(1100);
 				Capture(onboardingWindow, System.IO.Path.Combine(outDir, "00_intro_end.png"));
@@ -388,7 +375,7 @@ public static class OnboardingQa
 				}, capsuleWindow, replay: true);
 				onboardingWindow3.Show();
 				Pump(700);
-				check(onboardingWindow3.IsReplay && onboardingWindow3.Step == 0 && !onboardingWindow3.IsAgreementShowing, "replay starts at step 1 (no agreement screen)");
+				check(onboardingWindow3.IsReplay && onboardingWindow3.Step == 0, "replay starts at step 1 (no agreement screen)");
 				onboardingWindow3.Go(3);
 				Pump(400);
 				onboardingWindow3.Finish();
@@ -400,7 +387,6 @@ public static class OnboardingQa
 				onboardingWindow4.Finish();
 				Pump(600);
 				check(!onboardingWindow4.IsVisible && instance.EdgeLightEnabled && instance.AppTheme == "PureBlack", "skip: closes with the defaults in place");
-				EulaQa.AfterAccept(check);
 			}
 			catch (Exception ex)
 			{

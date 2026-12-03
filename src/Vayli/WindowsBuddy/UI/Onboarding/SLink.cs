@@ -25,7 +25,7 @@ internal sealed class SLink : SClickable
 		MinWidth = 0.0;
 		MinHeight = 28.0;
 		Padding = new Thickness(4.0, 2.0, 4.0, 2.0);
-		_text = SettingsTheme.Text(text, 13.5, SettingsTheme.TextSecondary, VayliType.Medium);
+		_text = SettingsTheme.Text(text, 13.5, SettingsTheme.TextSecondary, HykeType.Medium);
 		_text.TextWrapping = TextWrapping.NoWrap;
 		_text.TextDecorations = TextDecorations.Underline;
 		Child = _text;

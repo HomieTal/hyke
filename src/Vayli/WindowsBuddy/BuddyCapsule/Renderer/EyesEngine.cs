@@ -162,7 +162,7 @@ internal sealed class EyesEngine
 		c.Fill(solid, 1f);
 	}
 
-	private void Vayli(float gx, float gy, float h, float o)
+	private void Hyke(float gx, float gy, float h, float o)
 	{
 		for (int i = 0; i < 2; i++)
 		{
@@ -396,7 +396,7 @@ internal sealed class EyesEngine
 				Jade(gx2, gy2, near, smile, blink);
 				break;
 			default:
-				Vayli(gx2, gy2, smile, blink);
+				Hyke(gx2, gy2, smile, blink);
 				break;
 			}
 		}

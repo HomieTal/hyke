@@ -423,7 +423,7 @@ public static class TabSwitchQa
 				}
 				value5.Add(num19);
 			}
-			if (value4 == 0 && Environment.GetEnvironmentVariable("VAYLI_TRACE") == "1")
+			if (value4 == 0 && Environment.GetEnvironmentVariable("HYKE_TRACE") == "1")
 			{
 				Console.WriteLine($"    first visit {text2,-10} click->app {num18,5:0.0}  until active {num17,6:0.0}  route {ToolRouter.LastRouteMs,5:0.0}  navigated {ToolRouter.LastNavigatedMs,5:0.0}  click->first frame {num19,6:0.0}");
 			}
@@ -478,7 +478,7 @@ public static class TabSwitchQa
 				Console.WriteLine("  switch " + num16 + " -> " + text2 + ": " + text3);
 			}
 			double num22 = ScreenVsRender(grid, m);
-			if (Environment.GetEnvironmentVariable("VAYLI_TRACE") == "1")
+			if (Environment.GetEnvironmentVariable("HYKE_TRACE") == "1")
 			{
 				list3.Add(num22);
 			}

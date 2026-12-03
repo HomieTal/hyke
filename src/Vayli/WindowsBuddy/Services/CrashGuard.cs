@@ -217,7 +217,7 @@ public static class CrashGuard
 				throw new InvalidOperationException("QA: deliberate background-thread crash");
 			});
 			thread.IsBackground = true;
-			thread.Name = "Vayli.QaCrash";
+			thread.Name = "HykeNotch.QaCrash";
 			Thread thread2 = thread;
 			thread2.Start();
 		}

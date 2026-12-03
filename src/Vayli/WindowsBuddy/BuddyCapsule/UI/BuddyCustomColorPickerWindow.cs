@@ -106,7 +106,7 @@ public class BuddyCustomColorPickerWindow : Window
 		{
 			Text = "Custom color",
 			FontSize = 12.0,
-			FontWeight = VayliType.Medium,
+			FontWeight = HykeType.Medium,
 			Foreground = ThemeTokens.Text2,
 			FontFamily = SettingsTheme.Font,
 			VerticalAlignment = VerticalAlignment.Center
@@ -309,7 +309,7 @@ public class BuddyCustomColorPickerWindow : Window
 		{
 			Text = "Hex",
 			FontSize = 12.0,
-			FontWeight = VayliType.Medium,
+			FontWeight = HykeType.Medium,
 			Foreground = ThemeTokens.Text2,
 			FontFamily = SettingsTheme.Font,
 			VerticalAlignment = VerticalAlignment.Center
@@ -319,7 +319,7 @@ public class BuddyCustomColorPickerWindow : Window
 		STextBox sTextBox = new STextBox($"#{initialColor.R:X2}{initialColor.G:X2}{initialColor.B:X2}", "#RRGGBB", double.NaN, "Hex color");
 		_hexInput = sTextBox.Box;
 		_hexInput.FontFamily = SettingsTheme.Font;
-		VayliType.Tabular(_hexInput);
+		HykeType.Tabular(_hexInput);
 		_hexInput.FontWeight = FontWeights.Medium;
 		_hexInput.TextChanged += HexInput_TextChanged;
 		Grid.SetColumn(sTextBox, 2);

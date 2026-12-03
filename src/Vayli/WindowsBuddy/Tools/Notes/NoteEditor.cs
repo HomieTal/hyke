@@ -480,7 +480,7 @@ public sealed class NoteEditor : Grid
 			p.Margin = (flag ? new Thickness(0.0, 8.0, 0.0, 4.0) : new Thickness(0.0, 6.0, 0.0, 2.0));
 			p.FontSize = (flag ? 24.0 : 18.0);
 			p.LineHeight = (flag ? 32.0 : 26.0);
-			p.FontWeight = VayliType.Semibold;
+			p.FontWeight = HykeType.Semibold;
 			p.Foreground = BuddyTheme.Text100;
 			p.ClearValue(Paragraph.TextDecorationsProperty);
 			return;
@@ -686,7 +686,7 @@ public sealed class NoteEditor : Grid
 
 	private static object BaseWeight(Paragraph p)
 	{
-		return IsHeading(KindOf(p)) ? VayliType.Semibold : VayliType.Regular;
+		return IsHeading(KindOf(p)) ? HykeType.Semibold : HykeType.Regular;
 	}
 
 	private static object BaseInk(Paragraph p)

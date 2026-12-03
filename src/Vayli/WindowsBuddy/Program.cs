@@ -50,6 +50,8 @@ public class Program
 	[STAThread]
 	public static int Main(string[] args)
 	{
+		// Before anything can touch the data folder or write a log file into it.
+		AppPaths.MigrateLegacyDataFolder();
 		NetworkSecurity.Configure();
 		int num = 1;
 		try
@@ -147,7 +149,7 @@ public class Program
 			}
 			if (IsSandboxOnlyQa(command) && !AppPaths.IsSandboxed)
 			{
-				string text4 = "Refusing to run '" + command + "' on the real profile. Set VAYLI_DATA_DIR to a throwaway folder (for example a copy of your data) and run it again.";
+				string text4 = "Refusing to run '" + command + "' on the real profile. Set HYKE_DATA_DIR to a throwaway folder (for example a copy of your data) and run it again.";
 				Console.Error.WriteLine(text4);
 				try
 				{
@@ -193,7 +195,7 @@ public class Program
 			if (command == "settings-qa")
 			{
 				AppPaths.UseTempFolder("settings-qa");
-				string environmentVariable = Environment.GetEnvironmentVariable("VAYLI_QA_THEME");
+				string environmentVariable = Environment.GetEnvironmentVariable("HYKE_QA_THEME");
 				if (!string.IsNullOrEmpty(environmentVariable))
 				{
 					NotchConfig.Instance.AppTheme = environmentVariable;
@@ -218,7 +220,7 @@ public class Program
 			{
 				if (!AppPaths.IsSandboxed)
 				{
-					Console.WriteLine("storage-qa needs VAYLI_DATA_DIR (a copy of the data)");
+					Console.WriteLine("storage-qa needs HYKE_DATA_DIR (a copy of the data)");
 					return 2;
 				}
 				Console.WriteLine("BEFORE");
@@ -393,15 +395,10 @@ public class Program
 				string firstRunFile = Path.Combine(localAppData, AppPaths.FolderName, "firstrun.done");
 				bool hasLaunchedBefore = StartupService.HasLaunchedBefore;
 				bool flag2 = (!File.Exists(firstRunFile) && !hasLaunchedBefore && command != "capsule" && command != "reset-notch" && command != "relaunch") || command == "firstrun" || command == "setup";
-				bool eulaAccepted = EulaAgreement.IsAccepted;
 				bool initFirstLaunch = flag || command == "firstrun" || command == "setup";
-				if (initFirstLaunch && eulaAccepted)
+				if (initFirstLaunch)
 				{
 					StartupService.InitializeFirstLaunch(File.Exists(firstRunFile));
-				}
-				if (!eulaAccepted)
-				{
-					TransactionLogger.Info("End User License Agreement v" + EulaAgreement.RequiredVersion + " not accepted yet: " + (flag2 ? "the welcome tour opens on it." : "showing the one-time agreement screen."));
 				}
 				if (flag2)
 				{
@@ -412,10 +409,6 @@ public class Program
 					SettingsLauncher.Listen(app.Dispatcher);
 					Func<CapsuleWindow> func = () =>
 					{
-						if (initFirstLaunch && !eulaAccepted)
-						{
-							StartupService.InitializeFirstLaunch(File.Exists(firstRunFile));
-						}
 						ToolRegistry.Instance.ForceEnableCapsule();
 						FirstRunManager.MarkStarted();
 						CapsuleWindow capsuleWindow2 = new CapsuleWindow();
@@ -440,24 +433,10 @@ public class Program
 						app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
 						StartBackgroundUpkeep();
 					};
-					bool declined = false;
-					OnboardingWindow onboardingWindow;
-					if (eulaAccepted)
-					{
-						onboardingWindow = new OnboardingWindow(onFinished, func());
-					}
-					else
-					{
-						ThemeTokens.Initialize();
-						onboardingWindow = new OnboardingWindow(onFinished, func, () =>
-						{
-							declined = true;
-							app.Shutdown(0);
-						});
-					}
+					OnboardingWindow onboardingWindow = new OnboardingWindow(onFinished, func());
 					onboardingWindow.Show();
 					app.Run();
-					QuitWatchdog.ExitNow(0, declined ? "agreement declined (tour)" : "Application.Run returned (tour)");
+					QuitWatchdog.ExitNow(0, "Application.Run returned (tour)");
 					return 0;
 				}
 				if (args.Length == 0 || command == "capsule" || command == "buddy" || command == "settings" || command == "reset-notch" || command == "relaunch" || command == "pet-acceptance-qa" || command == "pet-contact-sheet")
@@ -470,20 +449,6 @@ public class Program
 					Application app2 = new Application();
 					app2.ShutdownMode = ShutdownMode.OnExplicitShutdown;
 					AttachDispatcherExceptionBoundary(app2);
-					if (!eulaAccepted)
-					{
-						ThemeTokens.Initialize();
-						SettingsLauncher.ListenForQuit(app2.Dispatcher);
-						if (!AgreementWindow.AskOnce())
-						{
-							QuitWatchdog.ExitNow(0, "agreement declined");
-							return 0;
-						}
-						if (initFirstLaunch)
-						{
-							StartupService.InitializeFirstLaunch(File.Exists(firstRunFile));
-						}
-					}
 					UiHangWatchdog.Start(app2.Dispatcher, Thread.CurrentThread);
 					CapsuleWindow win = new CapsuleWindow();
 					win.ContentRendered += (object s, EventArgs e) =>
@@ -537,14 +502,14 @@ public class Program
 					{
 						app2.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, (Action)(() =>
 						{
-							SettingsLauncher.Open("license");
+							SettingsLauncher.Open("about");
 						}));
 					}
 					else if (!isEntitled)
 					{
 						app2.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, (Action)(() =>
 						{
-							SettingsLauncher.Open("license");
+							SettingsLauncher.Open("about");
 						}));
 					}
 					if (isEntitled)
@@ -644,7 +609,7 @@ public class Program
 					Console.WriteLine("  reset               Restore previous desktop configuration");
 					Console.WriteLine("  status              Show live hardware telemetry & active theme");
 					Console.WriteLine("  verify [themePath]  Validate theme schema & assets without applying");
-					Console.WriteLine("  install             Install Hyke Notch to %LocalAppData%\\Vayli");
+					Console.WriteLine("  install             Install Hyke Notch to %LocalAppData%\\HykeNotch");
 					return 0;
 				}
 			}
@@ -740,7 +705,7 @@ public class Program
 		{
 			return;
 		}
-		string text = (Environment.GetEnvironmentVariable("VAYLI_QA_FAULTS") ?? "").ToLowerInvariant();
+		string text = (Environment.GetEnvironmentVariable("HYKE_QA_FAULTS") ?? "").ToLowerInvariant();
 		if (text.Length == 0)
 		{
 			return;

@@ -7,7 +7,7 @@ using System.Windows.Media;
 
 namespace WindowsBuddy.BuddyCapsule.UI;
 
-public static class VayliType
+public static class HykeType
 {
 	public const double NotchPrimary = 12.5;
 
@@ -77,7 +77,7 @@ public static class VayliType
 
 	public static readonly Brush NotchGrey = Freeze(new SolidColorBrush(Color.FromRgb(142, 142, 147)));
 
-	public static readonly DependencyProperty SurfaceProperty = DependencyProperty.RegisterAttached("Surface", typeof(TypeSurface), typeof(VayliType), new FrameworkPropertyMetadata(TypeSurface.Capsule, FrameworkPropertyMetadataOptions.Inherits));
+	public static readonly DependencyProperty SurfaceProperty = DependencyProperty.RegisterAttached("Surface", typeof(TypeSurface), typeof(HykeType), new FrameworkPropertyMetadata(TypeSurface.Capsule, FrameworkPropertyMetadataOptions.Inherits));
 
 	public static double ValueTracking(double size)
 	{

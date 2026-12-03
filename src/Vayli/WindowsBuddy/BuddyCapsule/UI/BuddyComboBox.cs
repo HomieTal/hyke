@@ -71,7 +71,7 @@ public class BuddyComboBox : ComboBox
 		Trigger trigger4 = trigger3;
 		trigger4.Setters.Add(new Setter(Control.BackgroundProperty, ThemeTokens.Ref(BuddyTokens.ElevatedSurfaceBrush)));
 		trigger4.Setters.Add(new Setter(Control.ForegroundProperty, ThemeTokens.Ref(ThemeTokens.Text)));
-		trigger4.Setters.Add(new Setter(Control.FontWeightProperty, VayliType.Medium));
+		trigger4.Setters.Add(new Setter(Control.FontWeightProperty, HykeType.Medium));
 		controlTemplate.Triggers.Add(trigger4);
 		style.Setters.Add(new Setter(Control.TemplateProperty, controlTemplate));
 		ItemContainerStyle = style;

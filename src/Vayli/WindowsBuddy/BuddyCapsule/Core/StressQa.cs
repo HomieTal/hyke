@@ -40,7 +40,7 @@ public static class StressQa
 	{
 		if (!AppPaths.IsSandboxed)
 		{
-			throw new InvalidOperationException("soak-qa requires VAYLI_DATA_DIR");
+			throw new InvalidOperationException("soak-qa requires HYKE_DATA_DIR");
 		}
 		int num = 1000;
 		if (args.Length > 1 && int.TryParse(args[1], out var result))

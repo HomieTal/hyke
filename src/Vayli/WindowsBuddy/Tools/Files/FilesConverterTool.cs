@@ -337,7 +337,7 @@ public class FilesConverterTool : IBuddyTool, IEscapeAware, IFileDropTarget
 			for (int i = 0; i < labels.Length; i++)
 			{
 				int idx = i;
-				TextBlock t = Txt(labels[i], 13.0, BuddyTheme.Text50, VayliType.Medium);
+				TextBlock t = Txt(labels[i], 13.0, BuddyTheme.Text50, HykeType.Medium);
 				t.HorizontalAlignment = System.Windows.HorizontalAlignment.Center;
 				t.VerticalAlignment = VerticalAlignment.Center;
 				Border border = new Border
@@ -1197,7 +1197,7 @@ public class FilesConverterTool : IBuddyTool, IEscapeAware, IFileDropTarget
 		};
 		Grid.SetColumn(_openFolder, 1);
 		grid2.Children.Add(_openFolder);
-		_pillText = Txt("Convert", 13.0, BuddyTheme.PrimaryInk, VayliType.Medium);
+		_pillText = Txt("Convert", 13.0, BuddyTheme.PrimaryInk, HykeType.Medium);
 		_pillText.VerticalAlignment = VerticalAlignment.Center;
 		_pill = new Border
 		{
@@ -1313,7 +1313,7 @@ public class FilesConverterTool : IBuddyTool, IEscapeAware, IFileDropTarget
 			OptionsChanged();
 		};
 		grid7.Children.Add(_slider);
-		_qualityValue = Txt("80%", 13.0, BuddyTheme.Text100, VayliType.Medium);
+		_qualityValue = Txt("80%", 13.0, BuddyTheme.Text100, HykeType.Medium);
 		_qualityValue.HorizontalAlignment = System.Windows.HorizontalAlignment.Right;
 		_qualityValue.VerticalAlignment = VerticalAlignment.Center;
 		Typography.SetNumeralAlignment(_qualityValue, FontNumeralAlignment.Tabular);
@@ -1344,7 +1344,7 @@ public class FilesConverterTool : IBuddyTool, IEscapeAware, IFileDropTarget
 			SelectionBrush = BuddyTheme.Text50,
 			FontFamily = BuddyTheme.DisplayFont,
 			FontSize = 28.0,
-			FontWeight = VayliType.Semibold,
+			FontWeight = HykeType.Semibold,
 			MinWidth = 20.0,
 			MaxLength = 7,
 			VerticalAlignment = VerticalAlignment.Center,
@@ -1436,7 +1436,7 @@ public class FilesConverterTool : IBuddyTool, IEscapeAware, IFileDropTarget
 			SelectionBrush = BuddyTheme.Text50,
 			FontFamily = BuddyTheme.Font,
 			FontSize = 13.0,
-			FontWeight = VayliType.Medium,
+			FontWeight = HykeType.Medium,
 			Width = 52.0,
 			MaxLength = 5,
 			Padding = new Thickness(0.0, 0.0, 0.0, 1.0),
@@ -1529,7 +1529,7 @@ public class FilesConverterTool : IBuddyTool, IEscapeAware, IFileDropTarget
 
 	private TextBlock UnitText(string text, bool mb)
 	{
-		TextBlock textBlock = Txt(text, 13.0, BuddyTheme.Text30, VayliType.Medium);
+		TextBlock textBlock = Txt(text, 13.0, BuddyTheme.Text30, HykeType.Medium);
 		textBlock.Cursor = System.Windows.Input.Cursors.Hand;
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		textBlock.MouseLeftButtonUp += (object s, MouseButtonEventArgs e) =>
@@ -1630,8 +1630,8 @@ public class FilesConverterTool : IBuddyTool, IEscapeAware, IFileDropTarget
 			bool flag = _settings.Mode == SizeMode.Target;
 			_modeQuality.Foreground = ((!flag) ? BuddyTheme.Text100 : BuddyTheme.Text50);
 			_modeTarget.Foreground = (flag ? BuddyTheme.Text100 : BuddyTheme.Text50);
-			_modeQuality.FontWeight = ((!flag) ? VayliType.Medium : VayliType.Regular);
-			_modeTarget.FontWeight = (flag ? VayliType.Medium : VayliType.Regular);
+			_modeQuality.FontWeight = ((!flag) ? HykeType.Medium : HykeType.Regular);
+			_modeTarget.FontWeight = (flag ? HykeType.Medium : HykeType.Regular);
 			_qualityPanel.Visibility = (flag ? Visibility.Collapsed : Visibility.Visible);
 			_targetPanel.Visibility = ((!flag) ? Visibility.Collapsed : Visibility.Visible);
 			_sizeBody.Opacity = (isLossless ? 0.4 : 1.0);

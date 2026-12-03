@@ -144,7 +144,7 @@ public static class ConnectorKit
 				VerticalAlignment = VerticalAlignment.Center
 			};
 			stackPanel.Children.Add(_spin);
-			_t = Text(label, 13.0, BuddyTheme.PrimaryInk, VayliType.Semibold);
+			_t = Text(label, 13.0, BuddyTheme.PrimaryInk, HykeType.Semibold);
 			_t.VerticalAlignment = VerticalAlignment.Center;
 			stackPanel.Children.Add(_t);
 			Child = stackPanel;
@@ -278,7 +278,7 @@ public static class ConnectorKit
 		{
 			_hint = hint;
 			_secret = secret;
-			TextBlock textBlock = Text(label, 11.5, ThemeTokens.Text2, VayliType.Medium);
+			TextBlock textBlock = Text(label, 11.5, ThemeTokens.Text2, HykeType.Medium);
 			textBlock.Margin = new Thickness(2.0, 0.0, 0.0, 6.0);
 			Children.Add(textBlock);
 			Grid grid = new Grid
@@ -299,7 +299,7 @@ public static class ConnectorKit
 			{
 				VerticalAlignment = VerticalAlignment.Center
 			};
-			_placeholder = Text(placeholder, 13.0, ThemeTokens.Text3, VayliType.Regular);
+			_placeholder = Text(placeholder, 13.0, ThemeTokens.Text3, HykeType.Regular);
 			_placeholder.VerticalAlignment = VerticalAlignment.Center;
 			_placeholder.IsHitTestVisible = false;
 			grid2.Children.Add(_placeholder);
@@ -395,7 +395,7 @@ public static class ConnectorKit
 				}
 			};
 			Children.Add(_box);
-			_below = Wrap(hint ?? "", 11.5, ThemeTokens.Text3, VayliType.Regular);
+			_below = Wrap(hint ?? "", 11.5, ThemeTokens.Text3, HykeType.Regular);
 			_below.Margin = new Thickness(2.0, 6.0, 0.0, 0.0);
 			_below.Visibility = (string.IsNullOrEmpty(hint) ? Visibility.Collapsed : Visibility.Visible);
 			Children.Add(_below);
@@ -567,14 +567,14 @@ public static class ConnectorKit
 			{
 				VerticalAlignment = VerticalAlignment.Center
 			};
-			_title = Wrap("", 13.0, ThemeTokens.Text, VayliType.Semibold);
-			_body = Wrap("", 11.5, ThemeTokens.Text2, VayliType.Regular);
+			_title = Wrap("", 13.0, ThemeTokens.Text, HykeType.Semibold);
+			_body = Wrap("", 11.5, ThemeTokens.Text2, HykeType.Regular);
 			_body.Margin = new Thickness(0.0, 2.0, 0.0, 0.0);
 			stackPanel.Children.Add(_title);
 			stackPanel.Children.Add(_body);
 			Grid.SetColumn(stackPanel, 1);
 			grid.Children.Add(stackPanel);
-			_actionText = Text("", 11.5, ThemeTokens.Text, VayliType.Medium);
+			_actionText = Text("", 11.5, ThemeTokens.Text, HykeType.Medium);
 			_actionText.VerticalAlignment = VerticalAlignment.Center;
 			_action = new Border
 			{
@@ -665,15 +665,15 @@ public static class ConnectorKit
 			CornerRadius = new CornerRadius(14.0);
 			Padding = new Thickness(14.0, 11.0, 14.0, 11.0);
 			StackPanel stackPanel = new StackPanel();
-			_label = Text(label, 11.5, ThemeTokens.Text2, VayliType.Medium);
+			_label = Text(label, 11.5, ThemeTokens.Text2, HykeType.Medium);
 			stackPanel.Children.Add(_label);
-			_value = Text("", valueSize, ThemeTokens.Text, VayliType.Semibold);
+			_value = Text("", valueSize, ThemeTokens.Text, HykeType.Semibold);
 			_value.FontFamily = BuddyTheme.DisplayFont;
 			_value.Margin = new Thickness(0.0, 4.0, 0.0, 0.0);
 			_value.TextTrimming = TextTrimming.CharacterEllipsis;
 			Typography.SetNumeralAlignment(_value, FontNumeralAlignment.Tabular);
 			stackPanel.Children.Add(_value);
-			_sub = Text("", 11.5, ThemeTokens.Text3, VayliType.Regular);
+			_sub = Text("", 11.5, ThemeTokens.Text3, HykeType.Regular);
 			_sub.Margin = new Thickness(0.0, 3.0, 0.0, 0.0);
 			_sub.Visibility = Visibility.Collapsed;
 			Typography.SetNumeralAlignment(_sub, FontNumeralAlignment.Tabular);
@@ -724,14 +724,14 @@ public static class ConnectorKit
 				Visibility = Visibility.Collapsed,
 				VerticalAlignment = VerticalAlignment.Center
 			};
-			TextBlock textBlock = Text(question, 13.0, ThemeTokens.Text, VayliType.Medium);
+			TextBlock textBlock = Text(question, 13.0, ThemeTokens.Text, HykeType.Medium);
 			textBlock.VerticalAlignment = VerticalAlignment.Center;
 			textBlock.Margin = new Thickness(0.0, 0.0, 10.0, 0.0);
 			_ask.Children.Add(textBlock);
 			Border border = SoftButton("Cancel", Disarm, 26.0);
 			border.Margin = new Thickness(0.0, 0.0, 6.0, 0.0);
 			_ask.Children.Add(border);
-			TextBlock textBlock2 = Text(confirm, 11.5, Brushes.White, VayliType.Semibold);
+			TextBlock textBlock2 = Text(confirm, 11.5, Brushes.White, HykeType.Semibold);
 			textBlock2.VerticalAlignment = VerticalAlignment.Center;
 			Border d = new Border
 			{
@@ -847,7 +847,7 @@ public static class ConnectorKit
 		solidColorBrush.Freeze();
 		double num = (0.299 * (double)(int)brand.R + 0.587 * (double)(int)brand.G + 0.114 * (double)(int)brand.B) / 255.0;
 		SolidColorBrush ink = ((num > 0.66) ? Brushes.Black : Brushes.White);
-		TextBlock textBlock = BuddyTheme.Text(letters, Math.Round(size * ((letters.Length > 1) ? 0.36 : 0.46)), ink, VayliType.Semibold);
+		TextBlock textBlock = BuddyTheme.Text(letters, Math.Round(size * ((letters.Length > 1) ? 0.36 : 0.46)), ink, HykeType.Semibold);
 		textBlock.HorizontalAlignment = HorizontalAlignment.Center;
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		textBlock.TextTrimming = TextTrimming.None;
@@ -863,7 +863,7 @@ public static class ConnectorKit
 
 	public static Border SampleChip()
 	{
-		TextBlock textBlock = Text("Sample", 10.0, ThemeTokens.Text2, VayliType.Semibold);
+		TextBlock textBlock = Text("Sample", 10.0, ThemeTokens.Text2, HykeType.Semibold);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		Border border = new Border();
 		border.Background = Quiet;
@@ -940,7 +940,7 @@ public static class ConnectorKit
 			frameworkElement.VerticalAlignment = VerticalAlignment.Center;
 			stackPanel2.Children.Add(frameworkElement);
 		}
-		TextBlock textBlock = Text(text, (height <= 26.0) ? 11.5 : 13.0, ThemeTokens.Text, VayliType.Medium);
+		TextBlock textBlock = Text(text, (height <= 26.0) ? 11.5 : 13.0, ThemeTokens.Text, HykeType.Medium);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel2.Children.Add(textBlock);
 		Border b = new Border
@@ -972,7 +972,7 @@ public static class ConnectorKit
 	public static Border Link(string text, Action click, bool external = false, Brush ink = null)
 	{
 		Brush rest = ink ?? ThemeTokens.Text2;
-		TextBlock t = Text(text + (external ? " ↗" : ""), 13.0, rest, VayliType.Medium);
+		TextBlock t = Text(text + (external ? " ↗" : ""), 13.0, rest, HykeType.Medium);
 		t.VerticalAlignment = VerticalAlignment.Center;
 		Border border = new Border();
 		border.Background = Brushes.Transparent;
@@ -1029,7 +1029,7 @@ public static class ConnectorKit
 			{
 				Width = GridLength.Auto
 			});
-			TextBlock textBlock = Text((i + 1).ToString(CultureInfo.InvariantCulture), 11.5, ThemeTokens.Text, VayliType.Semibold);
+			TextBlock textBlock = Text((i + 1).ToString(CultureInfo.InvariantCulture), 11.5, ThemeTokens.Text, HykeType.Semibold);
 			textBlock.HorizontalAlignment = HorizontalAlignment.Center;
 			textBlock.VerticalAlignment = VerticalAlignment.Center;
 			Border border = new Border();
@@ -1042,7 +1042,7 @@ public static class ConnectorKit
 			border.VerticalAlignment = VerticalAlignment.Center;
 			Border element = border;
 			grid2.Children.Add(element);
-			TextBlock textBlock2 = Wrap(step.Text, 13.0, ThemeTokens.Text, VayliType.Regular);
+			TextBlock textBlock2 = Wrap(step.Text, 13.0, ThemeTokens.Text, HykeType.Regular);
 			textBlock2.VerticalAlignment = VerticalAlignment.Center;
 			Grid.SetColumn(textBlock2, 1);
 			grid2.Children.Add(textBlock2);
@@ -1203,7 +1203,7 @@ public static class ConnectorKit
 		frameworkElement.VerticalAlignment = VerticalAlignment.Center;
 		frameworkElement.Margin = new Thickness(0.0, 0.0, 6.0, 0.0);
 		stackPanel3.Children.Add(frameworkElement);
-		TextBlock textBlock = Text(title, 11.5, ThemeTokens.Text2, VayliType.Medium);
+		TextBlock textBlock = Text(title, 11.5, ThemeTokens.Text2, HykeType.Medium);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel3.Children.Add(textBlock);
 		stackPanel.Children.Add(stackPanel3);
@@ -1245,7 +1245,7 @@ public static class ConnectorKit
 		stackPanel.VerticalAlignment = VerticalAlignment.Center;
 		StackPanel stackPanel2 = stackPanel;
 		Grid grid2 = new Grid();
-		grid2.Children.Add(Text(title, 13.5, ThemeTokens.Text, VayliType.Semibold));
+		grid2.Children.Add(Text(title, 13.5, ThemeTokens.Text, HykeType.Semibold));
 		if (cancel != null)
 		{
 			Border border = Link("Cancel", cancel);
@@ -1253,7 +1253,7 @@ public static class ConnectorKit
 			grid2.Children.Add(border);
 		}
 		stackPanel2.Children.Add(grid2);
-		TextBlock textBlock = Wrap(subtitle, 11.5, ThemeTokens.Text2, VayliType.Regular);
+		TextBlock textBlock = Wrap(subtitle, 11.5, ThemeTokens.Text2, HykeType.Regular);
 		textBlock.Margin = new Thickness(0.0, 4.0, 0.0, 12.0);
 		stackPanel2.Children.Add(textBlock);
 		ContentControl preview = new ContentControl
@@ -1292,13 +1292,13 @@ public static class ConnectorKit
 			StackPanel stackPanel3 = new StackPanel();
 			stackPanel3.VerticalAlignment = VerticalAlignment.Center;
 			StackPanel stackPanel4 = stackPanel3;
-			stackPanel4.Children.Add(Text(option.Name, 13.0, ThemeTokens.Text, VayliType.Semibold));
-			TextBlock textBlock2 = Text(option.WhatYouSee, 11.5, ThemeTokens.Text2, VayliType.Regular);
+			stackPanel4.Children.Add(Text(option.Name, 13.0, ThemeTokens.Text, HykeType.Semibold));
+			TextBlock textBlock2 = Text(option.WhatYouSee, 11.5, ThemeTokens.Text2, HykeType.Regular);
 			textBlock2.Margin = new Thickness(0.0, 2.0, 0.0, 0.0);
 			stackPanel4.Children.Add(textBlock2);
 			Grid.SetColumn(stackPanel4, 1);
 			grid4.Children.Add(stackPanel4);
-			TextBlock go = Text("Connect", 11.5, ThemeTokens.Text2, VayliType.Medium);
+			TextBlock go = Text("Connect", 11.5, ThemeTokens.Text2, HykeType.Medium);
 			go.VerticalAlignment = VerticalAlignment.Center;
 			FrameworkElement frameworkElement = FluentIcons.Create("chevron_down", 12.0, ThemeTokens.Text2, filled: false);
 			frameworkElement.RenderTransformOrigin = new Point(0.5, 0.5);
@@ -1378,7 +1378,7 @@ public static class ConnectorKit
 		Border border = Monogram(o.Letters, o.Brand, 20.0);
 		border.Margin = new Thickness(0.0, 0.0, 8.0, 0.0);
 		stackPanel3.Children.Add(border);
-		TextBlock textBlock = Text("What you'll see", 11.5, ThemeTokens.Text2, VayliType.Medium);
+		TextBlock textBlock = Text("What you'll see", 11.5, ThemeTokens.Text2, HykeType.Medium);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel3.Children.Add(textBlock);
 		grid2.Children.Add(stackPanel3);
@@ -1440,10 +1440,10 @@ public static class ConnectorKit
 		Grid grid = new Grid();
 		grid.Height = 22.0;
 		Grid grid2 = grid;
-		TextBlock textBlock = Text(label, 11.5, ThemeTokens.Text2, VayliType.Regular);
+		TextBlock textBlock = Text(label, 11.5, ThemeTokens.Text2, HykeType.Regular);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		grid2.Children.Add(textBlock);
-		TextBlock textBlock2 = Text(value, 11.5, ThemeTokens.Text, VayliType.Medium);
+		TextBlock textBlock2 = Text(value, 11.5, ThemeTokens.Text, HykeType.Medium);
 		textBlock2.HorizontalAlignment = HorizontalAlignment.Right;
 		textBlock2.VerticalAlignment = VerticalAlignment.Center;
 		Typography.SetNumeralAlignment(textBlock2, FontNumeralAlignment.Tabular);
@@ -1483,11 +1483,11 @@ public static class ConnectorKit
 		Border border2 = Monogram(o.Letters, o.Brand, 24.0);
 		border2.Margin = new Thickness(0.0, 0.0, 10.0, 0.0);
 		stackPanel4.Children.Add(border2);
-		TextBlock textBlock = Text("Connect " + o.Name, 13.5, ThemeTokens.Text, VayliType.Semibold);
+		TextBlock textBlock = Text("Connect " + o.Name, 13.5, ThemeTokens.Text, HykeType.Semibold);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel4.Children.Add(textBlock);
 		stackPanel2.Children.Add(stackPanel4);
-		TextBlock textBlock2 = Wrap(reassurance, 11.5, ThemeTokens.Text2, VayliType.Regular);
+		TextBlock textBlock2 = Wrap(reassurance, 11.5, ThemeTokens.Text2, HykeType.Regular);
 		textBlock2.Margin = new Thickness(0.0, 6.0, 0.0, 14.0);
 		stackPanel2.Children.Add(textBlock2);
 		stackPanel2.Children.Add(steps);

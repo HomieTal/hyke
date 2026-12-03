@@ -821,7 +821,7 @@ public class AnalyticsTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 		stackPanel.HorizontalAlignment = HorizontalAlignment.Right;
 		stackPanel.VerticalAlignment = VerticalAlignment.Center;
 		StackPanel stackPanel2 = stackPanel;
-		_updated = ConnectorKit.Text("", 11.5, ThemeTokens.Text3, VayliType.Medium);
+		_updated = ConnectorKit.Text("", 11.5, ThemeTokens.Text3, HykeType.Medium);
 		_updated.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel2.Children.Add(_updated);
 		_refresh = ConnectorKit.Link("Refresh", () =>
@@ -841,7 +841,7 @@ public class AnalyticsTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 		stackPanel3.Orientation = Orientation.Horizontal;
 		stackPanel3.Margin = new Thickness(0.0, 2.0, 0.0, 0.0);
 		StackPanel stackPanel4 = stackPanel3;
-		_hero = BuddyTheme.Text("", 28.0, BuddyTheme.Text100, VayliType.Semibold);
+		_hero = BuddyTheme.Text("", 28.0, BuddyTheme.Text100, HykeType.Semibold);
 		_hero.FontFamily = BuddyTheme.DisplayFont;
 		_hero.LineHeight = 30.0;
 		_hero.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
@@ -863,11 +863,11 @@ public class AnalyticsTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 			Focusable = false
 		};
 		_change.Children.Add(_changeArrow);
-		_changeValue = BuddyTheme.Text("", 13.0, BuddyTheme.Text92, VayliType.Medium);
+		_changeValue = BuddyTheme.Text("", 13.0, BuddyTheme.Text92, HykeType.Medium);
 		Typography.SetNumeralAlignment(_changeValue, FontNumeralAlignment.Tabular);
 		_changeValue.VerticalAlignment = VerticalAlignment.Center;
 		_change.Children.Add(_changeValue);
-		_changeLabel = BuddyTheme.Text("", 13.0, BuddyTheme.Text50, VayliType.Regular);
+		_changeLabel = BuddyTheme.Text("", 13.0, BuddyTheme.Text50, HykeType.Regular);
 		_changeLabel.VerticalAlignment = VerticalAlignment.Center;
 		_changeLabel.Margin = new Thickness(5.0, 0.0, 0.0, 0.0);
 		_change.Children.Add(_changeLabel);
@@ -915,11 +915,11 @@ public class AnalyticsTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 			Margin = new Thickness(0.0, 0.0, 8.0, 0.0),
 			VerticalAlignment = VerticalAlignment.Center
 		});
-		TextBlock textBlock = ConnectorKit.Text("Loading your stats…", 13.0, ThemeTokens.Text2, VayliType.Regular);
+		TextBlock textBlock = ConnectorKit.Text("Loading your stats…", 13.0, ThemeTokens.Text2, HykeType.Regular);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		_loadingRow.Children.Add(textBlock);
 		grid4.Children.Add(_loadingRow);
-		_message = ConnectorKit.Wrap("", 13.0, ThemeTokens.Text2, VayliType.Regular);
+		_message = ConnectorKit.Wrap("", 13.0, ThemeTokens.Text2, HykeType.Regular);
 		_message.HorizontalAlignment = HorizontalAlignment.Center;
 		_message.VerticalAlignment = VerticalAlignment.Center;
 		_message.TextAlignment = TextAlignment.Center;
@@ -981,7 +981,7 @@ public class AnalyticsTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 		};
 		ConnectorKit.AutomationName(_breakdownSeg, "Breakdown");
 		grid.Children.Add(_breakdownSeg);
-		TextBlock textBlock = ConnectorKit.Text("Visitors", 11.5, ThemeTokens.Text3, VayliType.Medium);
+		TextBlock textBlock = ConnectorKit.Text("Visitors", 11.5, ThemeTokens.Text3, HykeType.Medium);
 		textBlock.HorizontalAlignment = HorizontalAlignment.Right;
 		textBlock.Margin = new Thickness(0.0, 8.0, 0.0, 2.0);
 		Grid.SetRow(textBlock, 1);
@@ -989,7 +989,7 @@ public class AnalyticsTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 		Grid grid2 = new Grid();
 		_rows = new StackPanel();
 		grid2.Children.Add(_rows);
-		_rowsEmpty = ConnectorKit.Wrap("", 13.0, ThemeTokens.Text2, VayliType.Regular);
+		_rowsEmpty = ConnectorKit.Wrap("", 13.0, ThemeTokens.Text2, HykeType.Regular);
 		_rowsEmpty.HorizontalAlignment = HorizontalAlignment.Center;
 		_rowsEmpty.VerticalAlignment = VerticalAlignment.Center;
 		_rowsEmpty.TextAlignment = TextAlignment.Center;
@@ -1650,8 +1650,8 @@ public class AnalyticsTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 		StackPanel stackPanel = new StackPanel();
 		Grid grid = new Grid();
 		StackPanel stackPanel2 = new StackPanel();
-		stackPanel2.Children.Add(ConnectorKit.Text(site + " · last 7 days", 11.5, ThemeTokens.Text2, VayliType.Regular));
-		TextBlock textBlock = ConnectorKit.Text(visitors, 24.0, ThemeTokens.Text, VayliType.Semibold);
+		stackPanel2.Children.Add(ConnectorKit.Text(site + " · last 7 days", 11.5, ThemeTokens.Text2, HykeType.Regular));
+		TextBlock textBlock = ConnectorKit.Text(visitors, 24.0, ThemeTokens.Text, HykeType.Semibold);
 		textBlock.FontFamily = BuddyTheme.DisplayFont;
 		textBlock.Margin = new Thickness(0.0, 2.0, 0.0, 0.0);
 		stackPanel2.Children.Add(textBlock);
@@ -1669,7 +1669,7 @@ public class AnalyticsTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 			VerticalAlignment = VerticalAlignment.Center,
 			Margin = new Thickness(0.0, 0.0, 6.0, 0.0)
 		});
-		stackPanel4.Children.Add(ConnectorKit.Text(live + " online", 11.5, ThemeTokens.Text2, VayliType.Medium));
+		stackPanel4.Children.Add(ConnectorKit.Text(live + " online", 11.5, ThemeTokens.Text2, HykeType.Medium));
 		grid.Children.Add(stackPanel4);
 		stackPanel.Children.Add(grid);
 		FrameworkElement frameworkElement = ConnectorKit.SampleLine(line, 286.0, 40.0);
@@ -1835,7 +1835,7 @@ public class AnalyticsTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 		Border border2 = ConnectorKit.SoftButton("Choose key file…", ChooseServiceAccount);
 		border2.HorizontalAlignment = HorizontalAlignment.Left;
 		right.Children.Add(border2);
-		_fSaFile = ConnectorKit.Text((_gaJson != null) ? SaEmail(_gaJson) : "No file chosen", 11.5, ThemeTokens.Text2, VayliType.Regular);
+		_fSaFile = ConnectorKit.Text((_gaJson != null) ? SaEmail(_gaJson) : "No file chosen", 11.5, ThemeTokens.Text2, HykeType.Regular);
 		_fSaFile.Margin = new Thickness(2.0, 6.0, 0.0, 10.0);
 		right.Children.Add(_fSaFile);
 		right.Children.Add(_fProperty);
@@ -2323,7 +2323,7 @@ public class AnalyticsTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 		Grid grid3 = new Grid();
 		grid3.Margin = new Thickness(0.0, 2.0, 0.0, 10.0);
 		Grid grid4 = grid3;
-		grid4.Children.Add(ConnectorKit.Text("Your sites", 13.5, ThemeTokens.Text, VayliType.Semibold));
+		grid4.Children.Add(ConnectorKit.Text("Your sites", 13.5, ThemeTokens.Text, HykeType.Semibold));
 		StackPanel stackPanel = new StackPanel();
 		stackPanel.Orientation = Orientation.Horizontal;
 		stackPanel.HorizontalAlignment = HorizontalAlignment.Right;
@@ -2360,7 +2360,7 @@ public class AnalyticsTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 		}
 		if (_svc.VisibleSites.Count == 0)
 		{
-			stackPanel3.Children.Add(ConnectorKit.Text("No sites connected yet", 13.0, ThemeTokens.Text2, VayliType.Regular));
+			stackPanel3.Children.Add(ConnectorKit.Text("No sites connected yet", 13.0, ThemeTokens.Text2, HykeType.Regular));
 		}
 		BuddyScrollViewer buddyScrollViewer = new BuddyScrollViewer();
 		buddyScrollViewer.Content = stackPanel3;
@@ -2381,8 +2381,8 @@ public class AnalyticsTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 		StackPanel stackPanel4 = new StackPanel();
 		stackPanel4.VerticalAlignment = VerticalAlignment.Center;
 		StackPanel stackPanel5 = stackPanel4;
-		stackPanel5.Children.Add(ConnectorKit.Text("Show live visitors on the notch", 13.0, ThemeTokens.Text, VayliType.Medium));
-		TextBlock textBlock = ConnectorKit.Text("Checks the active site every minute, even with this tab closed", 11.5, ThemeTokens.Text2, VayliType.Regular);
+		stackPanel5.Children.Add(ConnectorKit.Text("Show live visitors on the notch", 13.0, ThemeTokens.Text, HykeType.Medium));
+		TextBlock textBlock = ConnectorKit.Text("Checks the active site every minute, even with this tab closed", 11.5, ThemeTokens.Text2, HykeType.Regular);
 		textBlock.Margin = new Thickness(0.0, 2.0, 0.0, 0.0);
 		stackPanel5.Children.Add(textBlock);
 		grid6.Children.Add(stackPanel5);
@@ -2428,7 +2428,7 @@ public class AnalyticsTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 		StackPanel stackPanel = new StackPanel();
 		stackPanel.VerticalAlignment = VerticalAlignment.Center;
 		StackPanel stackPanel2 = stackPanel;
-		stackPanel2.Children.Add(ConnectorKit.Text(site.DisplayName ?? site.SiteId, 13.0, ThemeTokens.Text, VayliType.Medium));
+		stackPanel2.Children.Add(ConnectorKit.Text(site.DisplayName ?? site.SiteId, 13.0, ThemeTokens.Text, HykeType.Medium));
 		IAnalyticsProvider analyticsProvider = AnalyticsProviders.For(site.Provider);
 		string text;
 		if (site.Provider == "ga4")
@@ -2439,7 +2439,7 @@ public class AnalyticsTool : IBuddyTool, IHeaderStatusLead, IEscapeAware
 		{
 			text = (string.IsNullOrEmpty(site.ServerUrl) ? "" : site.ServerUrl);
 		}
-		TextBlock textBlock = ConnectorKit.Text(((analyticsProvider != null) ? analyticsProvider.Name : site.Provider) + ((text.Length > 0) ? (" · " + text) : "") + (string.IsNullOrEmpty(site.TimeZone) ? "" : (" · " + site.TimeZone)), 11.5, ThemeTokens.Text2, VayliType.Regular);
+		TextBlock textBlock = ConnectorKit.Text(((analyticsProvider != null) ? analyticsProvider.Name : site.Provider) + ((text.Length > 0) ? (" · " + text) : "") + (string.IsNullOrEmpty(site.TimeZone) ? "" : (" · " + site.TimeZone)), 11.5, ThemeTokens.Text2, HykeType.Regular);
 		textBlock.Margin = new Thickness(0.0, 2.0, 0.0, 0.0);
 		stackPanel2.Children.Add(textBlock);
 		Grid.SetColumn(stackPanel2, 1);

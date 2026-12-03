@@ -5,7 +5,7 @@ namespace WindowsBuddy.BuddyCapsule.Core;
 
 public static class BuddyCapsuleService
 {
-	public const string MutexName = "Local\\Vayli_BuddyCapsule_Active";
+	public const string MutexName = "Local\\HykeNotch_BuddyCapsule_Active";
 
 	private static Mutex _activeMutex;
 
@@ -19,7 +19,7 @@ public static class BuddyCapsuleService
 	{
 		try
 		{
-			if (Mutex.TryOpenExisting("Local\\Vayli_BuddyCapsule_Active", out var result))
+			if (Mutex.TryOpenExisting("Local\\HykeNotch_BuddyCapsule_Active", out var result))
 			{
 				result.Close();
 				return true;
@@ -39,7 +39,7 @@ public static class BuddyCapsuleService
 		}
 		_capsuleThread = new Thread(() =>
 		{
-			_activeMutex = new Mutex(initiallyOwned: true, "Local\\Vayli_BuddyCapsule_Active", out var _);
+			_activeMutex = new Mutex(initiallyOwned: true, "Local\\HykeNotch_BuddyCapsule_Active", out var _);
 			_wpfApp = new Application();
 			_capsuleWindow = new CapsuleWindow();
 			_capsuleWindow.Show();
@@ -58,7 +58,7 @@ public static class BuddyCapsuleService
 		});
 		_capsuleThread.SetApartmentState(ApartmentState.STA);
 		_capsuleThread.IsBackground = false;
-		_capsuleThread.Name = "Vayli_CapsuleSurface";
+		_capsuleThread.Name = "HykeNotch_CapsuleSurface";
 		_capsuleThread.Start();
 	}
 

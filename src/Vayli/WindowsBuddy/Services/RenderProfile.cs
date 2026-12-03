@@ -98,7 +98,7 @@ public static class RenderProfile
 				{
 				}
 				_software = flag || _tier == 0 || flag2;
-				string environmentVariable = Environment.GetEnvironmentVariable("VAYLI_LIGHT_MODE");
+				string environmentVariable = Environment.GetEnvironmentVariable("HYKE_LIGHT_MODE");
 				if (environmentVariable == "1")
 				{
 					_light = true;

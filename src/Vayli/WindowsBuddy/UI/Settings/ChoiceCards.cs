@@ -109,7 +109,7 @@ internal sealed class ChoiceCards : Grid
 			}
 			stackPanel.Children.Add(element);
 			WrapPanel wrapPanel = new WrapPanel();
-			TextBlock textBlock = SettingsTheme.Text(option.Name, 15.0, SettingsTheme.TextPrimary, VayliType.Medium);
+			TextBlock textBlock = SettingsTheme.Text(option.Name, 15.0, SettingsTheme.TextPrimary, HykeType.Medium);
 			textBlock.Margin = new Thickness(0.0, 0.0, 8.0, 0.0);
 			wrapPanel.Children.Add(textBlock);
 			if (!string.IsNullOrEmpty(option.Badge))

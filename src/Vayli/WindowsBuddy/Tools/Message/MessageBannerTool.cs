@@ -133,7 +133,7 @@ public class MessageBannerTool : IBuddyTool
 				foreground = (_filled ? BuddyTheme.Text92 : BuddyTheme.Text50);
 			}
 			t.Foreground = foreground;
-			_t.FontWeight = (_on ? FontWeights.SemiBold : VayliType.Regular);
+			_t.FontWeight = (_on ? FontWeights.SemiBold : HykeType.Regular);
 		}
 	}
 
@@ -981,7 +981,7 @@ public class MessageBannerTool : IBuddyTool
 		_flash.Click += DoFlash;
 		Grid.SetColumn(_flash, 1);
 		grid.Children.Add(_flash);
-		_secondaryText = Txt("Clear", 13.0, BuddyTheme.Text92, VayliType.Medium);
+		_secondaryText = Txt("Clear", 13.0, BuddyTheme.Text92, HykeType.Medium);
 		_secondaryText.HorizontalAlignment = HorizontalAlignment.Center;
 		_secondary = new Border
 		{

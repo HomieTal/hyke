@@ -146,7 +146,7 @@ internal sealed class ModuleList : StackPanel
 		stackPanel.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel.Margin = new Thickness(0.0, 0.0, 12.0, 0.0);
 		StackPanel stackPanel2 = stackPanel;
-		stackPanel2.Children.Add(SettingsTheme.Text(info.Name, 15.0, SettingsTheme.TextPrimary, VayliType.Semibold));
+		stackPanel2.Children.Add(SettingsTheme.Text(info.Name, 15.0, SettingsTheme.TextPrimary, HykeType.Semibold));
 		TextBlock d = SettingsTheme.Text(info.Description, 13.5, SettingsTheme.TextSecondary, FontWeights.Normal);
 		d.Margin = new Thickness(0.0, 4.0, 0.0, 0.0);
 		d.TextWrapping = TextWrapping.NoWrap;

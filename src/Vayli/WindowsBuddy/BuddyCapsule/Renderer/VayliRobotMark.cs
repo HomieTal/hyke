@@ -8,7 +8,7 @@ using WindowsBuddy.BuddyCapsule.Animation;
 
 namespace WindowsBuddy.BuddyCapsule.Renderer;
 
-public sealed class VayliRobotMark : FrameworkElement
+public sealed class HykeRobotMark : FrameworkElement
 {
 	private static readonly Brush shell = Paint(244, 241, 234);
 
@@ -20,7 +20,7 @@ public sealed class VayliRobotMark : FrameworkElement
 
 	private static readonly Random random = new Random();
 
-	public static readonly DependencyProperty EyeOpenProperty = DependencyProperty.Register("EyeOpen", typeof(double), typeof(VayliRobotMark), new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.AffectsRender));
+	public static readonly DependencyProperty EyeOpenProperty = DependencyProperty.Register("EyeOpen", typeof(double), typeof(HykeRobotMark), new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.AffectsRender));
 
 	private readonly DispatcherTimer blink = new DispatcherTimer(DispatcherPriority.Background);
 
@@ -36,7 +36,7 @@ public sealed class VayliRobotMark : FrameworkElement
 		}
 	}
 
-	public VayliRobotMark(double size)
+	public HykeRobotMark(double size)
 	{
 		Width = (Height = size);
 		IsHitTestVisible = false;

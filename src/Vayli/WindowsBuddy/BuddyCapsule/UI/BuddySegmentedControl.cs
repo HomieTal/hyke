@@ -148,7 +148,7 @@ public class BuddySegmentedControl : Border
 				bool flag = i == index;
 				_segmentBorders[i].Background = (flag ? BuddyTokens.ElevatedSurfaceBrush : Brushes.Transparent);
 				_segmentLabels[i].Foreground = (flag ? BuddyTokens.TextPrimaryBrush : BuddyTokens.TextMutedBrush);
-				_segmentLabels[i].FontWeight = (flag ? VayliType.Medium : VayliType.Regular);
+				_segmentLabels[i].FontWeight = (flag ? HykeType.Medium : HykeType.Regular);
 			}
 			if (fireEvent && _selectedIndex >= 0 && _selectedIndex < _keys.Count)
 			{

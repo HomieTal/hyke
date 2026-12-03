@@ -86,11 +86,11 @@ public static class BuddyTypography
 
 	public static readonly Brush BrushCaption = BuddyTokens.Text38Brush;
 
-	public static FontFamily FontDisplay => VayliType.Family(TypeSurface.Capsule, 28.0);
+	public static FontFamily FontDisplay => HykeType.Family(TypeSurface.Capsule, 28.0);
 
-	public static FontFamily FontText => VayliType.Family(TypeSurface.Capsule, 13.0);
+	public static FontFamily FontText => HykeType.Family(TypeSurface.Capsule, 13.0);
 
-	public static FontFamily FontEmoji => VayliType.Family(TypeSurface.Capsule, 13.0);
+	public static FontFamily FontEmoji => HykeType.Family(TypeSurface.Capsule, 13.0);
 
 	public static TextBlock CreateHero(string text, Brush foreground = null)
 	{
@@ -98,14 +98,14 @@ public static class BuddyTypography
 		textBlock.Text = text;
 		textBlock.FontFamily = FontDisplay;
 		textBlock.FontSize = 28.0;
-		textBlock.FontWeight = VayliType.Semibold;
+		textBlock.FontWeight = HykeType.Semibold;
 		textBlock.Foreground = foreground ?? BrushHero;
 		textBlock.LineHeight = 34.0;
 		textBlock.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
 		textBlock.TextTrimming = TextTrimming.CharacterEllipsis;
 		TextBlock textBlock2 = textBlock;
 		SetTabularFigures(textBlock2);
-		VayliType.ApplyTextMode(textBlock2, textBlock2.FontSize);
+		HykeType.ApplyTextMode(textBlock2, textBlock2.FontSize);
 		return textBlock2;
 	}
 
@@ -115,14 +115,14 @@ public static class BuddyTypography
 		textBlock.Text = text;
 		textBlock.FontFamily = FontDisplay;
 		textBlock.FontSize = 28.0;
-		textBlock.FontWeight = VayliType.Semibold;
+		textBlock.FontWeight = HykeType.Semibold;
 		textBlock.Foreground = foreground ?? BrushTitle;
 		textBlock.LineHeight = 34.0;
 		textBlock.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
 		textBlock.TextTrimming = TextTrimming.CharacterEllipsis;
 		TextBlock textBlock2 = textBlock;
 		SetTabularFigures(textBlock2);
-		VayliType.ApplyTextMode(textBlock2, textBlock2.FontSize);
+		HykeType.ApplyTextMode(textBlock2, textBlock2.FontSize);
 		return textBlock2;
 	}
 
@@ -132,7 +132,7 @@ public static class BuddyTypography
 		textBlock.Text = text;
 		textBlock.FontFamily = FontText;
 		textBlock.FontSize = 13.5;
-		textBlock.FontWeight = VayliType.Medium;
+		textBlock.FontWeight = HykeType.Medium;
 		textBlock.Foreground = ((foreground != null) ? foreground : BrushTitle);
 		textBlock.LineHeight = 18.0;
 		textBlock.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
@@ -146,7 +146,7 @@ public static class BuddyTypography
 		textBlock.Text = text;
 		textBlock.FontFamily = FontText;
 		textBlock.FontSize = 11.0;
-		textBlock.FontWeight = VayliType.Medium;
+		textBlock.FontWeight = HykeType.Medium;
 		textBlock.Foreground = ((foreground != null) ? foreground : BrushSection);
 		textBlock.LineHeight = 14.0;
 		textBlock.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
@@ -207,7 +207,7 @@ public static class BuddyTypography
 		textBlock.Text = text ?? "";
 		textBlock.FontFamily = FontText;
 		textBlock.FontSize = 11.0;
-		textBlock.FontWeight = VayliType.Medium;
+		textBlock.FontWeight = HykeType.Medium;
 		textBlock.Foreground = ((foreground != null) ? foreground : BrushCaption);
 		textBlock.LineHeight = 14.0;
 		textBlock.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
@@ -229,14 +229,14 @@ public static class BuddyTypography
 		textBlock.Text = text;
 		textBlock.FontFamily = FontDisplay;
 		textBlock.FontSize = 20.0;
-		textBlock.FontWeight = VayliType.Semibold;
+		textBlock.FontWeight = HykeType.Semibold;
 		textBlock.Foreground = ((foreground != null) ? foreground : BuddyTokens.TextDisplayBrush);
 		textBlock.LineHeight = 26.0;
 		textBlock.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
 		textBlock.TextTrimming = TextTrimming.CharacterEllipsis;
 		TextBlock textBlock2 = textBlock;
 		SetTabularFigures(textBlock2);
-		VayliType.ApplyTextMode(textBlock2, textBlock2.FontSize);
+		HykeType.ApplyTextMode(textBlock2, textBlock2.FontSize);
 		return textBlock2;
 	}
 
@@ -246,7 +246,7 @@ public static class BuddyTypography
 		textBlock.Text = text;
 		textBlock.FontFamily = FontText;
 		textBlock.FontSize = 13.5;
-		textBlock.FontWeight = VayliType.Medium;
+		textBlock.FontWeight = HykeType.Medium;
 		textBlock.Foreground = ((foreground != null) ? foreground : BuddyTokens.TextPrimaryBrush);
 		textBlock.LineHeight = 18.0;
 		textBlock.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
@@ -260,7 +260,7 @@ public static class BuddyTypography
 		textBlock.Text = text;
 		textBlock.FontFamily = FontText;
 		textBlock.FontSize = 11.0;
-		textBlock.FontWeight = VayliType.Medium;
+		textBlock.FontWeight = HykeType.Medium;
 		textBlock.Foreground = ((foreground != null) ? foreground : BuddyTokens.TextSecondaryBrush);
 		textBlock.LineHeight = 14.0;
 		textBlock.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
@@ -316,13 +316,13 @@ public static class BuddyTypography
 		textBlock.Text = text;
 		textBlock.FontFamily = ((size >= 18.0) ? FontDisplay : FontText);
 		textBlock.FontSize = size;
-		textBlock.FontWeight = VayliType.Calm(weight.HasValue ? weight.Value : FontWeights.SemiBold, size);
+		textBlock.FontWeight = HykeType.Calm(weight.HasValue ? weight.Value : FontWeights.SemiBold, size);
 		textBlock.Foreground = ((foreground != null) ? foreground : BuddyTokens.TextPrimaryBrush);
 		textBlock.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
 		textBlock.TextTrimming = TextTrimming.CharacterEllipsis;
 		TextBlock textBlock2 = textBlock;
 		SetTabularFigures(textBlock2);
-		VayliType.ApplyTextMode(textBlock2, textBlock2.FontSize);
+		HykeType.ApplyTextMode(textBlock2, textBlock2.FontSize);
 		return textBlock2;
 	}
 

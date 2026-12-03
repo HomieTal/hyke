@@ -128,8 +128,8 @@ public sealed class MediaControlsView : Grid
 		_remaining = BuddyTheme.Text("", 11.0, BuddyTheme.Text50, FontWeights.Normal);
 		_elapsed.VerticalAlignment = (_remaining.VerticalAlignment = VerticalAlignment.Center);
 		_remaining.HorizontalAlignment = HorizontalAlignment.Right;
-		VayliType.Tabular(_elapsed);
-		VayliType.Tabular(_remaining);
+		HykeType.Tabular(_elapsed);
+		HykeType.Tabular(_remaining);
 		_controls = new MediaTransportControls(BuddyTheme.Text92)
 		{
 			HorizontalAlignment = HorizontalAlignment.Center,

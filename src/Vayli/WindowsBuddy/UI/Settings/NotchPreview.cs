@@ -324,7 +324,7 @@ internal sealed class NotchPreview : Border
 			}
 			else
 			{
-				_timeText = CapsuleWindow.NotchText(TimeString(), CapsuleWindow.PrimaryFontSize, VayliType.Medium, white);
+				_timeText = CapsuleWindow.NotchText(TimeString(), CapsuleWindow.PrimaryFontSize, HykeType.Medium, white);
 				left = _timeText;
 			}
 		}
@@ -481,7 +481,7 @@ internal sealed class NotchPreview : Border
 		stackPanel.Orientation = Orientation.Horizontal;
 		StackPanel stackPanel2 = stackPanel;
 		stackPanel2.Children.Add(FluentIcons.Create(moduleInfo.Glyph, 22.0, ThemeTokens.Text, filled: true));
-		TextBlock textBlock = SettingsTheme.Text(moduleInfo.Name, 20.0, ThemeTokens.Text, VayliType.Semibold);
+		TextBlock textBlock = SettingsTheme.Text(moduleInfo.Name, 20.0, ThemeTokens.Text, HykeType.Semibold);
 		textBlock.Margin = new Thickness(12.0, 0.0, 0.0, 0.0);
 		stackPanel2.Children.Add(textBlock);
 		grid4.Children.Add(stackPanel2);

@@ -870,7 +870,7 @@ public class TimerTool : IBuddyTool, IEscapeAware
 
 	private static TextBlock Txt(string text, double size, Brush ink)
 	{
-		TextBlock textBlock = BuddyTheme.Text(text, size, ink, VayliType.Medium);
+		TextBlock textBlock = BuddyTheme.Text(text, size, ink, HykeType.Medium);
 		textBlock.TextTrimming = TextTrimming.None;
 		Typography.SetNumeralAlignment(textBlock, FontNumeralAlignment.Tabular);
 		return textBlock;
@@ -902,7 +902,7 @@ public class TimerTool : IBuddyTool, IEscapeAware
 		StackPanel stackPanel2 = stackPanel;
 		value = Center("25:00", 34.0, ThemeTokens.Text);
 		value.FontFamily = BuddyTheme.DisplayFont;
-		value.FontWeight = VayliType.Semibold;
+		value.FontWeight = HykeType.Semibold;
 		stackPanel2.Children.Add(value);
 		caption = Center(name, 11.0, ThemeTokens.Text2);
 		caption.Margin = new Thickness(0.0, 3.0, 0.0, 0.0);
@@ -1407,7 +1407,7 @@ public class TimerTool : IBuddyTool, IEscapeAware
 		{
 			FontFamily = BuddyTheme.DisplayFont,
 			FontSize = 29.0,
-			FontWeight = VayliType.Semibold,
+			FontWeight = HykeType.Semibold,
 			Foreground = ThemeTokens.Text
 		};
 		_sFrac = new Run(".00")

@@ -2,7 +2,7 @@ namespace WindowsBuddy.Services;
 
 public static class EyeSkins
 {
-	public const string Vayli = "vayli";
+	public const string Hyke = "hyke";
 
 	public const string Bubble = "bubble";
 
@@ -10,7 +10,7 @@ public static class EyeSkins
 
 	public const string Jade = "jade";
 
-	public static readonly string[] All = new string[4] { "vayli", "bubble", "honey", "jade" };
+	public static readonly string[] All = new string[4] { "hyke", "bubble", "honey", "jade" };
 
 	public static string Normalize(string id)
 	{
@@ -23,7 +23,7 @@ public static class EyeSkins
 				return text;
 			}
 		}
-		return "vayli";
+		return "hyke";
 	}
 
 	public static string Title(string id)

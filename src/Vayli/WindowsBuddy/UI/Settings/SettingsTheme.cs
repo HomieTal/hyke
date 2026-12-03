@@ -197,17 +197,17 @@ internal static class SettingsTheme
 
 	public static Color HoverColor => ThemeTokens.Target(ThemeTokens.Surface2);
 
-	public static FontFamily Font => VayliType.Family(TypeSurface.Settings, 15.0);
+	public static FontFamily Font => HykeType.Family(TypeSurface.Settings, 15.0);
 
 	public static void PrepareRoot(FrameworkElement root)
 	{
-		VayliType.PrepareRoot(root, TypeSurface.Settings);
+		HykeType.PrepareRoot(root, TypeSurface.Settings);
 		root.SetValue(Control.FontFamilyProperty, Font);
 		root.SetValue(Control.FontSizeProperty, 13.5);
 		Style style = new Style(typeof(ToolTip));
 		style.Setters.Add(new Setter(Control.FontFamilyProperty, Font));
 		style.Setters.Add(new Setter(Control.FontSizeProperty, 12.0));
-		style.Setters.Add(new Setter(Control.FontWeightProperty, VayliType.Regular));
+		style.Setters.Add(new Setter(Control.FontWeightProperty, HykeType.Regular));
 		style.Setters.Add(new Setter(Control.ForegroundProperty, ThemeTokens.Ref(TextPrimary)));
 		style.Setters.Add(new Setter(Control.BackgroundProperty, ThemeTokens.Ref(PopupBg)));
 		style.Setters.Add(new Setter(Control.PaddingProperty, new Thickness(8.0, 4.0, 8.0, 4.0)));
@@ -258,13 +258,13 @@ internal static class SettingsTheme
 		textBlock.Text = text;
 		textBlock.FontSize = size;
 		textBlock.Foreground = fg;
-		textBlock.FontWeight = VayliType.Calm(weight, size);
-		textBlock.FontFamily = VayliType.Family(TypeSurface.Settings, size);
+		textBlock.FontWeight = HykeType.Calm(weight, size);
+		textBlock.FontFamily = HykeType.Family(TypeSurface.Settings, size);
 		textBlock.TextWrapping = TextWrapping.Wrap;
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		TextBlock textBlock2 = textBlock;
-		VayliType.ApplyTextMode(textBlock2, size);
-		VayliType.Tabular(textBlock2);
+		HykeType.ApplyTextMode(textBlock2, size);
+		HykeType.Tabular(textBlock2);
 		return textBlock2;
 	}
 

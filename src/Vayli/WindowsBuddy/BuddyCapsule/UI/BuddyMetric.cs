@@ -19,7 +19,7 @@ public class BuddyMetric : StackPanel
 			Text = (string.IsNullOrEmpty(unit) ? value : (value + " " + unit)),
 			FontFamily = BuddyTypography.FontDisplay,
 			FontSize = 28.0,
-			FontWeight = VayliType.Semibold,
+			FontWeight = HykeType.Semibold,
 			Foreground = BuddyTokens.TextDisplayBrush,
 			LineHeight = 34.0,
 			LineStackingStrategy = LineStackingStrategy.BlockLineHeight

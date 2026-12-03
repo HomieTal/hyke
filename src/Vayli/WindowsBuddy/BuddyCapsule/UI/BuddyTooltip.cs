@@ -26,7 +26,7 @@ public static class BuddyTooltip
 			BorderThickness = new Thickness(1.0),
 			FontFamily = BuddyTokens.FontText,
 			FontSize = fontSize,
-			FontWeight = VayliType.Regular,
+			FontWeight = HykeType.Regular,
 			Padding = new Thickness(8.0, 4.0, 8.0, 4.0),
 			Placement = PlacementMode.Top,
 			VerticalOffset = -6.0,

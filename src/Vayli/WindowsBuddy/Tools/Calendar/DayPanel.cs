@@ -70,11 +70,11 @@ internal sealed class DayPanel : Border
 			Width = GridLength.Auto
 		});
 		StackPanel stackPanel = new StackPanel();
-		_weekday = BuddyTheme.Text("", 20.0, BuddyTheme.Text100, VayliType.Semibold);
+		_weekday = BuddyTheme.Text("", 20.0, BuddyTheme.Text100, HykeType.Semibold);
 		_weekday.FontFamily = BuddyTheme.DisplayFont;
 		_weekday.TextTrimming = TextTrimming.CharacterEllipsis;
 		stackPanel.Children.Add(_weekday);
-		_date = BuddyTheme.Text("", 11.5, BuddyTheme.Text50, VayliType.Regular);
+		_date = BuddyTheme.Text("", 11.5, BuddyTheme.Text50, HykeType.Regular);
 		_date.Margin = new Thickness(0.0, 1.0, 0.0, 0.0);
 		stackPanel.Children.Add(_date);
 		grid2.Children.Add(stackPanel);
@@ -177,7 +177,7 @@ internal sealed class DayPanel : Border
 			stackPanel.HorizontalAlignment = HorizontalAlignment.Left;
 			stackPanel.Margin = new Thickness(0.0, 4.0, 0.0, 4.0);
 			StackPanel stackPanel2 = stackPanel;
-			TextBlock element = BuddyTheme.Text("Nothing planned", 13.0, BuddyTheme.Text50, VayliType.Regular);
+			TextBlock element = BuddyTheme.Text("Nothing planned", 13.0, BuddyTheme.Text50, HykeType.Regular);
 			stackPanel2.Children.Add(element);
 			Border border = CalendarTool.SoftPill("Add event", () =>
 			{
@@ -213,7 +213,7 @@ internal sealed class DayPanel : Border
 	private FrameworkElement HolidayPill(CalOccurrence o)
 	{
 		bool flag = o.Kind == OccKind.Holiday;
-		TextBlock textBlock = BuddyTheme.Text(o.Title, 11.5, flag ? CalendarTool.HolidayInk : BuddyTheme.Text92, VayliType.Medium);
+		TextBlock textBlock = BuddyTheme.Text(o.Title, 11.5, flag ? CalendarTool.HolidayInk : BuddyTheme.Text92, HykeType.Medium);
 		textBlock.TextWrapping = TextWrapping.Wrap;
 		textBlock.TextTrimming = TextTrimming.None;
 		Border b = new Border
@@ -283,7 +283,7 @@ internal sealed class DayPanel : Border
 		{
 			text = Cal.Time(o.Start);
 		}
-		TextBlock textBlock = BuddyTheme.Text(text, 11.5, o.IsNow(now) ? BuddyTheme.Text100 : BuddyTheme.Text50, VayliType.Regular);
+		TextBlock textBlock = BuddyTheme.Text(text, 11.5, o.IsNow(now) ? BuddyTheme.Text100 : BuddyTheme.Text50, HykeType.Regular);
 		textBlock.VerticalAlignment = VerticalAlignment.Top;
 		textBlock.Margin = new Thickness(6.0, 6.0, 0.0, 0.0);
 		textBlock.TextTrimming = TextTrimming.CharacterEllipsis;
@@ -302,7 +302,7 @@ internal sealed class DayPanel : Border
 		StackPanel stackPanel = new StackPanel();
 		stackPanel.Margin = new Thickness(0.0, 5.0, 6.0, 5.0);
 		StackPanel stackPanel2 = stackPanel;
-		TextBlock textBlock2 = BuddyTheme.Text(o.Title, 13.0, BuddyTheme.Text92, VayliType.Medium);
+		TextBlock textBlock2 = BuddyTheme.Text(o.Title, 13.0, BuddyTheme.Text92, HykeType.Medium);
 		textBlock2.TextWrapping = TextWrapping.Wrap;
 		textBlock2.MaxHeight = 36.0;
 		textBlock2.TextTrimming = TextTrimming.WordEllipsis;
@@ -310,7 +310,7 @@ internal sealed class DayPanel : Border
 		string text2 = (o.ReadOnly ? (o.SourceName + (string.IsNullOrEmpty(o.Location) ? "" : (" · " + o.Location))) : o.Location);
 		if (!string.IsNullOrEmpty(text2))
 		{
-			TextBlock textBlock3 = BuddyTheme.Text(text2, 11.0, BuddyTheme.Text50, VayliType.Regular);
+			TextBlock textBlock3 = BuddyTheme.Text(text2, 11.0, BuddyTheme.Text50, HykeType.Regular);
 			textBlock3.TextTrimming = TextTrimming.CharacterEllipsis;
 			textBlock3.Margin = new Thickness(0.0, 1.0, 0.0, 0.0);
 			stackPanel2.Children.Add(textBlock3);
@@ -374,13 +374,13 @@ internal sealed class DayPanel : Border
 		frameworkElement.HorizontalAlignment = HorizontalAlignment.Left;
 		g.Children.Add(frameworkElement);
 		string text = (r.DueTime.HasValue ? Cal.Time(r.DueDate + r.DueTime.Value) : "Anytime");
-		TextBlock textBlock = BuddyTheme.Text(text, 11.5, flag ? CalendarTool.OverdueInk : BuddyTheme.Text50, VayliType.Regular);
+		TextBlock textBlock = BuddyTheme.Text(text, 11.5, flag ? CalendarTool.OverdueInk : BuddyTheme.Text50, HykeType.Regular);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		Typography.SetNumeralAlignment(textBlock, FontNumeralAlignment.Tabular);
 		Grid.SetColumn(textBlock, 1);
 		g.Children.Add(textBlock);
 		bool flag2 = _tool.IsTicking(r.Id);
-		TextBlock textBlock2 = BuddyTheme.Text(r.Title, 13.0, flag2 ? BuddyTheme.Text50 : BuddyTheme.Text92, VayliType.Medium);
+		TextBlock textBlock2 = BuddyTheme.Text(r.Title, 13.0, flag2 ? BuddyTheme.Text50 : BuddyTheme.Text92, HykeType.Medium);
 		textBlock2.TextWrapping = TextWrapping.Wrap;
 		textBlock2.MaxHeight = 36.0;
 		textBlock2.TextTrimming = TextTrimming.WordEllipsis;
@@ -519,7 +519,7 @@ internal sealed class DayPanel : Border
 		});
 		DateTime d = item.At.Date;
 		string text = ((d == now.Date.AddDays(1.0)) ? "Tomorrow" : d.ToString((d.Month == now.Month && d.Year == now.Year) ? "ddd d" : "d MMM", Cal.Inv));
-		TextBlock textBlock = BuddyTheme.Text(text, 11.5, BuddyTheme.Text50, VayliType.Regular);
+		TextBlock textBlock = BuddyTheme.Text(text, 11.5, BuddyTheme.Text50, HykeType.Regular);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		textBlock.Margin = new Thickness(6.0, 0.0, 0.0, 0.0);
 		grid2.Children.Add(textBlock);
@@ -541,14 +541,14 @@ internal sealed class DayPanel : Border
 		Ellipse element = ellipse;
 		Grid.SetColumn(element, 1);
 		grid2.Children.Add(element);
-		TextBlock textBlock2 = BuddyTheme.Text(item.Title, 13.0, BuddyTheme.Text92, VayliType.Regular);
+		TextBlock textBlock2 = BuddyTheme.Text(item.Title, 13.0, BuddyTheme.Text92, HykeType.Regular);
 		textBlock2.VerticalAlignment = VerticalAlignment.Center;
 		textBlock2.TextTrimming = TextTrimming.CharacterEllipsis;
 		Grid.SetColumn(textBlock2, 2);
 		grid2.Children.Add(textBlock2);
 		if (!item.AllDay)
 		{
-			TextBlock textBlock3 = BuddyTheme.Text(Cal.Time(item.At), 11.0, BuddyTheme.Text30, VayliType.Regular);
+			TextBlock textBlock3 = BuddyTheme.Text(Cal.Time(item.At), 11.0, BuddyTheme.Text30, HykeType.Regular);
 			textBlock3.VerticalAlignment = VerticalAlignment.Center;
 			textBlock3.Margin = new Thickness(8.0, 0.0, 6.0, 0.0);
 			Grid.SetColumn(textBlock3, 3);

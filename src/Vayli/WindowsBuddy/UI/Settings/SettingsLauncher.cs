@@ -213,6 +213,6 @@ public static class SettingsLauncher
 
 	public static void OpenForNotEntitled()
 	{
-		Open("license");
+		Open("about");
 	}
 }

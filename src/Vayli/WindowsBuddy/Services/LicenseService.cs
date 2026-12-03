@@ -34,7 +34,7 @@ public class LicenseService
 
 		private static readonly long SaveEveryMs = (long)TimeSpan.FromMinutes(5.0).TotalMilliseconds;
 
-		private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("Vayli_TrialClock_2026");
+		private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("HykeNotch_TrialClock_2026");
 
 		private static string FilePath => Path.Combine(AppPaths.DataDir, "trial", "clock.dat");
 
@@ -181,17 +181,19 @@ public class LicenseService
 
 	public const int OfflineGraceDays = 14;
 
-	private const string CredentialTargetName = "Vayli_LicenseRecord";
+	private const string CredentialTargetName = "HykeNotch_LicenseRecord";
 
-	private const string TrialFileName = "Vayli_Trial.dat";
+	private const string TrialFileName = "HykeNotch_Trial.dat";
 
-	private const string RegSubKey = "Software\\ModiStudio\\Vayli";
+	private const string RegSubKey = "Software\\ModiStudio\\HykeNotch";
+
+	private const string LegacyRegSubKey = "Software\\ModiStudio\\Vayli";
 
 	private static LicenseService _instance;
 
 	private static readonly object _syncLock = new object();
 
-	private static readonly byte[] TrialEntropy = Encoding.UTF8.GetBytes("Vayli_TrialTamperEntropy_2026");
+	private static readonly byte[] TrialEntropy = Encoding.UTF8.GetBytes("HykeNotch_TrialTamperEntropy_2026");
 
 	private StoredLicenseRecord _storedRecord;
 
@@ -345,7 +347,7 @@ public class LicenseService
 		}
 	}
 
-	private string ReleaseTarget => "Vayli_LicenseRecord.PendingRelease";
+	private string ReleaseTarget => "HykeNotch_LicenseRecord.PendingRelease";
 
 	public SeatReleaseState PendingSeatReleaseState
 	{
@@ -425,8 +427,8 @@ public class LicenseService
 	{
 		try
 		{
-			CredentialStore.MigrateLicenseMirror("Vayli_LicenseRecord");
-			CredentialStore.MigrateLicenseMirror("Vayli_LicenseRecord.PendingRelease");
+			CredentialStore.MigrateLicenseMirror("HykeNotch_LicenseRecord");
+			CredentialStore.MigrateLicenseMirror("HykeNotch_LicenseRecord.PendingRelease");
 		}
 		catch (Exception ex)
 		{
@@ -460,7 +462,7 @@ public class LicenseService
 			{
 			}
 		}
-		return Path.Combine(dataDir, "Vayli_Trial.dat");
+		return Path.Combine(dataDir, "HykeNotch_Trial.dat");
 	}
 
 	private string GetRegistryKeyName()
@@ -468,9 +470,32 @@ public class LicenseService
 		return TrialRegistryKeyName();
 	}
 
+	private static int _legacyKeyPurged;
+
 	private static string TrialRegistryKeyName()
 	{
-		return "Software\\ModiStudio\\Vayli" + (AppPaths.IsSandboxed ? AppPaths.InstanceSuffix : "");
+		PurgeLegacyRegistryKey();
+		return "Software\\ModiStudio\\HykeNotch" + (AppPaths.IsSandboxed ? AppPaths.InstanceSuffix : "");
+	}
+
+	// Removes the registry key written under the earlier product name so no
+	// stale branding stays visible in the registry. Reads and writes now always
+	// use the current key; the old one only held inert trial/licence values.
+	private static void PurgeLegacyRegistryKey()
+	{
+		if (Interlocked.Exchange(ref _legacyKeyPurged, 1) != 0)
+		{
+			return;
+		}
+		try
+		{
+			string name = LegacyRegSubKey + (AppPaths.IsSandboxed ? AppPaths.InstanceSuffix : "");
+			Registry.CurrentUser.DeleteSubKeyTree(name, throwOnMissingSubKey: false);
+		}
+		catch (Exception ex)
+		{
+			TransactionLogger.Warn("Legacy registry key cleanup: " + ex.GetType().Name);
+		}
 	}
 
 	private void ReadTrialFromRegistry(out long startedTicks, out long lastSeenTicks)
@@ -754,7 +779,7 @@ public class LicenseService
 
 	private void LoadStoredRecord()
 	{
-		CredentialResult credentialResult = CredentialStore.Read("Vayli_LicenseRecord");
+		CredentialResult credentialResult = CredentialStore.Read("HykeNotch_LicenseRecord");
 		_recordState = credentialResult.State;
 		_storedRecord = null;
 		if (string.IsNullOrEmpty(credentialResult.Value))
@@ -779,7 +804,7 @@ public class LicenseService
 
 	private CredentialResult PersistStoredRecord(StoredLicenseRecord record)
 	{
-		CredentialResult credentialResult = CredentialStore.Save("Vayli_LicenseRecord", new JavaScriptSerializer().Serialize(record));
+		CredentialResult credentialResult = CredentialStore.Save("HykeNotch_LicenseRecord", new JavaScriptSerializer().Serialize(record));
 		if (credentialResult.Committed)
 		{
 			_storedRecord = record;
@@ -794,7 +819,7 @@ public class LicenseService
 	{
 		_storedRecord = null;
 		_pendingRecord = null;
-		CredentialResult credentialResult = CredentialStore.Delete("Vayli_LicenseRecord");
+		CredentialResult credentialResult = CredentialStore.Delete("HykeNotch_LicenseRecord");
 		_deletionPending = !credentialResult.Committed;
 		_recordState = ((!credentialResult.Committed) ? credentialResult.State : CredentialState.Absent);
 		return credentialResult;
@@ -816,7 +841,7 @@ public class LicenseService
 			{
 				return ClearStoredRecord();
 			}
-			CredentialResult credentialResult = CredentialStore.Reconcile("Vayli_LicenseRecord");
+			CredentialResult credentialResult = CredentialStore.Reconcile("HykeNotch_LicenseRecord");
 			if (_storedRecord == null && (_recordState == CredentialState.Unavailable || _recordState == CredentialState.Corrupt || _recordState == CredentialState.Degraded))
 			{
 				LoadStoredRecord();

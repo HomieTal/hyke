@@ -60,7 +60,7 @@ public class ClipboardService : IShutdownParticipant
 
 	private const int MaxThumbCacheSize = 120;
 
-	private const string ProtectedHistoryPrefix = "VAYLI-CLIP-DPAPI1:";
+	private const string ProtectedHistoryPrefix = "HYKE-CLIP-DPAPI1:";
 
 	private static ClipboardService _instance;
 
@@ -2791,15 +2791,12 @@ public class ClipboardService : IShutdownParticipant
 
 	private static string ProtectHistory(string json)
 	{
-		return "VAYLI-CLIP-DPAPI1:" + Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(json), null, DataProtectionScope.CurrentUser));
+		return UserBackupService.CipherPrefix + Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(json), null, DataProtectionScope.CurrentUser));
 	}
 
 	private static List<ClipboardItem> ParseHistory(string text)
 	{
-		if (text.StartsWith("VAYLI-CLIP-DPAPI1:", StringComparison.Ordinal))
-		{
-			text = Encoding.UTF8.GetString(ProtectedData.Unprotect(Convert.FromBase64String(text.Substring("VAYLI-CLIP-DPAPI1:".Length)), null, DataProtectionScope.CurrentUser));
-		}
+		text = UserBackupService.DecodeClipboard(text);
 		JavaScriptSerializer javaScriptSerializer = new JavaScriptSerializer();
 		javaScriptSerializer.MaxJsonLength = int.MaxValue;
 		return javaScriptSerializer.Deserialize<List<ClipboardItem>>(text);
@@ -2859,9 +2856,9 @@ public class ClipboardService : IShutdownParticipant
 			{
 				_items.AddRange(list.Select((ClipboardItem i) => i.CloneForPersistence()));
 			}
-			bool plainPrimary = !recovery && File.Exists(_storagePath) && !PersistenceHelper.ReadShared(_storagePath).StartsWith("VAYLI-CLIP-DPAPI1:", StringComparison.Ordinal);
+			bool plainPrimary = !recovery && File.Exists(_storagePath) && !UserBackupService.IsCipherText(PersistenceHelper.ReadShared(_storagePath));
 			bool flag = recovery || plainPrimary;
-			bool plainBackup = File.Exists(_storagePath + ".bak") && !PersistenceHelper.ReadShared(_storagePath + ".bak").StartsWith("VAYLI-CLIP-DPAPI1:", StringComparison.Ordinal);
+			bool plainBackup = File.Exists(_storagePath + ".bak") && !UserBackupService.IsCipherText(PersistenceHelper.ReadShared(_storagePath + ".bak"));
 			if (flag || plainBackup)
 			{
 				Submit(() =>
@@ -2892,7 +2889,7 @@ public class ClipboardService : IShutdownParticipant
 					else if (plainPrimary)
 					{
 						string text2 = PersistenceHelper.ReadShared(_storagePath);
-						if (!text2.StartsWith("VAYLI-CLIP-DPAPI1:", StringComparison.Ordinal))
+						if (!UserBackupService.IsCipherText(text2))
 						{
 							PersistenceHelper.WriteOwnedBytes(_storagePath, Encoding.UTF8.GetBytes(ProtectHistory(text2)));
 						}
@@ -2901,7 +2898,7 @@ public class ClipboardService : IShutdownParticipant
 					{
 						string path = _storagePath + ".bak";
 						string text3 = PersistenceHelper.ReadShared(path);
-						if (!text3.StartsWith("VAYLI-CLIP-DPAPI1:", StringComparison.Ordinal))
+						if (!UserBackupService.IsCipherText(text3))
 						{
 							string s2 = ProtectHistory(text3);
 							PersistenceHelper.WriteOwnedBytes(path, Encoding.UTF8.GetBytes(s2));

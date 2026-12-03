@@ -195,7 +195,7 @@ public sealed class MediaService : IDisposable
 		_worker = new Thread(Run)
 		{
 			IsBackground = true,
-			Name = "Vayli.Media"
+			Name = "HykeNotch.Media"
 		};
 		_worker.SetApartmentState(ApartmentState.MTA);
 		if (startWorker)

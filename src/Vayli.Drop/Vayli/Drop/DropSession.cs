@@ -494,7 +494,7 @@ public sealed class DropSession : IAsyncDisposable
 			}).ToArray(), Environment.MachineName, (int)Math.Max(0.0, (Expires - clock()).TotalSeconds), TransferStarted));
 			return;
 		}
-		if ((HttpMethods.IsPost(method) || HttpMethods.IsPut(method)) && (c.Request.Headers.Origin != origin || c.Request.Headers["X-Vayli-Drop"] != "1"))
+		if ((HttpMethods.IsPost(method) || HttpMethods.IsPut(method)) && (c.Request.Headers.Origin != origin || c.Request.Headers["X-Hyke-Drop"] != "1"))
 		{
 			c.Response.StatusCode = 403;
 			return;
@@ -820,7 +820,7 @@ public sealed class DropSession : IAsyncDisposable
 			{
 				Id = text,
 				Name = SanitizeName(Uri.UnescapeDataString(c.Request.Headers["X-File-Name"].ToString())),
-				Temp = Path.Combine(config.SaveFolder, ".vayli-" + text + ".part"),
+				Temp = Path.Combine(config.SaveFolder, ".hyke-" + text + ".part"),
 				Size = num,
 				Index = (int)Header(c, "X-Batch-Index", 0L),
 				Count = (int)Math.Max(1L, Header(c, "X-Batch-Count", 1L)),
@@ -1052,7 +1052,7 @@ public sealed class DropSession : IAsyncDisposable
 				throw new IOException();
 			}
 			string name = SanitizeName(Uri.UnescapeDataString(c.Request.Headers["X-File-Name"].ToString()));
-			string temp = Path.Combine(config.SaveFolder, ".vayli-" + Guid.NewGuid().ToString("N") + ".part");
+			string temp = Path.Combine(config.SaveFolder, ".hyke-" + Guid.NewGuid().ToString("N") + ".part");
 			Upload u = new Upload
 			{
 				Id = "",

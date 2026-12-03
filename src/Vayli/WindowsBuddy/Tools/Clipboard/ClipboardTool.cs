@@ -1036,7 +1036,7 @@ public class ClipboardTool : IBuddyTool, IEscapeAware
 		{
 			Visibility = Visibility.Collapsed
 		};
-		_linkHost = BuddyTheme.Text(string.Empty, 15.0, BuddyTheme.Text100, VayliType.Medium);
+		_linkHost = BuddyTheme.Text(string.Empty, 15.0, BuddyTheme.Text100, HykeType.Medium);
 		_linkPanel.Children.Add(_linkHost);
 		_linkUrl = BuddyTheme.Text(string.Empty, 13.0, BuddyTheme.Text50, FontWeights.Medium);
 		_linkUrl.TextWrapping = TextWrapping.Wrap;
@@ -1115,7 +1115,7 @@ public class ClipboardTool : IBuddyTool, IEscapeAware
 
 	private static FrameworkElement LinkButton(string text, Action click)
 	{
-		TextBlock label = BuddyTheme.Text(text, 13.0, BuddyTheme.Text92, VayliType.Medium);
+		TextBlock label = BuddyTheme.Text(text, 13.0, BuddyTheme.Text92, HykeType.Medium);
 		Border border = new Border();
 		border.Background = Brushes.Transparent;
 		border.Cursor = Cursors.Hand;
@@ -1485,7 +1485,7 @@ public class ClipboardTool : IBuddyTool, IEscapeAware
 		stackPanel.Margin = new Thickness(8.0, 6.0, 8.0, 4.0);
 		stackPanel.Tag = "clipboard-clear-confirm";
 		StackPanel stackPanel2 = stackPanel;
-		TextBlock textBlock = BuddyTheme.Text(ConfirmText(range, n), 13.0, BuddyTheme.Text100, VayliType.Medium);
+		TextBlock textBlock = BuddyTheme.Text(ConfirmText(range, n), 13.0, BuddyTheme.Text100, HykeType.Medium);
 		textBlock.TextWrapping = TextWrapping.Wrap;
 		stackPanel2.Children.Add(textBlock);
 		TextBlock textBlock2 = BuddyTheme.Text("Pinned items stay. You can undo for a few seconds.", 11.5, BuddyTheme.Text50, FontWeights.Medium);

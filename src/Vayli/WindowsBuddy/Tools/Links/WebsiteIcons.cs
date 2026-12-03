@@ -202,7 +202,7 @@ public static class WebsiteIcons
 			request.Timeout = num;
 			request.ReadWriteTimeout = num;
 			request.AllowAutoRedirect = false;
-			request.UserAgent = "Vayli";
+			request.UserAgent = "HykeNotch";
 			request.CookieContainer = null;
 			request.UseDefaultCredentials = false;
 			using (new System.Threading.Timer((object _) =>

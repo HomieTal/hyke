@@ -16,7 +16,7 @@ public class BuddyHero : TextBlock
 		Text = text;
 		FontFamily = BuddyTokens.FontDisplay;
 		FontSize = 28.0;
-		FontWeight = VayliType.Semibold;
+		FontWeight = HykeType.Semibold;
 		Foreground = BuddyTokens.Text100Brush;
 		SnapsToDevicePixels = true;
 		UseLayoutRounding = true;

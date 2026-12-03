@@ -143,7 +143,7 @@ public static class SettingsNavQa
 		catch
 		{
 		}
-		string environmentVariable = Environment.GetEnvironmentVariable("VAYLI_QA_THEME");
+		string environmentVariable = Environment.GetEnvironmentVariable("HYKE_QA_THEME");
 		if (!string.IsNullOrEmpty(environmentVariable))
 		{
 			NotchConfig.Instance.AppTheme = environmentVariable;
@@ -328,7 +328,7 @@ public static class SettingsNavQa
 		catch
 		{
 		}
-		string environmentVariable = Environment.GetEnvironmentVariable("VAYLI_QA_THEME");
+		string environmentVariable = Environment.GetEnvironmentVariable("HYKE_QA_THEME");
 		if (!string.IsNullOrEmpty(environmentVariable))
 		{
 			NotchConfig.Instance.AppTheme = environmentVariable;

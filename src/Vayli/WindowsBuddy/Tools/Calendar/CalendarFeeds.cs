@@ -334,7 +334,7 @@ public sealed class CalendarFeeds
 			httpWebRequest.AllowAutoRedirect = true;
 			httpWebRequest.MaximumAutomaticRedirections = 5;
 			httpWebRequest.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
-			httpWebRequest.UserAgent = "Vayli-Calendar/1.0";
+			httpWebRequest.UserAgent = "HykeNotch-Calendar/1.0";
 			httpWebRequest.Accept = "text/calendar, text/plain, */*";
 			if (!string.IsNullOrEmpty(etag))
 			{

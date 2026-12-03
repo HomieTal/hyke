@@ -77,7 +77,7 @@ public static class UiHangWatchdog
 			_running = true;
 			_pingPending = false;
 			Thread thread = new Thread(WatchdogLoop);
-			thread.Name = "Vayli.UiHangWatchdog";
+			thread.Name = "HykeNotch.UiHangWatchdog";
 			thread.IsBackground = true;
 			thread.Priority = ThreadPriority.AboveNormal;
 			_watchdogThread = thread;

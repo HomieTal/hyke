@@ -21,7 +21,7 @@ internal sealed class PageInfo
 
 	public int Group;
 
-	public static readonly PageInfo[] All = new PageInfo[8]
+	public static readonly PageInfo[] All = new PageInfo[7]
 	{
 		new PageInfo(0, "general", "General", "Startup, shortcut, time and units", "settings_f", "#6E6E76", "#4A4A52", "startup shortcut time units language"),
 		new PageInfo(0, "notch", "Notch", "Shape, behavior and live preview", "notch_f", "#48484E", "#2A2A2E", "shape style behavior visibility"),
@@ -29,8 +29,7 @@ internal sealed class PageInfo
 		new PageInfo(0, "modules", "Modules", "Choose what lives in your notch. Drag to reorder.", "grid_f", "#0A84FF", null, "dock tabs modules"),
 		new PageInfo(1, "live", "Live Activities", "Which events may expand the notch", "bell_f", "#FF453A", null, "events alerts"),
 		new PageInfo(1, "privacy", "Privacy", "What Hyke Notch keeps on this PC", "hand_f", "#32ADE6", null, "privacy data clear export"),
-		new PageInfo(2, "license", "Plan & Updates", "Everything included, free — plus updates", "key_f", "#30D158", null, "plan free updates version about"),
-		new PageInfo(2, "about", "About", "Hyke Notch, the notch for Windows", "info_f", "#0A84FF", null, "about version support")
+		new PageInfo(2, "about", "About", "Hyke Notch, the notch for Windows", "info_f", "#0A84FF", null, "about version updates support")
 	};
 
 	public Color Hue => Color.FromRgb((byte)((Top.R + Bottom.R) / 2), (byte)((Top.G + Bottom.G) / 2), (byte)((Top.B + Bottom.B) / 2));
@@ -63,7 +62,7 @@ internal sealed class PageInfo
 		{
 		case "updates":
 		case "update":
-			return "license";
+			return "about";
 		case "privacy & data":
 		case "privacydata":
 		case "data":

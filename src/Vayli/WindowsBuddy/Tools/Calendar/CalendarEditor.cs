@@ -279,14 +279,14 @@ internal sealed class CalendarEditor : Grid
 			Width = GridLength.Auto
 		});
 		Grid grid5 = new Grid();
-		_titleHint = BuddyTheme.Text("Add a title", 20.0, BuddyTheme.Text30, VayliType.Medium);
+		_titleHint = BuddyTheme.Text("Add a title", 20.0, BuddyTheme.Text30, HykeType.Medium);
 		_titleHint.FontFamily = BuddyTheme.DisplayFont;
 		_titleHint.IsHitTestVisible = false;
 		_titleHint.VerticalAlignment = VerticalAlignment.Center;
 		grid5.Children.Add(_titleHint);
 		_title = CalendarTool.CleanBox(20.0);
 		_title.FontFamily = BuddyTheme.DisplayFont;
-		_title.FontWeight = VayliType.Medium;
+		_title.FontWeight = HykeType.Medium;
 		_title.MaxLength = 200;
 		_title.Text = (_reminder ? (_rem.Title ?? "") : (_ev.Title ?? ""));
 		_title.TextChanged += (object s, TextChangedEventArgs e) =>
@@ -397,7 +397,7 @@ internal sealed class CalendarEditor : Grid
 		};
 		KeyboardNavigation.SetTabIndex(_endField.Box, 21);
 		stackPanel5.Children.Add(_endField);
-		_allDayLabel = BuddyTheme.Text("All day", 13.0, BuddyTheme.Text92, VayliType.Medium);
+		_allDayLabel = BuddyTheme.Text("All day", 13.0, BuddyTheme.Text92, HykeType.Medium);
 		_allDayLabel.VerticalAlignment = VerticalAlignment.Center;
 		_allDayLabel.Margin = new Thickness(2.0, 0.0, 10.0, 0.0);
 		stackPanel5.Children.Add(_allDayLabel);
@@ -520,7 +520,7 @@ internal sealed class CalendarEditor : Grid
 		grid.Height = 30.0;
 		grid.Margin = new Thickness(0.0, 0.0, 0.0, 6.0);
 		Grid grid2 = grid;
-		TextBlock textBlock = BuddyTheme.Text(label, 13.0, BuddyTheme.Text50, VayliType.Regular);
+		TextBlock textBlock = BuddyTheme.Text(label, 13.0, BuddyTheme.Text50, HykeType.Regular);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		grid2.Children.Add(textBlock);
 		control.HorizontalAlignment = HorizontalAlignment.Right;
@@ -538,7 +538,7 @@ internal sealed class CalendarEditor : Grid
 	{
 		chip.Tag = on;
 		chip.Background = (on ? ThemeTokens.AccentSoft : CalendarTool.QuietFill);
-		((TextBlock)chip.Child).FontWeight = (on ? VayliType.Semibold : VayliType.Medium);
+		((TextBlock)chip.Child).FontWeight = (on ? HykeType.Semibold : HykeType.Medium);
 	}
 
 	private static Border PickerButton(out TextBlock text, Action click, string tip)
@@ -547,7 +547,7 @@ internal sealed class CalendarEditor : Grid
 		stackPanel.Orientation = Orientation.Horizontal;
 		stackPanel.VerticalAlignment = VerticalAlignment.Center;
 		StackPanel stackPanel2 = stackPanel;
-		text = BuddyTheme.Text("", 13.0, BuddyTheme.Text92, VayliType.Medium);
+		text = BuddyTheme.Text("", 13.0, BuddyTheme.Text92, HykeType.Medium);
 		text.VerticalAlignment = VerticalAlignment.Center;
 		stackPanel2.Children.Add(text);
 		FrameworkElement frameworkElement = FluentIcons.Create("chevron_down", 10.0, BuddyTheme.Text50, filled: false);
@@ -981,14 +981,14 @@ internal sealed class CalendarEditor : Grid
 		border.IsHitTestVisible = false;
 		Border element = border;
 		grid2.Children.Add(element);
-		TextBlock textBlock = BuddyTheme.Text(text, 13.0, BuddyTheme.Text92, selected ? VayliType.Semibold : VayliType.Regular);
+		TextBlock textBlock = BuddyTheme.Text(text, 13.0, BuddyTheme.Text92, selected ? HykeType.Semibold : HykeType.Regular);
 		textBlock.VerticalAlignment = VerticalAlignment.Center;
 		textBlock.Margin = new Thickness(10.0, 0.0, 0.0, 0.0);
 		Typography.SetNumeralAlignment(textBlock, FontNumeralAlignment.Tabular);
 		grid2.Children.Add(textBlock);
 		if (isNow)
 		{
-			TextBlock textBlock2 = BuddyTheme.Text("Now", 10.0, ThemeTokens.Accent, VayliType.Semibold);
+			TextBlock textBlock2 = BuddyTheme.Text("Now", 10.0, ThemeTokens.Accent, HykeType.Semibold);
 			textBlock2.HorizontalAlignment = HorizontalAlignment.Right;
 			textBlock2.VerticalAlignment = VerticalAlignment.Center;
 			textBlock2.Margin = new Thickness(0.0, 0.0, 10.0, 0.0);

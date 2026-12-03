@@ -114,7 +114,7 @@ public static class AnalyticsHttp
 			httpWebRequest.Method = call.Method ?? "GET";
 			httpWebRequest.Timeout = 20000;
 			httpWebRequest.ReadWriteTimeout = 20000;
-			httpWebRequest.UserAgent = "Vayli-Analytics/2.0";
+			httpWebRequest.UserAgent = "HykeNotch-Analytics/2.0";
 			httpWebRequest.Accept = "application/json";
 			httpWebRequest.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
 			foreach (KeyValuePair<string, string> header in call.Headers)

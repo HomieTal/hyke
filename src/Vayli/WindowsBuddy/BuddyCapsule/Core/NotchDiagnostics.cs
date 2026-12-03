@@ -82,7 +82,7 @@ public static class NotchDiagnostics
 		}
 		try
 		{
-			HwndSourceParameters parameters = new HwndSourceParameters("VayliNotchDiagnostics");
+			HwndSourceParameters parameters = new HwndSourceParameters("HykeNotchDiagnostics");
 			parameters.ParentWindow = new IntPtr(-3);
 			parameters.Width = 0;
 			parameters.Height = 0;
@@ -171,7 +171,7 @@ public static class NotchDiagnostics
 		TextBlock textBlock2 = new TextBlock();
 		textBlock2.Text = "HYKE NOTCH DIAGNOSTICS  ·  Ctrl+Alt+Shift+D to close";
 		textBlock2.FontSize = 10.0;
-		textBlock2.FontWeight = VayliType.Medium;
+		textBlock2.FontWeight = HykeType.Medium;
 		textBlock2.Foreground = new SolidColorBrush(Color.FromRgb(byte.MaxValue, 64, 129));
 		textBlock2.Margin = new Thickness(0.0, 0.0, 0.0, 6.0);
 		TextBlock element = textBlock2;

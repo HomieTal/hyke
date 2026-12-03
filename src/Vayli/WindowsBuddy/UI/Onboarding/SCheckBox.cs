@@ -91,7 +91,7 @@ internal sealed class SCheckBox : SClickable
 			Child = _tick
 		};
 		grid.Children.Add(_box);
-		_label = SettingsTheme.Text(label, 14.5, SettingsTheme.TextPrimary, VayliType.Medium);
+		_label = SettingsTheme.Text(label, 14.5, SettingsTheme.TextPrimary, HykeType.Medium);
 		_label.TextWrapping = TextWrapping.Wrap;
 		_label.VerticalAlignment = VerticalAlignment.Center;
 		_label.Margin = new Thickness(12.0, 0.0, 0.0, 0.0);

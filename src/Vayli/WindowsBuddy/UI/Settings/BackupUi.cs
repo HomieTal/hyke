@@ -137,7 +137,7 @@ internal static class BackupUi
 					Margin = new Thickness(20.0)
 				};
 				stack.Children.Add(SettingsTheme.Text("Restore your Hyke Notch data from " + DateTime.Parse(bundle.CreatedUtc).ToLocalTime().ToString("d MMM yyyy") + "?", 15.0, SettingsTheme.TextPrimary, FontWeights.SemiBold));
-				stack.Children.Add(SUI.Note("A backup was found in Documents\\Vayli Backups."));
+				stack.Children.Add(SUI.Note("A backup was found in Documents\\Hyke Notch Backups."));
 				StackPanel actions = new StackPanel
 				{
 					Orientation = Orientation.Horizontal,
