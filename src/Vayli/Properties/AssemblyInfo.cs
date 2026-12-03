@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 [assembly: InternalsVisibleTo("PetStripsQA")]
-[assembly: AssemblyInformationalVersion("1.1")]
+[assembly: AssemblyInformationalVersion("1.2")]
 [assembly: InternalsVisibleTo("PetCpuProfileQA")]
 [assembly: InternalsVisibleTo("PetBigWaitQA")]
 [assembly: Guid("8B8F7B5E-3D2A-4D78-9892-2E7E44265A10")]
