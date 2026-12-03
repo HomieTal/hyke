@@ -584,6 +584,10 @@ public class ToolRouter
 					}
 				}
 				StopIdleWarmup();
+				// Every tab has just been built, which is exactly when the launch
+				// spike happens. Give the pages back immediately instead of waiting
+				// for the idle timer to notice.
+				TrimWorkingSetNow();
 			}
 		};
 		timer.Start();
@@ -601,23 +605,60 @@ public class ToolRouter
 	[DllImport("psapi.dll")]
 	private static extern bool EmptyWorkingSet(IntPtr process);
 
+	// Keep the idle footprint inside 50 MB of physical RAM: trim as soon as the
+	// notch has been resting for a few seconds, whenever the working set creeps
+	// past 40 MB, and at most every 45 s so returning to the app does not keep
+	// re-faulting the same pages.
+	internal const long TrimIdlePhaseMs = 15000L;
+
+	internal const long TrimCooldownMs = 45000L;
+
+	internal const long TrimWorkingSetBytes = 41943040L;
+
 	internal static bool ShouldTrimIdleMemory(bool idle, long idleMs, long sinceTrimMs, long workingSet)
 	{
-		if (idle && idleMs >= 30000 && sinceTrimMs >= 300000)
+		if (idle && idleMs >= TrimIdlePhaseMs && sinceTrimMs >= TrimCooldownMs)
 		{
-			return workingSet >= 134217728;
+			return workingSet >= TrimWorkingSetBytes;
 		}
 		return false;
+	}
+
+	public long TrimWorkingSetNow()
+	{
+		try
+		{
+			using Process process = Process.GetCurrentProcess();
+			process.Refresh();
+			long workingSet = process.WorkingSet64;
+			if (workingSet < TrimWorkingSetBytes)
+			{
+				return workingSet;
+			}
+			ClipboardService.ReleaseThumbnailCache();
+			EmptyWorkingSet(process.Handle);
+			// Small maintenance trims happen every minute and would bury the log;
+			// only the big ones (launch spike, closing Settings) are worth a line.
+			if (workingSet >= 100663296L)
+			{
+				TransactionLogger.Info($"Idle trim: released {workingSet / 1048576L} MB working set while idle");
+			}
+			return process.WorkingSet64;
+		}
+		catch
+		{
+			return 0L;
+		}
 	}
 
 	public void StartIdleMemoryMaintenance(Dispatcher ui, Func<bool> notchIsIdle)
 	{
 		StopIdleMemoryMaintenance();
 		Stopwatch watch = Stopwatch.StartNew();
-		long lastTrim = -300000L;
+		long lastTrim = -TrimCooldownMs;
 		_idleMemoryTimer = new DispatcherTimer(DispatcherPriority.ApplicationIdle, ui)
 		{
-			Interval = TimeSpan.FromSeconds(30.0)
+			Interval = TimeSpan.FromSeconds(10.0)
 		};
 		_idleMemoryTimer.Tick += (object s, EventArgs e) =>
 		{
@@ -628,11 +669,11 @@ public class ToolRouter
 			try
 			{
 				using Process process = Process.GetCurrentProcess();
+				process.Refresh();
 				if (ShouldTrimIdleMemory(idle: true, Notch.MsInPhase, watch.ElapsedMilliseconds - lastTrim, process.WorkingSet64))
 				{
 					lastTrim = watch.ElapsedMilliseconds;
-					ClipboardService.ReleaseThumbnailCache();
-					EmptyWorkingSet(process.Handle);
+					TrimWorkingSetNow();
 				}
 			}
 			catch
